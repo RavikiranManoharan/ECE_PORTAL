@@ -56,8 +56,13 @@ def mail_recovery():
     data = request.get_json(silent=True) or {}
     resetMail = data.get("recoverId","").strip().lower()
     print(resetMail)
-    # Render LOGIN.html and pass the currently logged-in user (or None if logged out)
     return render_template("RECOVER.html")
+
+
+@app.route("/api/profile", methods=["GET","POST"])
+def student_profile():
+    # Render LOGIN.html and pass the currently logged-in user (or None if logged out)
+    return render_template("STAFF_1.html")
 
 
 # Route 2: Login API Endpoint (receives JSON data from the login form)
@@ -104,34 +109,6 @@ def login_api():
         "user": session["user"],
         "redirectUrl": ROLES[role]["dashboard"],
     })
-
-
-# Route 3: Forgot Password Recovery API Endpoint
-'''
-@app.route("/api/recover", methods=["POST"])
-def recover_api():
-    # Parse incoming JSON payload
-    data = request.get_json(silent=True) or {}
-    role = data.get("role", "student").strip().lower()
-    recovery_id = data.get("recoveryId", "").strip()
-
-    # Print the password recovery request in the Python terminal
-    print("\n--- PASSWORD RECOVERY REQUEST ---")
-    print("Time        :", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
-    print("Role        :", role.upper())
-    print("Recovery ID :", recovery_id)
-    print("---------------------------------\n")
-
-    # Check if the recovery input is empty
-    if not recovery_id:
-        return jsonify({"success": False, "message": "Please enter your Register Number or Email."}), 400
-
-    # Return confirmation message to JavaScript
-    return jsonify({
-        "success": True,
-        "message": f'Password reset link sent to the registered SMVEC address for "{recovery_id}".',
-    })
-'''
 
 # Route 4: Logout API Endpoint
 @app.route("/api/logout", methods=["POST"])
@@ -199,3 +176,35 @@ def module_page(module_name):
 # Start the Flask development server
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
+
+
+'''
+
+# Route 3: Forgot Password Recovery API Endpoint
+
+@app.route("/api/recover", methods=["POST"])
+def recover_api():
+    # Parse incoming JSON payload
+    data = request.get_json(silent=True) or {}
+    role = data.get("role", "student").strip().lower()
+    recovery_id = data.get("recoveryId", "").strip()
+
+    # Print the password recovery request in the Python terminal
+    print("\n--- PASSWORD RECOVERY REQUEST ---")
+    print("Time        :", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+    print("Role        :", role.upper())
+    print("Recovery ID :", recovery_id)
+    print("---------------------------------\n")
+
+    # Check if the recovery input is empty
+    if not recovery_id:
+        return jsonify({"success": False, "message": "Please enter your Register Number or Email."}), 400
+
+    # Return confirmation message to JavaScript
+    return jsonify({
+        "success": True,
+        "message": f'Password reset link sent to the registered SMVEC address for "{recovery_id}".',
+    })
+
+
+'''
