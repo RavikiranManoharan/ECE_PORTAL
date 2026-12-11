@@ -4,11 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SMVEC ECE | Student Career Development Portal — Login</title>
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+
+  <!-- Load Google Fonts: Inter (body) & Plus Jakarta Sans (headings) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
+
+  <!-- Load Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -32,7 +34,9 @@
       }
     }
   </script>
+
   <style>
+    /* Cursor specular sheen coordinates */
     :root {
       --sheen-x: 50%;
       --sheen-y: 50%;
@@ -84,18 +88,23 @@
       perspective: 1500px;
     }
 
-    .tilt-card {
+    .portal-card {
       transform-style: preserve-3d;
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
       will-change: transform;
+      border: 2px solid rgba(248, 190, 20, 0.72);
+      box-shadow:
+        0 26px 65px -12px rgba(248, 190, 20, 0.42),
+        0 0 36px rgba(245, 158, 11, 0.25),
+        0 18px 42px -15px rgba(15, 29, 77, 0.34);
     }
 
-    .tilt-card-reset {
+    .portal-card-reset {
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Subtle Specular Cursor Sheen on Ivory Card */
-    .card-sheen {
+    .cursor-glow {
       background: radial-gradient(
         480px circle at var(--sheen-x) var(--sheen-y),
         rgba(248, 190, 20, 0.11),
@@ -105,19 +114,10 @@
       pointer-events: none;
     }
 
-    /* Input Focus Ring */
-    .portal-input:focus {
+    /* Custom navy focus outline for text inputs */
+    .input-field:focus {
       border-color: #0D2159;
       box-shadow: 0 0 0 3.5px rgba(13, 33, 89, 0.1);
-    }
-
-    /* Warm Golden-Yellow Card Border & Ambient Glow */
-    .golden-glow-card {
-      border: 2px solid rgba(248, 190, 20, 0.72);
-      box-shadow:
-        0 26px 65px -12px rgba(248, 190, 20, 0.42),
-        0 0 36px rgba(245, 158, 11, 0.25),
-        0 18px 42px -15px rgba(15, 29, 77, 0.34);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -130,6 +130,7 @@
     }
   </style>
 </head>
+
 <body class="text-slate-800 antialiased selection:bg-amber-300 selection:text-[#0D2159] flex flex-col justify-between relative">
 
   <!-- =========================================================
@@ -224,300 +225,209 @@
   </div>
 
   <!-- =========================================================
-       CENTERED SINGLE-COLUMN STAGE: WARM IVORY & GOLD PORTAL CARD
+       MAIN CENTERED PORTAL CARD
        ========================================================= -->
   <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-8 sm:py-10">
     <section class="w-full max-w-[456px] perspective-stage">
-      <div
-        id="login-tilt-card"
-        class="tilt-card golden-glow-card relative rounded-[30px] bg-[#FFFDF5]/95 backdrop-blur-xl overflow-hidden"
-      >
-        <!-- Cursor Specular Sheen -->
-        <div id="card-sheen" class="card-sheen absolute inset-0 z-10"></div>
+      <div id="loginCard" class="portal-card relative rounded-[30px] bg-[#FFFDF5]/95 backdrop-blur-xl overflow-hidden">
 
-        <!-- Centered Top Gold-Navy-Gold Accent Pill Bar -->
-        <div class="flex justify-center pt-0">
+        <!-- Mouse spotlight overlay -->
+        <div id="cursorGlow" class="cursor-glow absolute inset-0 z-10"></div>
+
+        <!-- Top decorative gold-navy bar -->
+        <div class="flex justify-center">
           <div class="w-28 h-1.5 rounded-b-full bg-gradient-to-r from-[#F8BE14] via-[#0D2159] to-[#F8BE14]"></div>
         </div>
 
         <!-- =====================================================
-             VIEW 1: PORTAL SIGN IN FORM
+             SECTION 1: LOGIN VIEW (Hidden if user is already logged in)
              ===================================================== -->
-        <div id="login-form-view" class="relative z-20 px-6 sm:px-9 pt-7 pb-8">
-          <!-- Official SMVEC Lotus & Open-Book Emblem Centered Above College Name -->
+        <div id="loginView" class="relative z-20 px-6 sm:px-9 pt-7 pb-8 {% if user %}hidden{% endif %}">
+
+          <!-- College Emblem SVG -->
           <div class="flex justify-center mb-4">
-            <div class="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-2xl bg-white border border-amber-200/90 shadow-md shadow-amber-500/15 p-2 flex items-center justify-center">
-              <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SMVEC Official Emblem">
-                <!-- Golden-Amber 9-Petal Sunburst / Lotus Rays -->
+            <div class="w-16 h-16 rounded-2xl bg-white border border-amber-200 shadow-md p-2 flex items-center justify-center">
+              <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
                 <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
                 <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
                 <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
                 <path d="M16 30 C27 34, 37 40, 43 48 C32 45, 22 39, 16 30 Z" fill="#DDA01E"/>
                 <path d="M84 30 C78 39, 68 45, 57 48 C63 40, 73 34, 84 30 Z" fill="#DDA01E"/>
-                <path d="M39 10 C42 15, 43 20, 42 25 C39 20, 38 15, 39 10 Z" fill="#DDA01E"/>
-                <path d="M61 10 C62 15, 61 20, 58 25 C57 20, 58 15, 61 10 Z" fill="#DDA01E"/>
-                <path d="M22 21 C26 24, 29 28, 30 33 C25 30, 23 26, 22 21 Z" fill="#DDA01E"/>
-                <path d="M78 21 C77 26, 75 30, 70 33 C71 28, 74 24, 78 21 Z" fill="#DDA01E"/>
-                <path d="M12 41 C17 41, 21 43, 24 46 C19 46, 15 45, 12 41 Z" fill="#DDA01E"/>
-                <path d="M88 41 C85 45, 81 46, 76 46 C79 43, 83 41, 88 41 Z" fill="#DDA01E"/>
-
-                <!-- Royal Blue Segmented Lotus / Open-Book Semicircle Base -->
                 <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#2A3990"/>
-                <!-- Crisp White Lotus & Book Geometry Lines -->
-                <path d="M50 53 V91" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M40 51 C45 51, 48.5 53.5, 50 57 C51.5 53.5, 55 51, 60 51" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                <path d="M44 52 V73 M56 52 V73" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                <path d="M11 64 H31 M69 64 H89" stroke="#FFFFFF" stroke-width="2.5"/>
-                <path d="M24 81 L36 71 M76 81 L64 71" stroke="#FFFFFF" stroke-width="2.5"/>
+                <path d="M50 53 V91 M44 52 V73 M56 52 V73 M11 64 H31 M69 64 H89" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
               </svg>
             </div>
           </div>
 
-          <!-- Centered College Name & Prominent Login Header -->
+          <!-- College Heading & Login Badge -->
           <div class="text-center mb-6">
-            <h1 class="font-display text-xl sm:text-[22px] font-extrabold text-[#09193A] tracking-tight leading-snug">
+            <h1 class="font-display text-xl sm:text-[22px] font-extrabold text-[#09193A] leading-snug">
               Sri Manakula Vinayagar Engineering College
             </h1>
-            <div class="mt-2.5 flex justify-center">
-              <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#09193A] text-[#F8BE14] font-display text-xs sm:text-sm font-bold tracking-wider uppercase shadow-sm">
+            <div class="mt-2.5">
+              <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#09193A] text-[#F8BE14] font-display text-xs font-bold tracking-wider uppercase">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#F8BE14]"></span>
                 Login
               </span>
             </div>
           </div>
 
-          <!-- Role Switcher Section -->
+          <!-- Role Selector Tabs -->
           <div class="mb-5">
-            <div class="text-center text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 mb-2">
+            <p class="text-center text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">
               Select Portal Role
-            </div>
-            <div id="role-tabs" class="grid grid-cols-5 gap-1 p-1 rounded-2xl bg-[#FEF3C7]/90 border border-[#FDE68A]">
-              <button
-                type="button"
-                data-role="student"
-                class="role-tab active py-2 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all duration-200 bg-[#F8BE14] text-[#09193A] shadow-sm cursor-pointer"
-              >
-                Student
-              </button>
-              <button
-                type="button"
-                data-role="faculty"
-                class="role-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-[#09193A] transition-all duration-200 cursor-pointer"
-              >
-                Faculty
-              </button>
-              <button
-                type="button"
-                data-role="placement"
-                class="role-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-[#09193A] transition-all duration-200 cursor-pointer"
-              >
-                Placement
-              </button>
-              <button
-                type="button"
-                data-role="hod"
-                class="role-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-[#09193A] transition-all duration-200 cursor-pointer"
-              >
-                HOD
-              </button>
-              <button
-                type="button"
-                data-role="admin"
-                class="role-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-[#09193A] transition-all duration-200 cursor-pointer"
-              >
-                Admin
-              </button>
+            </p>
+            <div id="roleTabList" class="grid grid-cols-5 gap-1 p-1 rounded-2xl bg-[#FEF3C7] border border-[#FDE68A]">
+              <button type="button" data-role="Student" class="role-btn py-2 px-1 rounded-xl text-xs font-extrabold bg-[#F8BE14] text-[#09193A] shadow-sm cursor-pointer">Student</button>
+              <button type="button" data-role="Faculty" class="role-btn py-2 px-1 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#09193A] cursor-pointer">Faculty</button>
+              <button type="button" data-role="Placement_Cordinator" class="role-btn py-2 px-1 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#09193A] cursor-pointer">Placement</button>
+              <button type="button" data-role="HOD" class="role-btn py-2 px-1 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#09193A] cursor-pointer">HOD</button>
+              <button type="button" data-role="Admin" class="role-btn py-2 px-1 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#09193A] cursor-pointer">Admin</button>
             </div>
           </div>
 
-          <!-- Inline Validation / Status Banner (No alert() dialogs) -->
-          <div id="form-feedback" class="hidden mb-4 p-3 rounded-xl text-xs font-medium border"></div>
+          <!-- Error / Status Alert Box -->
+          <div id="alertBox" class="hidden mb-4 p-3 rounded-xl text-xs font-medium border"></div>
 
           <!-- Login Form -->
-          <form id="ece-login-form" class="space-y-4" novalidate>
-            <!-- Dynamic ID / Email Field -->
+          <form id="loginForm" class="space-y-4" novalidate>
+            <!-- User ID Input -->
             <div>
-              <label for="user-id" id="user-id-label" class="block text-xs font-bold text-[#09193A] mb-1.5">
+              <label for="userIdInput" id="userIdLabel" class="block text-xs font-bold text-[#09193A] mb-1.5">
                 Register Number / Roll No.
               </label>
-              <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-                  </svg>
-                </span>
-                <input
-                  id="user-id"
-                  name="userId"
-                  type="text"
-                  autocomplete="username"
-                  placeholder="e.g., 23EC045 or student@smvec.ac.in"
-                  class="portal-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200/90 text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none transition"
-                  required
-                />
-              </div>
+              <input
+                id="userIdInput"
+                type="text"
+                placeholder="e.g., 23EC045 or student@smvec.ac.in"
+                class="input-field w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm font-medium focus:outline-none transition"
+                required
+              />
             </div>
 
-            <!-- Password Field -->
+            <!-- Password Input -->
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <label for="user-password" class="block text-xs font-bold text-[#09193A]">
-                  Password
-                </label>
-                <button
-                  type="button"
-                  id="forgot-password-btn"
-                  class="text-xs font-bold text-[#D97706] hover:text-[#B45309] underline decoration-[#F8BE14] decoration-2 underline-offset-4 transition cursor-pointer"
-                >
+                <label for="passwordInput" class="block text-xs font-bold text-[#09193A]">Password</label>
+                <button type="button" id="openRecoveryBtn" class="text-xs font-bold text-[#D97706] hover:text-[#B45309] underline decoration-[#F8BE14] decoration-2 underline-offset-4 cursor-pointer">
                   Forgot password?
                 </button>
               </div>
               <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                    <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                  </svg>
-                </span>
                 <input
-                  id="user-password"
-                  name="password"
+                  id="passwordInput"
                   type="password"
-                  autocomplete="current-password"
                   placeholder="Enter your portal password"
-                  class="portal-input w-full pl-10 pr-11 py-3 rounded-xl bg-white border border-slate-200/90 text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none transition"
+                  class="input-field w-full pl-4 pr-14 py-3 rounded-xl bg-white border border-slate-200 text-sm font-medium focus:outline-none transition"
                   required
                 />
-                <button
-                  type="button"
-                  id="toggle-password"
-                  aria-label="Toggle password visibility"
-                  class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-[#09193A] transition cursor-pointer"
-                >
-                  <svg id="eye-open" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-                  </svg>
-                  <svg id="eye-closed" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
-                  </svg>
+                <button type="button" id="togglePasswordBtn" class="absolute inset-y-0 right-0 pr-3.5 text-xs font-bold text-slate-500 hover:text-[#09193A] cursor-pointer">
+                  Show
                 </button>
               </div>
             </div>
 
-            <!-- Primary Deep Royal Navy CTA Button with Golden Arrow -->
-            <div class="pt-2">
-              <button
-                type="submit"
-                id="submit-btn"
-                class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#162E7A] to-[#09193A] hover:from-[#1E3A8A] hover:to-[#0D2159] text-white font-display font-bold text-sm sm:text-[15px] tracking-wide shadow-lg shadow-[#09193A]/25 flex items-center justify-center gap-2 transition-all active:scale-[0.99] cursor-pointer"
-              >
-                <span id="submit-btn-text">Sign In to Student Portal</span>
-                <svg id="submit-btn-arrow" class="w-4 h-4 text-[#F8BE14]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-                </svg>
-                <svg id="submit-spinner" class="hidden w-5 h-5 animate-spin text-[#F8BE14]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-                </svg>
-              </button>
-            </div>
+            <!-- Submit Button -->
+            <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#162E7A] to-[#09193A] hover:from-[#1E3A8A] hover:to-[#0D2159] text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+              <span id="loginBtnLabel">Sign In to Student Portal</span>
+              <span class="text-[#F8BE14]">→</span>
+            </button>
           </form>
         </div>
 
         <!-- =====================================================
-             VIEW 2: INLINE FORGOT PASSWORD RECOVERY
+             SECTION 2: FORGOT PASSWORD RECOVERY VIEW
              ===================================================== -->
-        <div id="recovery-view" class="hidden relative z-20 p-6 sm:p-9">
-          <button type="button" id="back-from-recovery" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#09193A] hover:underline mb-4 cursor-pointer">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
-            Back to Login
+        <div id="recoveryView" class="hidden relative z-20 p-6 sm:p-9">
+          <button type="button" id="backToLoginBtn" class="text-xs font-bold text-[#09193A] hover:underline mb-4 cursor-pointer">
+            ← Back to Login
           </button>
-              <button
-                type="button"
-                data-role="faculty"
-                class="role-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-[#0D2159] transition-all duration-200 cursor-pointer"
-              >
-                Faculty
-              </button>
-              <button
-                type="button"
-                data-role="placement"
-                class="role-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-[#0D2159] transition-all duration-200 cursor-pointer"
-              >
-                Placement
-              </button>
-              <button
-                type="button"
-                data-role="hod"
-                class="role-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-[#0D2159] transition-all duration-200 cursor-pointer"
-              >
-                HOD
-              </button>
-              <button
-                type="button"
-                data-role="admin"
-                class="role-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-[#0D2159] transition-all duration-200 cursor-pointer"
-              >
-                Admin
-              </button>
-            </div>
-          </div>
 
-      
+          <h2 class="font-display text-lg font-extrabold text-[#09193A]">Reset Portal Password</h2>
+          <p class="text-xs text-slate-600 mt-1 mb-5 leading-relaxed">
+            Enter your SMVEC Register Number or official <strong>@smvec.ac.in</strong> email to receive a password reset link.
+          </p>
+
+          <form id="recoveryForm" class="space-y-4">
+            <div>
+              <label for="recoveryInput" class="block text-xs font-bold text-[#09193A] mb-1.5">
+                Register Number / Official Email
+              </label>
+              <input
+                id="recoveryInput"
+                type="text"
+                placeholder="e.g., 23EC045 or student@smvec.ac.in"
+                class="input-field w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm font-medium focus:outline-none transition"
+                required
+              />
+            </div>
+
+            <button type="submit" class="w-full py-3 px-5 rounded-xl bg-[#09193A] hover:bg-[#162E7A] text-white font-display font-bold text-sm shadow-md transition cursor-pointer">
+              Send Recovery Link
+            </button>
+          </form>
+
+          <div id="recoveryMessage" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800"></div>
+        </div>
 
         <!-- =====================================================
-             VIEW 3: AUTHENTICATED ECE PORTAL MODULES PREVIEW
+             SECTION 3: LOGGED-IN DASHBOARD VIEW
              ===================================================== -->
-        <div id="authenticated-view" class="hidden relative z-20 p-6 sm:p-8">
-          <div class="flex items-center justify-between gap-3 pb-4 border-b border-amber-200/80">
+        <div id="dashboardView" class="relative z-20 p-6 sm:p-8 {% if not user %}hidden{% endif %}">
+          <!-- Top User Header & Sign Out Button -->
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-amber-200">
             <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-[#0D2159] text-[#F8BE14] font-display font-extrabold text-base flex items-center justify-center shadow">
+              <div class="w-11 h-11 rounded-2xl bg-[#0D2159] text-[#F8BE14] font-display font-extrabold flex items-center justify-center shadow">
                 EC
               </div>
               <div>
-                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
                   ● Authenticated Session
                 </span>
-                <h2 id="auth-user-title" class="font-display font-extrabold text-base text-[#0D2159] mt-0.5">
-                  Welcome, 23EC045
+                <h2 id="welcomeUserTitle" class="font-display font-extrabold text-base text-[#0D2159] mt-0.5">
+                  Welcome, {{ user.userId if user else '' }}
                 </h2>
-                <p id="auth-role-badge" class="text-xs text-slate-500">B.Tech ECE • Student Portal</p>
+                <p id="welcomeRoleText" class="text-xs text-slate-500">
+                  {{ user.roleTitle if user else '' }}
+                </p>
               </div>
             </div>
-            <button type="button" id="logout-preview-btn" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#0D2159] text-xs font-bold transition cursor-pointer">
+            <button type="button" id="logoutBtn" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#0D2159] text-xs font-bold transition cursor-pointer">
               Sign Out
             </button>
           </div>
 
+          <!-- Module Navigation Links -->
           <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-4 mb-3">
             SMVEC ECE Connected Portal Modules
           </p>
 
           <div class="grid grid-cols-2 gap-2.5">
-            <div class="p-3 rounded-2xl bg-white border border-amber-200/80 shadow-xs">
+            <a href="/module/profile-resume" class="block p-3 rounded-2xl bg-white hover:bg-amber-50 border border-amber-200 transition">
               <div class="text-xs font-extrabold text-[#0D2159]">Profile &amp; Resume</div>
               <div class="text-[11px] text-slate-500 mt-0.5">Batch, Skills &amp; Portfolio</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-[#FEF3C7]/70 border border-amber-300/70">
+            </a>
+            <a href="/module/cgpa-academics" class="block p-3 rounded-2xl bg-[#FEF3C7]/70 hover:bg-[#FEF3C7] border border-amber-300 transition">
               <div class="text-xs font-extrabold text-[#0D2159]">CGPA &amp; Academics</div>
               <div class="text-[11px] text-slate-600 mt-0.5">SGPA Trend &amp; Verification</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-white border border-amber-200/80 shadow-xs">
+            </a>
+            <a href="/module/online-assessments" class="block p-3 rounded-2xl bg-white hover:bg-amber-50 border border-amber-200 transition">
               <div class="text-xs font-extrabold text-[#0D2159]">Online Assessments</div>
               <div class="text-[11px] text-slate-500 mt-0.5">Core ECE &amp; Aptitude</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-[#FEF3C7]/70 border border-amber-300/70">
+            </a>
+            <a href="/module/placement-drives" class="block p-3 rounded-2xl bg-[#FEF3C7]/70 hover:bg-[#FEF3C7] border border-amber-300 transition">
               <div class="text-xs font-extrabold text-[#0D2159]">Placement Drives</div>
               <div class="text-[11px] text-slate-600 mt-0.5">Eligibility, Offers &amp; LPA</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-white border border-amber-200/80 shadow-xs">
+            </a>
+            <a href="/module/gate-ece-prep" class="block p-3 rounded-2xl bg-white hover:bg-amber-50 border border-amber-200 transition">
               <div class="text-xs font-extrabold text-[#0D2159]">GATE ECE Prep</div>
               <div class="text-[11px] text-slate-500 mt-0.5">Syllabus &amp; Mock Tests</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-white border border-amber-200/80 shadow-xs">
+            </a>
+            <a href="/module/ece-lms-hub" class="block p-3 rounded-2xl bg-white hover:bg-amber-50 border border-amber-200 transition">
               <div class="text-xs font-extrabold text-[#0D2159]">ECE LMS Hub</div>
               <div class="text-[11px] text-slate-500 mt-0.5">Materials &amp; Lab Quizzes</div>
-            </div>
+            </a>
           </div>
 
           <div class="mt-4 p-3 rounded-xl bg-[#0D2159] text-white flex items-center justify-between text-xs">
@@ -525,117 +435,82 @@
             <span class="font-bold text-[#F8BE14]">Active ✓</span>
           </div>
         </div>
+
       </div>
     </section>
   </main>
 
   <!-- =========================================================
-       VANILLA JAVASCRIPT: ROLE SWITCHER, 3D CRYSTAL PRISMS & AUTH UX
+       CLEAN, SIMPLE JAVASCRIPT FOR UI, 3D ANIMATION & FLASK API
        ========================================================= -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. ROLE CONFIGURATION (Matching SMVEC ECE Architecture)
-      const roleConfigs = {
-        student: {
-          label: 'Register Number / Roll No.',
-          placeholder: 'e.g., 23EC045 or student@smvec.ac.in',
-          ctaText: 'Sign In to Student Portal',
-          roleTitle: 'B.Tech ECE • Student Portal'
-        },
-        faculty: {
-          label: 'Faculty ID / Official Email',
-          placeholder: 'e.g., FAC-ECE-108 or faculty@smvec.ac.in',
-          ctaText: 'Sign In to Faculty Portal',
-          roleTitle: 'Assistant Professor • Dept. of ECE'
-        },
-        placement: {
-          label: 'Coordinator ID / Email',
-          placeholder: 'e.g., PLC-ECE-02 or placement@smvec.ac.in',
-          ctaText: 'Sign In to Placement Portal',
-          roleTitle: 'ECE Placement Coordinator'
-        },
-        hod: {
-          label: 'HOD Official ID / Email',
-          placeholder: 'e.g., HOD-ECE or hod.ece@smvec.ac.in',
-          ctaText: 'Sign In to HOD Portal',
-          roleTitle: 'Head of Department • ECE'
-        },
-        admin: {
-          label: 'Administrator ID / Email',
-          placeholder: 'e.g., ADMIN-ECE or admin@smvec.ac.in',
-          ctaText: 'Sign In to Admin Portal',
-          roleTitle: 'Portal System Administrator'
-        }
+      // 1. Role-specific input labels and button text
+      const roleSettings = {
+        student:   { label: 'Register Number / Roll No.', placeholder: 'e.g., 23EC045 or student@smvec.ac.in', btn: 'Sign In to Student Portal' },
+        faculty:   { label: 'Faculty ID / Official Email', placeholder: 'e.g., FAC-ECE-108 or faculty@smvec.ac.in', btn: 'Sign In to Faculty Portal' },
+        placement: { label: 'Coordinator ID / Email', placeholder: 'e.g., PLC-ECE-02 or placement@smvec.ac.in', btn: 'Sign In to Placement Portal' },
+        hod:       { label: 'HOD Official ID / Email', placeholder: 'e.g., HOD-ECE or hod.ece@smvec.ac.in', btn: 'Sign In to HOD Portal' },
+        admin:     { label: 'Administrator ID / Email', placeholder: 'e.g., ADMIN-ECE or admin@smvec.ac.in', btn: 'Sign In to Admin Portal' }
       };
 
-      let currentRole = 'student';
+      // Track the currently selected role tab
+      let activeRole = 'student';
 
-      // DOM References
-      const tiltCard = document.getElementById('login-tilt-card');
-      const cardSheen = document.getElementById('card-sheen');
+      // Grab HTML elements using clean, readable IDs
+      const loginCard = document.getElementById('loginCard');
+      const cursorGlow = document.getElementById('cursorGlow');
       const parallaxLayers = document.querySelectorAll('.parallax-layer');
-      const roleTabs = document.querySelectorAll('.role-tab');
-      const userIdLabel = document.getElementById('user-id-label');
-      const userIdInput = document.getElementById('user-id');
-      const passwordInput = document.getElementById('user-password');
-      const togglePasswordBtn = document.getElementById('toggle-password');
-      const eyeOpen = document.getElementById('eye-open');
-      const eyeClosed = document.getElementById('eye-closed');
-      const loginForm = document.getElementById('ece-login-form');
-      const formFeedback = document.getElementById('form-feedback');
-      const submitBtnText = document.getElementById('submit-btn-text');
-      const submitBtnArrow = document.getElementById('submit-btn-arrow');
-      const submitSpinner = document.getElementById('submit-spinner');
+      const roleButtons = document.querySelectorAll('.role-btn');
+      const userIdLabel = document.getElementById('userIdLabel');
+      const userIdInput = document.getElementById('userIdInput');
+      const passwordInput = document.getElementById('passwordInput');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const alertBox = document.getElementById('alertBox');
+      const loginBtnLabel = document.getElementById('loginBtnLabel');
 
       // Views
-      const loginFormView = document.getElementById('login-form-view');
-      const recoveryView = document.getElementById('recovery-view');
-      const authenticatedView = document.getElementById('authenticated-view');
-      const forgotPasswordBtn = document.getElementById('forgot-password-btn');
-      const backFromRecoveryBtn = document.getElementById('back-from-recovery');
-      const recoveryForm = document.getElementById('recovery-form');
-      const recoveryStatus = document.getElementById('recovery-status');
-      const logoutPreviewBtn = document.getElementById('logout-preview-btn');
-      const authUserTitle = document.getElementById('auth-user-title');
-      const authRoleBadge = document.getElementById('auth-role-badge');
+      const loginView = document.getElementById('loginView');
+      const recoveryView = document.getElementById('recoveryView');
+      const dashboardView = document.getElementById('dashboardView');
 
-      // 2. SUBTLE, EXECUTIVE 3D MOUSE-TILT ON DESKTOP
+      // 2. Subtle, executive 3D mouse-tilt on desktop
       const maxTilt = 5;
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      tiltCard.addEventListener('mousemove', (e) => {
+      loginCard.addEventListener('mousemove', (event) => {
         if (prefersReducedMotion || window.innerWidth < 768) return;
-        const rect = tiltCard.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+        const rect = loginCard.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
 
         const rotateX = ((y - centerY) / centerY) * -maxTilt;
         const rotateY = ((x - centerX) / centerX) * maxTilt;
 
-        tiltCard.classList.remove('tilt-card-reset');
-        tiltCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        loginCard.classList.remove('portal-card-reset');
+        loginCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
 
-        cardSheen.style.setProperty('--sheen-x', `${x}px`);
-        cardSheen.style.setProperty('--sheen-y', `${y}px`);
+        cursorGlow.style.setProperty('--sheen-x', `${x}px`);
+        cursorGlow.style.setProperty('--sheen-y', `${y}px`);
       });
 
-      tiltCard.addEventListener('mouseleave', () => {
-        tiltCard.classList.add('tilt-card-reset');
-        tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      loginCard.addEventListener('mouseleave', () => {
+        loginCard.classList.add('portal-card-reset');
+        loginCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
       });
 
-      // 3. SLOW 3D ISOMETRIC CRYSTAL PRISMS & PARALLAX IN OPEN DIAGONAL SPACES
+      // 3. Slow 3D Isometric Crystal Prisms & Parallax in Open Diagonal Spaces
       let targetMouseX = 0;
       let targetMouseY = 0;
       let currentMouseX = 0;
       let currentMouseY = 0;
 
-      window.addEventListener('mousemove', (e) => {
+      window.addEventListener('mousemove', (event) => {
         if (prefersReducedMotion) return;
-        targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-        targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        targetMouseX = (event.clientX / window.innerWidth - 0.5) * 2;
+        targetMouseY = (event.clientY / window.innerHeight - 0.5) * 2;
       });
 
       const canvas = document.getElementById('crystal-3d-canvas');
@@ -655,6 +530,7 @@
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
 
+      // Build 6-sided hexagonal crystal prism
       function buildCrystalPrism() {
         const vertices = [{ x: 0, y: -1.75, z: 0 }];
         const sides = 6;
@@ -676,6 +552,7 @@
         return { vertices, edges };
       }
 
+      // Build 8-faced octahedron crystal
       function buildOctahedron() {
         const vertices = [
           { x: 0, y: -1.35, z: 0 },
@@ -829,119 +706,119 @@
       }
       requestAnimationFrame(animateBackground);
 
-      // 4. ROLE SWITCHER LOGIC
-      roleTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const selectedRole = tab.getAttribute('data-role');
-          if (!roleConfigs[selectedRole]) return;
-          currentRole = selectedRole;
+      // 4. Helper function to display error or success messages
+      function showAlert(message, isError = true) {
+        alertBox.textContent = message;
+        alertBox.className = isError
+          ? 'mb-4 p-3 rounded-xl text-xs font-medium border bg-red-50 border-red-200 text-red-700'
+          : 'mb-4 p-3 rounded-xl text-xs font-medium border bg-emerald-50 border-emerald-200 text-emerald-800';
+      }
 
-          roleTabs.forEach((btn) => {
-            btn.classList.remove('active', 'bg-[#F8BE14]', 'text-[#0D2159]', 'shadow-sm', 'font-extrabold');
-            btn.classList.add('text-slate-600', 'font-semibold');
+      // 5. Switch portal role tabs (Student, Faculty, Placement, HOD, Admin)
+      roleButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          activeRole = button.dataset.role;
+
+          // Reset all tabs to inactive style, then highlight clicked tab
+          roleButtons.forEach((btn) => {
+            btn.className = 'role-btn py-2 px-1 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#09193A] cursor-pointer';
           });
-          tab.classList.add('active', 'bg-[#F8BE14]', 'text-[#0D2159]', 'shadow-sm', 'font-extrabold');
-          tab.classList.remove('text-slate-600', 'font-semibold');
+          button.className = 'role-btn py-2 px-1 rounded-xl text-xs font-extrabold bg-[#F8BE14] text-[#09193A] shadow-sm cursor-pointer';
 
-          const cfg = roleConfigs[selectedRole];
-          userIdLabel.textContent = cfg.label;
-          userIdInput.placeholder = cfg.placeholder;
-          submitBtnText.textContent = cfg.ctaText;
-          hideFeedback();
+          // Update input label, placeholder, and button text
+          userIdLabel.textContent = roleSettings[activeRole].label;
+          userIdInput.placeholder = roleSettings[activeRole].placeholder;
+          loginBtnLabel.textContent = roleSettings[activeRole].btn;
+          alertBox.classList.add('hidden');
         });
       });
 
-      // 5. PASSWORD SHOW / HIDE TOGGLE
+      // 6. Toggle password visibility (Show / Hide)
       togglePasswordBtn.addEventListener('click', () => {
-        const isPassword = passwordInput.type === 'password';
-        passwordInput.type = isPassword ? 'text' : 'password';
-        eyeOpen.classList.toggle('hidden', isPassword);
-        eyeClosed.classList.toggle('hidden', !isPassword);
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePasswordBtn.textContent = isHidden ? 'Hide' : 'Show';
       });
 
-      // 6. INLINE FEEDBACK HELPER
-      function showFeedback(message, type = 'error') {
-        formFeedback.textContent = message;
-        formFeedback.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'text-red-700', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
-        if (type === 'error') {
-          formFeedback.classList.add('bg-red-50', 'border-red-200', 'text-red-700');
-        } else {
-          formFeedback.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+      // 7. Handle Login Form submission -> Send data to Flask /api/login
+      document.getElementById('loginForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        alertBox.classList.add('hidden');
+
+        const userId = userIdInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        // Update button text while waiting for Flask response
+        loginBtnLabel.textContent = 'Authenticating...';
+
+        try {
+          const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ role: activeRole, userId: userId, password: password })
+          });
+
+          const result = await response.json();
+          loginBtnLabel.textContent = roleSettings[activeRole].btn;
+
+          // If Flask returns a validation error, display it
+          if (!response.ok || !result.success) {
+            showAlert(result.message || 'Login failed.');
+            return;
+          }
+
+          // Update browser URL to /dashboard/<role> without reloading the page
+          window.history.pushState({}, '', result.redirectUrl);
+
+          // Populate user details and switch to the Dashboard View
+          document.getElementById('welcomeUserTitle').textContent = `Welcome, ${result.user.userId}`;
+          document.getElementById('welcomeRoleText').textContent = result.user.roleTitle;
+          loginView.classList.add('hidden');
+          dashboardView.classList.remove('hidden');
+        } catch (error) {
+          loginBtnLabel.textContent = roleSettings[activeRole].btn;
+          showAlert('Cannot connect to Flask server. Make sure app.py is running.');
         }
-      }
-
-      function hideFeedback() {
-        formFeedback.classList.add('hidden');
-      }
-
-      // 7. AUTHENTICATION FLOW
-      function authenticateUser(userId) {
-        const cfg = roleConfigs[currentRole];
-        submitBtnText.textContent = 'Authenticating...';
-        submitBtnArrow.classList.add('hidden');
-        submitSpinner.classList.remove('hidden');
-
-        setTimeout(() => {
-          submitBtnText.textContent = cfg.ctaText;
-          submitBtnArrow.classList.remove('hidden');
-          submitSpinner.classList.add('hidden');
-
-          authUserTitle.textContent = `Welcome, ${userId.toUpperCase()}`;
-          authRoleBadge.textContent = cfg.roleTitle;
-
-          loginFormView.classList.add('hidden');
-          recoveryView.classList.add('hidden');
-          authenticatedView.classList.remove('hidden');
-        }, 650);
-      }
-
-      loginForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        hideFeedback();
-
-        const idVal = userIdInput.value.trim();
-        const passVal = passwordInput.value.trim();
-
-        if (!idVal) {
-          showFeedback('Please enter your Register Number or Official ID.');
-          userIdInput.focus();
-          return;
-        }
-        if (passVal.length < 4) {
-          showFeedback('Please enter your portal password (at least 4 characters).');
-          passwordInput.focus();
-          return;
-        }
-
-        authenticateUser(idVal);
       });
 
-      // Sign Out
-      logoutPreviewBtn.addEventListener('click', () => {
-        authenticatedView.classList.add('hidden');
-        loginFormView.classList.remove('hidden');
+      // 8. Handle Sign Out -> Clear Flask session via /api/logout
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        await fetch('/api/logout', { method: 'POST' });
+        window.history.pushState({}, '', '/');
+
+        // Reset password and return to Login View
         passwordInput.value = '';
-        hideFeedback();
+        dashboardView.classList.add('hidden');
+        loginView.classList.remove('hidden');
       });
 
-      // 8. FORGOT PASSWORD RECOVERY VIEW
-      forgotPasswordBtn.addEventListener('click', () => {
-        loginFormView.classList.add('hidden');
+      // 9. Switch between Login View and Forgot Password View
+      document.getElementById('openRecoveryBtn').addEventListener('click', () => {
+        loginView.classList.add('hidden');
         recoveryView.classList.remove('hidden');
-        recoveryStatus.classList.add('hidden');
+        document.getElementById('recoveryMessage').classList.add('hidden');
       });
 
-      backFromRecoveryBtn.addEventListener('click', () => {
+      document.getElementById('backToLoginBtn').addEventListener('click', () => {
         recoveryView.classList.add('hidden');
-        loginFormView.classList.remove('hidden');
+        loginView.classList.remove('hidden');
       });
 
-      recoveryForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const val = document.getElementById('recovery-input').value.trim();
-        if (!val) return;
-        recoveryStatus.textContent = `Password reset link sent to the registered SMVEC address for "${val}".`;
-        recoveryStatus.classList.remove('hidden');
+      // 10. Handle Password Recovery Form -> Send data to Flask /api/recover
+      document.getElementById('recoveryForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const recoveryId = document.getElementById('recoveryInput').value.trim();
+        const recoveryMessage = document.getElementById('recoveryMessage');
+
+        const response = await fetch('/api/recover', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ role: activeRole, recoveryId: recoveryId })
+        });
+
+        const result = await response.json();
+        recoveryMessage.textContent = result.message;
+        recoveryMessage.classList.remove('hidden');
       });
     });
   </script>
