@@ -51,13 +51,13 @@ def login_page():
     # Render LOGIN.html and pass the currently logged-in user (or None if logged out)
     return render_template("LOGIN.html", user=session.get("user"))
 
-@app.route("/api/recover", methods=["POST"])
+@app.route("/api/recover", methods=["GET","POST"])
 def mail_recovery():
     # data = request.get_json(silent=True) or {}
     # resetMail = data.get("recoverId").strip().lower()
     # print(resetMail)
     # Render LOGIN.html and pass the currently logged-in user (or None if logged out)
-    return render_template("RECOVER.html", user=session.get("user"))
+    return render_template("RECOVER.html")
 
 
 # Route 2: Login API Endpoint (receives JSON data from the login form)
