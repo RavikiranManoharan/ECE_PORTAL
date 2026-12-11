@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMVEC ECE | Semester Results &amp; CGPA Updates</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            smvec: {
+              navy: '#09193A',
+              royal: '#162E7A',
+              cobalt: '#1E3A8A',
+              gold: '#F8BE14',
+              amber: '#F59E0B',
+              ivory: '#FFFDF5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFBEB;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Slow, Serene ECE Circuit Signal Flow */
+    @keyframes signalFlow {
+      0% { stroke-dashoffset: 1100; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    /* Slow Ambient Aurora Drift */
+    @keyframes auroraDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0) scale(1.04); }
+    }
+
+    @keyframes auroraDriftReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-16px, 14px, 0) scale(1.03); }
+    }
+
+    .circuit-pulse-slow {
+      stroke-dasharray: 95 1005;
+      animation: signalFlow 16s linear infinite;
+    }
+
+    .circuit-pulse-reverse {
+      stroke-dasharray: 80 1020;
+      animation: signalFlow 20s linear infinite reverse;
+    }
+
+    .aurora-blob-1 {
+      animation: auroraDrift 18s ease-in-out infinite;
+    }
+
+    .aurora-blob-2 {
+      animation: auroraDriftReverse 22s ease-in-out infinite;
+    }
+
+    /* Warm Ivory Card with Golden-Yellow Border & Multi-Layered Ambient Glow */
+    .golden-glow-card {
+      background-color: rgba(255, 253, 245, 0.97);
+      border: 2px solid rgba(248, 190, 20, 0.68);
+      box-shadow:
+        0 26px 65px -12px rgba(248, 190, 20, 0.38),
+        0 0 36px rgba(245, 158, 11, 0.22),
+        0 18px 42px -15px rgba(9, 25, 58, 0.32);
+    }
+
+    /* Crisp Input & Select Focus Ring */
+    .portal-input:focus {
+      border-color: #09193A;
+      box-shadow: 0 0 0 3.5px rgba(9, 25, 58, 0.1);
+    }
+
+    /* Smooth Table Drawer Reveal */
+    @keyframes panelReveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-panel-reveal {
+      animation: panelReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .circuit-pulse-slow,
+      .circuit-pulse-reverse,
+      .aurora-blob-1,
+      .aurora-blob-2,
+      .animate-panel-reveal {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-300 selection:text-[#09193A] relative">
+
+  <!-- =========================================================
+       ASYMMETRIC DIAGONAL SPLIT BACKGROUND (~62% GOLDEN CREAM / ~38% ROYAL NAVY)
+       WITH SOFT AURORA BLOBS, 3D ISOMETRIC PRISMS & ECE PCB CIRCUIT TRACES
+       ========================================================= -->
+  <div id="parallax-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <!-- Base Warm Golden-Cream Canvas -->
+    <div class="absolute inset-0 bg-gradient-to-br from-[#FFFDF5] via-[#FEF7DC] to-[#FEF3C7]"></div>
+
+    <!-- Soft Aurora Blobs (Golden Cream Region) -->
+    <div class="aurora-blob-1 absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-amber-300/35 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[35%] left-[8%] w-[420px] h-[420px] rounded-full bg-yellow-200/45 blur-[110px]"></div>
+
+    <!-- Asymmetric Diagonal Partition Wedge (~38% Lower-Right Deep Royal Navy) & Glowing Amber Seam -->
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="smvecDiagonalNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#162E7A" />
+          <stop offset="55%" stop-color="#0D2159" />
+          <stop offset="100%" stop-color="#09193A" />
+        </linearGradient>
+        <linearGradient id="diagonalGoldSeam" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="1" />
+          <stop offset="100%" stop-color="#FDE047" stop-opacity="0.75" />
+        </linearGradient>
+      </defs>
+
+      <!-- Asymmetric Diagonal Polygon -->
+      <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecDiagonalNavy)" />
+
+      <!-- Soft Translucent Gold-Tinted Accent Ribbon Parallel to the Diagonal -->
+      <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248, 190, 20, 0.24)" />
+
+      <!-- Crisp Golden-Amber Diagonal Divider Line -->
+      <line x1="1110" y1="0" x2="490" y2="900" stroke="url(#diagonalGoldSeam)" stroke-width="3" />
+    </svg>
+
+    <!-- Soft Aurora Glow Inside the Royal Navy Diagonal Wedge -->
+    <div class="aurora-blob-1 absolute bottom-[-10%] right-[-6%] w-[480px] h-[480px] rounded-full bg-blue-500/20 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[22%] right-[4%] w-[320px] h-[320px] rounded-full bg-amber-400/15 blur-[100px]"></div>
+
+    <!-- Interactive 3D Isometric Crystal Prisms Canvas -->
+    <canvas id="crystal-3d-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+    <!-- ECE PCB Circuit Ribbons -->
+    <svg data-parallax-depth="0.012" class="parallax-layer w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="navyCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#09193A" stop-opacity="0" />
+          <stop offset="50%" stop-color="#09193A" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="goldCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F8BE14" stop-opacity="0" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <!-- Upper-Left Sunlit Cream Side: Delicate ECE PCB Traces -->
+      <g stroke="rgba(9, 25, 58, 0.11)" stroke-width="1.4" fill="none">
+        <path d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+        <path d="M-20 255 H125 L180 310 H315" />
+        <path d="M90 0 V115 L145 170 H265" />
+      </g>
+      <g stroke="url(#navyCircuitPulse)" stroke-width="2" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-slow" d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+      </g>
+      <g fill="#FFFDF5" stroke="#09193A" stroke-width="1.6" opacity="0.65">
+        <circle cx="345" cy="265" r="4" />
+        <circle cx="445" cy="225" r="3.5" />
+        <circle cx="265" cy="170" r="3.5" />
+      </g>
+
+      <!-- Lower-Right Royal Navy Wedge: Delicate Golden ECE PCB Traces -->
+      <g stroke="rgba(248, 190, 20, 0.18)" stroke-width="1.4" fill="none">
+        <path d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+        <path d="M1460 670 H1290 L1235 615 H1100" />
+        <path d="M1260 900 V765 L1205 710 H1080" />
+      </g>
+      <g stroke="url(#goldCircuitPulse)" stroke-width="2.1" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-reverse" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+      </g>
+      <g fill="#09193A" stroke="#F8BE14" stroke-width="1.6" opacity="0.85">
+        <circle cx="1065" cy="565" r="4" />
+        <circle cx="965" cy="605" r="3.5" />
+        <circle cx="1080" cy="710" r="3.5" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       MAIN CENTERED WORKSPACE STAGE
+       ========================================================= -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-9 space-y-6">
+
+    <!-- COMPACT TOP ACTION BAR (Faculty Staff Badge + On-Demand Table Toggle) -->
+    <div class="golden-glow-card rounded-2xl px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 backdrop-blur-xl">
+      <div class="flex items-center gap-2.5 text-center sm:text-left">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#09193A] text-[#F8BE14] text-xs font-extrabold tracking-wide uppercase shadow-xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#F8BE14]"></span>
+          Faculty Staff Access
+        </span>
+        <span class="text-xs sm:text-sm font-bold text-[#09193A]">
+          Academic &amp; CGPA Management
+        </span>
+      </div>
+
+      <!-- On-Demand Tabular View Toggle Button -->
+      <button
+        type="button"
+        id="toggle-records-btn"
+        aria-expanded="false"
+        aria-controls="records-table-panel"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#F8BE14] to-[#F59E0B] hover:from-[#FACC15] hover:to-[#F59E0B] text-[#09193A] font-display font-extrabold text-xs sm:text-[13px] shadow-md shadow-amber-500/25 border border-amber-300 transition-all active:scale-[0.99] cursor-pointer"
+      >
+        <svg id="table-toggle-icon" class="w-4 h-4 text-[#09193A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/>
+        </svg>
+        <span id="toggle-records-label">View Student Records Table (5)</span>
+      </button>
+    </div>
+
+    <!-- =========================================================
+         PRIMARY FACULTY ENTRY & UPDATE CARD
+         ========================================================= -->
+    <section id="entry-card-section" class="golden-glow-card rounded-[28px] backdrop-blur-xl overflow-hidden">
+      <!-- Centered Top Gold-Navy-Gold Accent Pill Bar -->
+      <div class="flex justify-center pt-0">
+        <div class="w-32 h-1.5 rounded-b-full bg-gradient-to-r from-[#F8BE14] via-[#09193A] to-[#F8BE14]"></div>
+      </div>
+
+      <div class="px-5 sm:px-9 pt-6 pb-8">
+        <!-- Official SMVEC Lotus & Open-Book Emblem + Institutional Heading -->
+        <div class="flex flex-col items-center text-center mb-6">
+          <div class="w-16 h-16 rounded-2xl bg-white border border-amber-200/90 shadow-md shadow-amber-500/15 p-2 flex items-center justify-center mb-3">
+            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SMVEC Official Emblem">
+              <!-- Golden-Amber Sunburst / Lotus Rays -->
+              <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
+              <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
+              <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
+              <path d="M16 30 C27 34, 37 40, 43 48 C32 45, 22 39, 16 30 Z" fill="#DDA01E"/>
+              <path d="M84 30 C78 39, 68 45, 57 48 C63 40, 73 34, 84 30 Z" fill="#DDA01E"/>
+              <path d="M39 10 C42 15, 43 20, 42 25 C39 20, 38 15, 39 10 Z" fill="#DDA01E"/>
+              <path d="M61 10 C62 15, 61 20, 58 25 C57 20, 58 15, 61 10 Z" fill="#DDA01E"/>
+              <path d="M22 21 C26 24, 29 28, 30 33 C25 30, 23 26, 22 21 Z" fill="#DDA01E"/>
+              <path d="M78 21 C77 26, 75 30, 70 33 C71 28, 74 24, 78 21 Z" fill="#DDA01E"/>
+              <path d="M12 41 C17 41, 21 43, 24 46 C19 46, 15 45, 12 41 Z" fill="#DDA01E"/>
+              <path d="M88 41 C85 45, 81 46, 76 46 C79 43, 83 41, 88 41 Z" fill="#DDA01E"/>
+
+              <!-- Royal Blue Segmented Lotus / Open-Book Semicircle Base -->
+              <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#2A3990"/>
+              <path d="M50 53 V91" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M40 51 C45 51, 48.5 53.5, 50 57 C51.5 53.5, 55 51, 60 51" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M44 52 V73 M56 52 V73" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M11 64 H31 M69 64 H89" stroke="#FFFFFF" stroke-width="2.5"/>
+              <path d="M24 81 L36 71 M76 81 L64 71" stroke="#FFFFFF" stroke-width="2.5"/>
+            </svg>
+          </div>
+
+          <h1 class="font-display text-xl sm:text-2xl font-extrabold text-[#09193A] tracking-tight">
+            Sri Manakula Vinayagar Engineering College
+          </h1>
+
+          <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+            <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#09193A] text-[#F8BE14] font-display text-xs sm:text-sm font-bold tracking-wide shadow-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F8BE14]"></span>
+              Semester Results &amp; CGPA Updates
+            </span>
+          </div>
+        </div>
+
+        <!-- Mode Indicator Strip ('New Record' vs 'Editing Existing Record') -->
+        <div id="mode-indicator-bar" class="mb-5 px-4 py-2.5 rounded-2xl bg-[#FEF3C7]/85 border border-[#FDE68A] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="mode-dot" class="w-2.5 h-2.5 rounded-full bg-[#09193A]"></span>
+            <span id="mode-status-text" class="text-xs sm:text-[13px] font-extrabold text-[#09193A]">
+              Mode: New Semester Record Entry
+            </span>
+          </div>
+          <span id="mode-helper-hint" class="text-[11px] font-medium text-slate-600">
+            Entering an existing Register No. &amp; Semester automatically loads its record for editing
+          </span>
+        </div>
+
+        <!-- Inline Toast / Confirmation Alert Banner (Never uses alert()) -->
+        <div id="toast-banner" class="hidden mb-5 p-3.5 rounded-2xl border text-xs sm:text-[13px] font-semibold flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span id="toast-icon" class="shrink-0"></span>
+            <span id="toast-message"></span>
+          </div>
+          <button type="button" id="dismiss-toast" class="text-xs font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+        </div>
+
+        <!-- =====================================================
+             STRUCTURED 2-COLUMN FACULTY ENTRY & UPDATE FORM
+             ===================================================== -->
+        <form id="cgpa-entry-form" class="space-y-5" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+
+            <!-- 1. Student Register Number -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="reg-no" class="block text-xs font-bold text-[#09193A]">
+                  Student Register Number <span class="text-red-600">*</span>
+                </label>
+                <span id="lookup-pill" class="text-[11px] font-bold text-[#162E7A]">
+                  e.g., 23EC045
+                </span>
+              </div>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/>
+                  </svg>
+                </span>
+                <input
+                  id="reg-no"
+                  type="text"
+                  placeholder="Enter Register No. (e.g., 23EC045)"
+                  class="portal-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200/95 text-sm font-semibold uppercase text-slate-900 placeholder:normal-case placeholder:font-normal placeholder:text-slate-400 focus:outline-none transition"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- 2. Student Full Name -->
+            <div>
+              <label for="student-name" class="block text-xs font-bold text-[#09193A] mb-1.5">
+                Student Full Name <span class="text-red-600">*</span>
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <input
+                  id="student-name"
+                  type="text"
+                  placeholder="e.g., Aarav K."
+                  class="portal-input w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200/95 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none transition"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- 3. Batch / Year & Section -->
+            <div>
+              <label for="batch-section" class="block text-xs font-bold text-[#09193A] mb-1.5">
+                Batch / Year &amp; Section <span class="text-red-600">*</span>
+              </label>
+              <select
+                id="batch-section"
+                class="portal-input w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200/95 text-sm font-medium text-slate-900 focus:outline-none transition cursor-pointer"
+              >
+                <option value="2023–2027 • III Year ECE - A">2023–2027 • III Year ECE - A</option>
+                <option value="2023–2027 • III Year ECE - B">2023–2027 • III Year ECE - B</option>
+                <option value="2023–2027 • III Year ECE - C">2023–2027 • III Year ECE - C</option>
+                <option value="2022–2026 • IV Year ECE - A">2022–2026 • IV Year ECE - A</option>
+                <option value="2022–2026 • IV Year ECE - B">2022–2026 • IV Year ECE - B</option>
+                <option value="2024–2028 • II Year ECE - A">2024–2028 • II Year ECE - A</option>
+                <option value="2024–2028 • II Year ECE - B">2024–2028 • II Year ECE - B</option>
+                <option value="2025–2029 • I Year ECE - A">2025–2029 • I Year ECE - A</option>
+              </select>
+            </div>
+
+            <!-- 4. Semester Selector (Semester 1 through Semester 8) -->
+            <div>
+              <label for="semester-select" class="block text-xs font-bold text-[#09193A] mb-1.5">
+                Semester <span class="text-red-600">*</span>
+              </label>
+              <select
+                id="semester-select"
+                class="portal-input w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200/95 text-sm font-medium text-slate-900 focus:outline-none transition cursor-pointer"
+              >
+                <option value="Semester 1">Semester 1</option>
+                <option value="Semester 2">Semester 2</option>
+                <option value="Semester 3">Semester 3</option>
+                <option value="Semester 4">Semester 4</option>
+                <option value="Semester 5" selected>Semester 5</option>
+                <option value="Semester 6">Semester 6</option>
+                <option value="Semester 7">Semester 7</option>
+                <option value="Semester 8">Semester 8</option>
+              </select>
+            </div>
+
+            <!-- 5. Obtained SGPA (0.00 to 10.00) with Live Grade Classification Badge -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="sgpa-input" class="block text-xs font-bold text-[#09193A]">
+                  Obtained SGPA (0.00 – 10.00) <span class="text-red-600">*</span>
+                </label>
+                <span
+                  id="sgpa-grade-badge"
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200"
+                >
+                  Enter SGPA
+                </span>
+              </div>
+              <input
+                id="sgpa-input"
+                type="number"
+                min="0"
+                max="10"
+                step="0.01"
+                placeholder="e.g., 8.74"
+                class="portal-input w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200/95 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none transition"
+                required
+              />
+            </div>
+
+            <!-- 6. Cumulative CGPA (0.00 to 10.00) -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="cgpa-input" class="block text-xs font-bold text-[#09193A]">
+                  Cumulative CGPA (0.00 – 10.00) <span class="text-red-600">*</span>
+                </label>
+                <span id="cgpa-status-hint" class="text-[11px] font-semibold text-slate-500">
+                  10-Point Scale
+                </span>
+              </div>
+              <input
+                id="cgpa-input"
+                type="number"
+                min="0"
+                max="10"
+                step="0.01"
+                placeholder="e.g., 8.56"
+                class="portal-input w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200/95 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none transition"
+                required
+              />
+            </div>
+
+            <!-- 7. Standing Arrears Count + Conditional Arrear Subject Codes -->
+            <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-4 p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200/80">
+              <div class="sm:col-span-4">
+                <label for="arrears-count" class="block text-xs font-bold text-[#09193A] mb-1.5">
+                  Standing Arrears Count
+                </label>
+                <input
+                  id="arrears-count"
+                  type="number"
+                  min="0"
+                  max="20"
+                  step="1"
+                  value="0"
+                  class="portal-input w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-bold text-slate-900 focus:outline-none transition"
+                />
+              </div>
+
+              <div class="sm:col-span-8">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="arrear-codes" class="block text-xs font-bold text-[#09193A]">
+                    Arrear Subject Codes
+                  </label>
+                  <span id="arrear-codes-hint" class="text-[11px] font-medium text-slate-500">
+                    Disabled when arrears = 0
+                  </span>
+                </div>
+                <input
+                  id="arrear-codes"
+                  type="text"
+                  disabled
+                  placeholder="e.g., EC3501, MA3355"
+                  class="portal-input w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-medium uppercase text-slate-800 placeholder:normal-case placeholder:text-slate-400 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none transition"
+                />
+              </div>
+            </div>
+
+            <!-- 8. Verification Status Selector -->
+            <div class="md:col-span-2">
+              <label for="verification-status" class="block text-xs font-bold text-[#09193A] mb-1.5">
+                Verification Status
+              </label>
+              <select
+                id="verification-status"
+                class="portal-input w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200/95 text-sm font-semibold text-[#09193A] focus:outline-none transition cursor-pointer"
+              >
+                <option value="Verified by Faculty">Verified by Faculty</option>
+                <option value="Pending HOD Approval">Pending HOD Approval</option>
+                <option value="Re-evaluation">Re-evaluation</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Primary CTA & Clear Form Action Row -->
+          <div class="pt-3 flex flex-col sm:flex-row items-center gap-3">
+            <button
+              type="submit"
+              id="save-record-btn"
+              class="w-full sm:flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#162E7A] to-[#09193A] hover:from-[#1E3A8A] hover:to-[#0D2159] text-white font-display font-bold text-sm sm:text-[15px] tracking-wide shadow-lg shadow-[#09193A]/25 flex items-center justify-center gap-2 transition-all active:scale-[0.99] cursor-pointer"
+            >
+              <span id="save-btn-label">Save Semester Record</span>
+              <svg class="w-4 h-4 text-[#F8BE14]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="clear-form-btn"
+              class="w-full sm:w-auto py-3.5 px-6 rounded-xl bg-[#FEF3C7] hover:bg-amber-200/90 text-[#09193A] border border-[#FDE68A] font-display font-bold text-sm transition cursor-pointer"
+            >
+              Clear Form
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         COLLAPSIBLE / ON-DEMAND STUDENT RECORDS TABLE PANEL
+         (Hidden by default until 'View Student Records Table' is clicked)
+         ========================================================= -->
+    <section
+      id="records-table-panel"
+      class="hidden golden-glow-card rounded-[28px] backdrop-blur-xl overflow-hidden"
+    >
+      <!-- Top Accent Bar -->
+      <div class="flex justify-center pt-0">
+        <div class="w-32 h-1.5 rounded-b-full bg-gradient-to-r from-[#F8BE14] via-[#09193A] to-[#F8BE14]"></div>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-5">
+        <!-- Table Header & Summary Metrics -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-amber-200/80">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#09193A] text-[#F8BE14] text-[11px] font-bold uppercase tracking-wider mb-1">
+              Central Student Database • ECE Records
+            </div>
+            <h2 class="font-display text-lg sm:text-xl font-extrabold text-[#09193A]">
+              Fed Semester Results &amp; CGPA Ledger
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span id="stat-total-badge" class="px-3 py-1.5 rounded-xl bg-white border border-amber-200 text-[#09193A]">
+              Total: 5
+            </span>
+            <span id="stat-clear-badge" class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
+              All Clear: 3
+            </span>
+            <span id="stat-arrear-badge" class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800">
+              Arrears: 2
+            </span>
+          </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <!-- Search by Register No or Student Name -->
+          <div class="sm:col-span-6 relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input
+              id="table-search-input"
+              type="text"
+              placeholder="Search by Register No. or Student Name..."
+              class="portal-input w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none"
+            />
+          </div>
+
+          <!-- Filter by Semester -->
+          <div class="sm:col-span-3">
+            <select
+              id="filter-semester"
+              class="portal-input w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-[#09193A] focus:outline-none cursor-pointer"
+            >
+              <option value="ALL">All Semesters</option>
+              <option value="Semester 1">Semester 1</option>
+              <option value="Semester 2">Semester 2</option>
+              <option value="Semester 3">Semester 3</option>
+              <option value="Semester 4">Semester 4</option>
+              <option value="Semester 5">Semester 5</option>
+              <option value="Semester 6">Semester 6</option>
+              <option value="Semester 7">Semester 7</option>
+              <option value="Semester 8">Semester 8</option>
+            </select>
+          </div>
+
+          <!-- Filter by Arrear Status -->
+          <div class="sm:col-span-3">
+            <select
+              id="filter-arrears"
+              class="portal-input w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-[#09193A] focus:outline-none cursor-pointer"
+            >
+              <option value="ALL">All Arrear Status</option>
+              <option value="CLEAR">No Arrears (0)</option>
+              <option value="ARREARS">Has Arrears (&gt; 0)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Responsive Tabular Container -->
+        <div class="overflow-x-auto rounded-2xl border border-amber-200/90 bg-white shadow-xs">
+          <table class="w-full text-left border-collapse min-w-[860px]">
+            <thead>
+              <tr class="bg-[#09193A] text-white text-[11px] font-bold uppercase tracking-wider">
+                <th class="py-3.5 px-4">Register No.</th>
+                <th class="py-3.5 px-4">Student Name</th>
+                <th class="py-3.5 px-4">Batch / Sec</th>
+                <th class="py-3.5 px-4">Semester</th>
+                <th class="py-3.5 px-4 text-center">SGPA</th>
+                <th class="py-3.5 px-4 text-center">CGPA</th>
+                <th class="py-3.5 px-4">Arrears</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4">Last Updated</th>
+                <th class="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="records-table-body" class="divide-y divide-slate-100 text-xs sm:text-[13px]">
+              <!-- Dynamically rendered rows -->
+            </tbody>
+          </table>
+
+          <!-- Empty Filter State -->
+          <div id="empty-table-state" class="hidden py-10 px-4 text-center">
+            <p class="font-display font-bold text-sm text-[#09193A]">No matching student records found</p>
+            <p class="text-xs text-slate-500 mt-1">Adjust your search query or filter selections above.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT: 3D CRYSTAL PRISMS, CRUD LEDGER & LIVE VALIDATION
+       ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // =========================================================
+      // 1. STORAGE & INITIAL SEED DATA (5 SMVEC ECE Student Records)
+      // =========================================================
+      const STORAGE_KEY = 'smvec_ece_semester_records_v1';
+
+      const defaultRecords = [
+        {
+          id: '23EC045__Semester 5',
+          regNo: '23EC045',
+          name: 'Aarav K.',
+          batchSection: '2023–2027 • III Year ECE - A',
+          semester: 'Semester 5',
+          sgpa: 9.12,
+          cgpa: 8.94,
+          arrears: 0,
+          arrearCodes: '',
+          status: 'Verified by Faculty',
+          updatedAt: '10 Dec 2026, 10:15 AM'
+        },
+        {
+          id: '23EC078__Semester 5',
+          regNo: '23EC078',
+          name: 'Divya Bharathi S.',
+          batchSection: '2023–2027 • III Year ECE - B',
+          semester: 'Semester 5',
+          sgpa: 8.64,
+          cgpa: 8.51,
+          arrears: 0,
+          arrearCodes: '',
+          status: 'Verified by Faculty',
+          updatedAt: '10 Dec 2026, 11:02 AM'
+        },
+        {
+          id: '23EC112__Semester 5',
+          regNo: '23EC112',
+          name: 'Karthikeyan R.',
+          batchSection: '2023–2027 • III Year ECE - B',
+          semester: 'Semester 5',
+          sgpa: 6.45,
+          cgpa: 6.72,
+          arrears: 2,
+          arrearCodes: 'EC3501, MA3355',
+          status: 'Pending HOD Approval',
+          updatedAt: '10 Dec 2026, 02:30 PM'
+        },
+        {
+          id: '22EC019__Semester 7',
+          regNo: '22EC019',
+          name: 'Meenakshi Sundaram V.',
+          batchSection: '2022–2026 • IV Year ECE - A',
+          semester: 'Semester 7',
+          sgpa: 9.38,
+          cgpa: 9.18,
+          arrears: 0,
+          arrearCodes: '',
+          status: 'Verified by Faculty',
+          updatedAt: '09 Dec 2026, 04:45 PM'
+        },
+        {
+          id: '24EC034__Semester 3',
+          regNo: '24EC034',
+          name: 'Praveen Kumar M.',
+          batchSection: '2024–2028 • II Year ECE - A',
+          semester: 'Semester 3',
+          sgpa: 6.18,
+          cgpa: 6.40,
+          arrears: 1,
+          arrearCodes: 'EC3354',
+          status: 'Re-evaluation',
+          updatedAt: '09 Dec 2026, 05:20 PM'
+        }
+      ];
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultRecords));
+            return [...defaultRecords];
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [...defaultRecords];
+        } catch (err) {
+          return [...defaultRecords];
+        }
+      }
+
+      function saveRecordsToStorage(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+          // Graceful fallback if storage quota is restricted
+        }
+      }
+
+      let records = loadRecords();
+      let editingRecordId = null;
+      let pendingDeleteId = null;
+      let isTableVisible = false;
+
+      // =========================================================
+      // 2. DOM REFERENCES
+      // =========================================================
+      const toggleRecordsBtn = document.getElementById('toggle-records-btn');
+      const toggleRecordsLabel = document.getElementById('toggle-records-label');
+      const recordsTablePanel = document.getElementById('records-table-panel');
+
+      const entryCardSection = document.getElementById('entry-card-section');
+      const modeIndicatorBar = document.getElementById('mode-indicator-bar');
+      const modeDot = document.getElementById('mode-dot');
+      const modeStatusText = document.getElementById('mode-status-text');
+      const modeHelperHint = document.getElementById('mode-helper-hint');
+
+      const toastBanner = document.getElementById('toast-banner');
+      const toastIcon = document.getElementById('toast-icon');
+      const toastMessage = document.getElementById('toast-message');
+      const dismissToastBtn = document.getElementById('dismiss-toast');
+
+      const form = document.getElementById('cgpa-entry-form');
+      const regNoInput = document.getElementById('reg-no');
+      const lookupPill = document.getElementById('lookup-pill');
+      const studentNameInput = document.getElementById('student-name');
+      const batchSectionSelect = document.getElementById('batch-section');
+      const semesterSelect = document.getElementById('semester-select');
+      const sgpaInput = document.getElementById('sgpa-input');
+      const sgpaGradeBadge = document.getElementById('sgpa-grade-badge');
+      const cgpaInput = document.getElementById('cgpa-input');
+      const cgpaStatusHint = document.getElementById('cgpa-status-hint');
+      const arrearsCountInput = document.getElementById('arrears-count');
+      const arrearCodesInput = document.getElementById('arrear-codes');
+      const arrearCodesHint = document.getElementById('arrear-codes-hint');
+      const verificationSelect = document.getElementById('verification-status');
+      const saveBtnLabel = document.getElementById('save-btn-label');
+      const clearFormBtn = document.getElementById('clear-form-btn');
+
+      // Table & Filter Elements
+      const tableSearchInput = document.getElementById('table-search-input');
+      const filterSemesterSelect = document.getElementById('filter-semester');
+      const filterArrearsSelect = document.getElementById('filter-arrears');
+      const recordsTableBody = document.getElementById('records-table-body');
+      const emptyTableState = document.getElementById('empty-table-state');
+      const statTotalBadge = document.getElementById('stat-total-badge');
+      const statClearBadge = document.getElementById('stat-clear-badge');
+      const statArrearBadge = document.getElementById('stat-arrear-badge');
+
+      // =========================================================
+      // 3. HELPER FUNCTIONS (Formatting, Validation, Classification)
+      // =========================================================
+      function formatTimestamp() {
+        const now = new Date();
+        const datePart = now.toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+        const timePart = now.toLocaleTimeString('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+        return `${datePart}, ${timePart}`;
+      }
+
+      function showToast(message, variant = 'success') {
+        toastBanner.classList.remove(
+          'hidden',
+          'bg-emerald-50', 'border-emerald-300', 'text-emerald-900',
+          'bg-red-50', 'border-red-300', 'text-red-800',
+          'bg-amber-50', 'border-amber-300', 'text-[#09193A]'
+        );
+
+        if (variant === 'error') {
+          toastBanner.classList.add('bg-red-50', 'border-red-300', 'text-red-800');
+          toastIcon.textContent = '⚠';
+        } else if (variant === 'info') {
+          toastBanner.classList.add('bg-amber-50', 'border-amber-300', 'text-[#09193A]');
+          toastIcon.textContent = '✎';
+        } else {
+          toastBanner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+          toastIcon.textContent = '✓';
+        }
+
+        toastMessage.textContent = message;
+      }
+
+      function hideToast() {
+        toastBanner.classList.add('hidden');
+      }
+
+      dismissToastBtn.addEventListener('click', hideToast);
+
+      function updateSgpaBadge() {
+        const raw = sgpaInput.value.trim();
+        sgpaGradeBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border';
+
+        if (raw === '') {
+          sgpaGradeBadge.textContent = 'Enter SGPA';
+          sgpaGradeBadge.classList.add('bg-slate-100', 'text-slate-500', 'border-slate-200');
+          return;
+        }
+
+        const val = parseFloat(raw);
+        if (Number.isNaN(val) || val < 0 || val > 10) {
+          sgpaGradeBadge.textContent = 'Invalid (0.00–10.00)';
+          sgpaGradeBadge.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+        } else if (val >= 8.5) {
+          sgpaGradeBadge.textContent = 'First Class with Distinction';
+          sgpaGradeBadge.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+        } else if (val >= 6.5) {
+          sgpaGradeBadge.textContent = 'First Class';
+          sgpaGradeBadge.classList.add('bg-blue-50', 'text-[#162E7A]', 'border-blue-200');
+        } else if (val >= 5.0) {
+          sgpaGradeBadge.textContent = 'Pass';
+          sgpaGradeBadge.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
+        } else {
+          sgpaGradeBadge.textContent = 'Below Pass (< 5.0)';
+          sgpaGradeBadge.classList.add('bg-rose-50', 'text-rose-700', 'border-rose-200');
+        }
+      }
+
+      function updateCgpaHint() {
+        const raw = cgpaInput.value.trim();
+        if (raw === '') {
+          cgpaStatusHint.textContent = '10-Point Scale';
+          cgpaStatusHint.className = 'text-[11px] font-semibold text-slate-500';
+          return;
+        }
+        const val = parseFloat(raw);
+        if (Number.isNaN(val) || val < 0 || val > 10) {
+          cgpaStatusHint.textContent = 'Must be 0.00 – 10.00';
+          cgpaStatusHint.className = 'text-[11px] font-bold text-red-600';
+        } else {
+          cgpaStatusHint.textContent = `Valid (${val.toFixed(2)} / 10)`;
+          cgpaStatusHint.className = 'text-[11px] font-bold text-emerald-700';
+        }
+      }
+
+      function syncArrearCodesState() {
+        const count = parseInt(arrearsCountInput.value, 10) || 0;
+        if (count > 0) {
+          arrearCodesInput.disabled = false;
+          arrearCodesInput.classList.remove('bg-slate-100');
+          arrearCodesInput.classList.add('bg-white', 'border-amber-400');
+          arrearCodesHint.textContent = `Enter ${count} subject code${count > 1 ? 's' : ''} (comma-separated)`;
+          arrearCodesHint.className = 'text-[11px] font-bold text-amber-800';
+        } else {
+          arrearCodesInput.disabled = true;
+          arrearCodesInput.value = '';
+          arrearCodesInput.classList.remove('bg-white', 'border-amber-400');
+          arrearCodesInput.classList.add('bg-slate-100');
+          arrearCodesHint.textContent = 'Disabled when arrears = 0';
+          arrearCodesHint.className = 'text-[11px] font-medium text-slate-500';
+        }
+      }
+
+      function setFormMode(record = null) {
+        if (record) {
+          editingRecordId = record.id;
+          modeIndicatorBar.className = 'mb-5 px-4 py-2.5 rounded-2xl bg-[#09193A] text-white border border-[#F8BE14] flex flex-wrap items-center justify-between gap-2';
+          modeDot.className = 'w-2.5 h-2.5 rounded-full bg-[#F8BE14] animate-pulse';
+          modeStatusText.className = 'text-xs sm:text-[13px] font-extrabold text-[#F8BE14]';
+          modeStatusText.textContent = `Editing Record: ${record.regNo} (${record.semester})`;
+          modeHelperHint.className = 'text-[11px] font-medium text-blue-100';
+          modeHelperHint.textContent = 'Modify SGPA, CGPA, arrears or status below and click Update';
+          saveBtnLabel.textContent = 'Update Student Record';
+          lookupPill.textContent = 'Existing Record Loaded';
+          lookupPill.className = 'text-[11px] font-bold text-amber-700';
+        } else {
+          editingRecordId = null;
+          modeIndicatorBar.className = 'mb-5 px-4 py-2.5 rounded-2xl bg-[#FEF3C7]/85 border border-[#FDE68A] flex flex-wrap items-center justify-between gap-2';
+          modeDot.className = 'w-2.5 h-2.5 rounded-full bg-[#09193A]';
+          modeStatusText.className = 'text-xs sm:text-[13px] font-extrabold text-[#09193A]';
+          modeStatusText.textContent = 'Mode: New Semester Record Entry';
+          modeHelperHint.className = 'text-[11px] font-medium text-slate-600';
+          modeHelperHint.textContent = 'Entering an existing Register No. & Semester automatically loads its record for editing';
+          saveBtnLabel.textContent = 'Save Semester Record';
+          lookupPill.textContent = 'e.g., 23EC045';
+          lookupPill.className = 'text-[11px] font-bold text-[#162E7A]';
+        }
+      }
+
+      function resetFormToNew() {
+        form.reset();
+        semesterSelect.value = 'Semester 5';
+        arrearsCountInput.value = '0';
+        syncArrearCodesState();
+        updateSgpaBadge();
+        updateCgpaHint();
+        setFormMode(null);
+      }
+
+      // =========================================================
+      // 4. AUTO-LOOKUP WHEN REGISTER NUMBER OR SEMESTER CHANGES
+      // =========================================================
+      function checkExistingStudentRecord() {
+        const reg = regNoInput.value.trim().toUpperCase();
+        const sem = semesterSelect.value;
+
+        if (!reg) {
+          if (editingRecordId) setFormMode(null);
+          return;
+        }
+
+        // Exact match on Register Number + Semester
+        const exactMatch = records.find(
+          (r) => r.regNo.toUpperCase() === reg && r.semester === sem
+        );
+
+        if (exactMatch) {
+          studentNameInput.value = exactMatch.name;
+          batchSectionSelect.value = exactMatch.batchSection;
+          sgpaInput.value = exactMatch.sgpa.toFixed(2);
+          cgpaInput.value = exactMatch.cgpa.toFixed(2);
+          arrearsCountInput.value = exactMatch.arrears;
+          syncArrearCodesState();
+          arrearCodesInput.value = exactMatch.arrearCodes || '';
+          verificationSelect.value = exactMatch.status;
+          updateSgpaBadge();
+          updateCgpaHint();
+          setFormMode(exactMatch);
+          return;
+        }
+
+        // Partial match on Register Number in another semester -> prefill Student Name & Batch
+        const studentProfileMatch = records.find((r) => r.regNo.toUpperCase() === reg);
+        if (studentProfileMatch) {
+          if (!studentNameInput.value.trim()) {
+            studentNameInput.value = studentProfileMatch.name;
+          }
+          batchSectionSelect.value = studentProfileMatch.batchSection;
+          lookupPill.textContent = 'Student Found • New Semester';
+          lookupPill.className = 'text-[11px] font-bold text-emerald-700';
+          if (editingRecordId) setFormMode(null);
+        } else {
+          if (editingRecordId) setFormMode(null);
+          lookupPill.textContent = 'New Student Record';
+          lookupPill.className = 'text-[11px] font-bold text-[#162E7A]';
+        }
+      }
+
+      regNoInput.addEventListener('input', checkExistingStudentRecord);
+      semesterSelect.addEventListener('change', checkExistingStudentRecord);
+      sgpaInput.addEventListener('input', updateSgpaBadge);
+      cgpaInput.addEventListener('input', updateCgpaHint);
+      arrearsCountInput.addEventListener('input', syncArrearCodesState);
+
+      clearFormBtn.addEventListener('click', () => {
+        resetFormToNew();
+        hideToast();
+      });
+
+      // =========================================================
+      // 5. SAVE OR UPDATE RECORD SUBMISSION
+      // =========================================================
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        hideToast();
+
+        const regNo = regNoInput.value.trim().toUpperCase();
+        const name = studentNameInput.value.trim();
+        const batchSection = batchSectionSelect.value;
+        const semester = semesterSelect.value;
+        const sgpa = parseFloat(sgpaInput.value);
+        const cgpa = parseFloat(cgpaInput.value);
+        const arrears = Math.max(0, parseInt(arrearsCountInput.value, 10) || 0);
+        const arrearCodes = arrears > 0 ? arrearCodesInput.value.trim().toUpperCase() : '';
+        const status = verificationSelect.value;
+
+        if (!regNo || regNo.length < 4) {
+          showToast('Please enter a valid Student Register Number (e.g., 23EC045).', 'error');
+          regNoInput.focus();
+          return;
+        }
+
+        if (!name) {
+          showToast('Please enter the Student Full Name.', 'error');
+          studentNameInput.focus();
+          return;
+        }
+
+        if (Number.isNaN(sgpa) || sgpa < 0 || sgpa > 10) {
+          showToast('Obtained SGPA must be between 0.00 and 10.00.', 'error');
+          sgpaInput.focus();
+          return;
+        }
+
+        if (Number.isNaN(cgpa) || cgpa < 0 || cgpa > 10) {
+          showToast('Cumulative CGPA must be between 0.00 and 10.00.', 'error');
+          cgpaInput.focus();
+          return;
+        }
+
+        const compositeKey = `${regNo}__${semester}`;
+        const timestamp = formatTimestamp();
+
+        const payload = {
+          id: compositeKey,
+          regNo,
+          name,
+          batchSection,
+          semester,
+          sgpa: Number(sgpa.toFixed(2)),
+          cgpa: Number(cgpa.toFixed(2)),
+          arrears,
+          arrearCodes,
+          status,
+          updatedAt: timestamp
+        };
+
+        const existingIndex = records.findIndex(
+          (r) => r.id === editingRecordId || r.id === compositeKey
+        );
+
+        if (existingIndex !== -1) {
+          records[existingIndex] = payload;
+          saveRecordsToStorage(records);
+          renderTable();
+          updateToggleCount();
+          showToast(`Updated semester record for ${regNo} (${name}) — ${semester}.`, 'success');
+          resetFormToNew();
+        } else {
+          records.unshift(payload);
+          saveRecordsToStorage(records);
+          renderTable();
+          updateToggleCount();
+          showToast(`Saved new semester record for ${regNo} (${name}) — ${semester}.`, 'success');
+          resetFormToNew();
+        }
+      });
+
+      // =========================================================
+      // 6. ON-DEMAND COLLAPSIBLE TABLE TOGGLE & RENDERING
+      // =========================================================
+      function updateToggleCount() {
+        toggleRecordsLabel.textContent = isTableVisible
+          ? `Hide Records Table (${records.length})`
+          : `View Student Records Table (${records.length})`;
+      }
+
+      toggleRecordsBtn.addEventListener('click', () => {
+        isTableVisible = !isTableVisible;
+        toggleRecordsBtn.setAttribute('aria-expanded', String(isTableVisible));
+
+        if (isTableVisible) {
+          recordsTablePanel.classList.remove('hidden');
+          recordsTablePanel.classList.add('animate-panel-reveal');
+          renderTable();
+          recordsTablePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          recordsTablePanel.classList.add('hidden');
+          recordsTablePanel.classList.remove('animate-panel-reveal');
+        }
+        updateToggleCount();
+      });
+
+      function getStatusBadgeHtml(status) {
+        if (status === 'Verified by Faculty') {
+          return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap">● Verified by Faculty</span>`;
+        }
+        if (status === 'Pending HOD Approval') {
+          return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 whitespace-nowrap">● Pending HOD</span>`;
+        }
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-[#162E7A] border border-blue-200 whitespace-nowrap">● Re-evaluation</span>`;
+      }
+
+      function renderTable() {
+        const query = tableSearchInput.value.trim().toLowerCase();
+        const semFilter = filterSemesterSelect.value;
+        const arrearFilter = filterArrearsSelect.value;
+
+        // Update summary stats
+        const total = records.length;
+        const clearCount = records.filter((r) => r.arrears === 0).length;
+        const arrearCount = total - clearCount;
+
+        statTotalBadge.textContent = `Total: ${total}`;
+        statClearBadge.textContent = `All Clear: ${clearCount}`;
+        statArrearBadge.textContent = `Arrears: ${arrearCount}`;
+
+        const filtered = records.filter((rec) => {
+          const matchesQuery =
+            !query ||
+            rec.regNo.toLowerCase().includes(query) ||
+            rec.name.toLowerCase().includes(query);
+
+          const matchesSem = semFilter === 'ALL' || rec.semester === semFilter;
+
+          const matchesArrears =
+            arrearFilter === 'ALL' ||
+            (arrearFilter === 'CLEAR' && rec.arrears === 0) ||
+            (arrearFilter === 'ARREARS' && rec.arrears > 0);
+
+          return matchesQuery && matchesSem && matchesArrears;
+        });
+
+        recordsTableBody.innerHTML = '';
+
+        if (filtered.length === 0) {
+          emptyTableState.classList.remove('hidden');
+          return;
+        }
+        emptyTableState.classList.add('hidden');
+
+        filtered.forEach((rec) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-amber-50/55 transition-colors';
+
+          const arrearCellHtml =
+            rec.arrears === 0
+              ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">0 (Clear)</span>`
+              : `<div class="space-y-1">
+                   <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">${rec.arrears} Arrear${rec.arrears > 1 ? 's' : ''}</span>
+                   ${rec.arrearCodes ? `<div class="text-[11px] font-semibold text-slate-600">${rec.arrearCodes}</div>` : ''}
+                 </div>`;
+
+          const isConfirmingDelete = pendingDeleteId === rec.id;
+
+          tr.innerHTML = `
+            <td class="py-3.5 px-4 font-display font-extrabold text-[#09193A] whitespace-nowrap">${rec.regNo}</td>
+            <td class="py-3.5 px-4 font-semibold text-slate-800 whitespace-nowrap">${rec.name}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-600 whitespace-nowrap">${rec.batchSection}</td>
+            <td class="py-3.5 px-4 font-semibold text-[#162E7A] whitespace-nowrap">${rec.semester}</td>
+            <td class="py-3.5 px-4 text-center font-display font-extrabold text-[#09193A]">${rec.sgpa.toFixed(2)}</td>
+            <td class="py-3.5 px-4 text-center font-display font-extrabold text-[#162E7A]">${rec.cgpa.toFixed(2)}</td>
+            <td class="py-3.5 px-4">${arrearCellHtml}</td>
+            <td class="py-3.5 px-4">${getStatusBadgeHtml(rec.status)}</td>
+            <td class="py-3.5 px-4 text-[11px] text-slate-500 whitespace-nowrap">${rec.updatedAt}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-1.5">
+                <button
+                  type="button"
+                  data-action="edit"
+                  data-id="${rec.id}"
+                  class="px-3 py-1.5 rounded-lg bg-[#FEF3C7] hover:bg-[#F8BE14] text-[#09193A] border border-[#FDE68A] font-bold text-xs transition cursor-pointer"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  data-action="delete"
+                  data-id="${rec.id}"
+                  class="px-3 py-1.5 rounded-lg ${
+                    isConfirmingDelete
+                      ? 'bg-red-600 text-white border border-red-700 font-extrabold'
+                      : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold'
+                  } text-xs transition cursor-pointer"
+                >
+                  ${isConfirmingDelete ? 'Confirm?' : 'Delete'}
+                </button>
+              </div>
+            </td>
+          `;
+
+          recordsTableBody.appendChild(tr);
+        });
+      }
+
+      // Table Row Action Delegation (Edit & Two-Step Inline Delete)
+      recordsTableBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+
+        if (action === 'edit') {
+          const target = records.find((r) => r.id === id);
+          if (!target) return;
+
+          regNoInput.value = target.regNo;
+          studentNameInput.value = target.name;
+          batchSectionSelect.value = target.batchSection;
+          semesterSelect.value = target.semester;
+          sgpaInput.value = target.sgpa.toFixed(2);
+          cgpaInput.value = target.cgpa.toFixed(2);
+          arrearsCountInput.value = target.arrears;
+          syncArrearCodesState();
+          arrearCodesInput.value = target.arrearCodes || '';
+          verificationSelect.value = target.status;
+
+          updateSgpaBadge();
+          updateCgpaHint();
+          setFormMode(target);
+          showToast(`Loaded ${target.regNo} (${target.name}) into the editor. Modify fields and click Update Student Record.`, 'info');
+          entryCardSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        if (action === 'delete') {
+          if (pendingDeleteId === id) {
+            const removed = records.find((r) => r.id === id);
+            records = records.filter((r) => r.id !== id);
+            pendingDeleteId = null;
+            saveRecordsToStorage(records);
+            renderTable();
+            updateToggleCount();
+            if (editingRecordId === id) resetFormToNew();
+            if (removed) {
+              showToast(`Deleted record for ${removed.regNo} (${removed.semester}).`, 'info');
+            }
+          } else {
+            pendingDeleteId = id;
+            renderTable();
+          }
+        }
+      });
+
+      // Reset pending delete confirmation when clicking outside delete buttons
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('button[data-action="delete"]') && pendingDeleteId !== null) {
+          pendingDeleteId = null;
+          if (isTableVisible) renderTable();
+        }
+      });
+
+      tableSearchInput.addEventListener('input', renderTable);
+      filterSemesterSelect.addEventListener('change', renderTable);
+      filterArrearsSelect.addEventListener('change', renderTable);
+
+      updateToggleCount();
+
+      // =========================================================
+      // 7. AMBIENT 3D ISOMETRIC CRYSTAL PRISMS & PARALLAX CANVAS
+      // =========================================================
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const parallaxLayers = document.querySelectorAll('.parallax-layer');
+
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+      let currentMouseX = 0;
+      let currentMouseY = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        if (prefersReducedMotion) return;
+        targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      const canvas = document.getElementById('crystal-3d-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function buildCrystalPrism() {
+        const vertices = [{ x: 0, y: -1.75, z: 0 }];
+        const sides = 6;
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: -0.95, z: Math.sin(a) });
+        }
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: 0.95, z: Math.sin(a) });
+        }
+        vertices.push({ x: 0, y: 1.75, z: 0 });
+
+        const edges = [];
+        for (let i = 0; i < sides; i++) {
+          const next = (i + 1) % sides;
+          edges.push([0, 1 + i], [1 + i, 1 + next], [1 + i, 7 + i], [7 + i, 7 + next], [13, 7 + i]);
+        }
+        return { vertices, edges };
+      }
+
+      const prismShape = buildCrystalPrism();
+
+      function rotatePoint3D(v, rx, ry, rz) {
+        const y1 = v.y * Math.cos(rx) - v.z * Math.sin(rx);
+        const z1 = v.y * Math.sin(rx) + v.z * Math.cos(rx);
+        const x1 = v.x;
+
+        const x2 = x1 * Math.cos(ry) + z1 * Math.sin(ry);
+        const z2 = -x1 * Math.sin(ry) + z1 * Math.cos(ry);
+        const y2 = y1;
+
+        return {
+          x: x2 * Math.cos(rz) - y2 * Math.sin(rz),
+          y: x2 * Math.sin(rz) + y2 * Math.cos(rz),
+          z: z2,
+        };
+      }
+
+      function drawPolyhedron(shape, opts, time) {
+        const t = prefersReducedMotion ? 0 : time;
+        const cx = opts.xRatio * width + currentMouseX * opts.parallaxX;
+        const cy = opts.yRatio * height + currentMouseY * opts.parallaxY;
+        const scale = Math.min(width, height) * opts.scaleFactor;
+
+        const rx = opts.baseRx + Math.sin(t * 0.00018 + opts.phase) * 0.12 + currentMouseY * 0.25;
+        const ry = t * opts.spinSpeed + opts.phase + currentMouseX * 0.35;
+        const rz = opts.baseRz + Math.cos(t * 0.00015 + opts.phase) * 0.07;
+
+        const fov = 5.6;
+        const projected = shape.vertices.map((v) => {
+          const r = rotatePoint3D(v, rx, ry, rz);
+          const p = fov / (fov + r.z);
+          return { x: cx + r.x * scale * p, y: cy + r.y * scale * p, z: r.z };
+        });
+
+        shape.edges.forEach(([i, j]) => {
+          const p1 = projected[i];
+          const p2 = projected[j];
+          const isFront = (p1.z + p2.z) * 0.5 < 0.15;
+
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.lineWidth = isFront ? 1.35 : 0.85;
+          ctx.strokeStyle = isFront ? opts.frontStroke : opts.backStroke;
+          ctx.stroke();
+        });
+
+        projected.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.1, 0, Math.PI * 2);
+          ctx.fillStyle = opts.nodeColor;
+          ctx.fill();
+        });
+      }
+
+      function animateBackground(timestamp) {
+        currentMouseX += (targetMouseX - currentMouseX) * 0.045;
+        currentMouseY += (targetMouseY - currentMouseY) * 0.045;
+
+        parallaxLayers.forEach((layer) => {
+          const depth = parseFloat(layer.getAttribute('data-parallax-depth')) || 0.012;
+          const moveX = currentMouseX * depth * 600;
+          const moveY = currentMouseY * depth * 600;
+          layer.style.transform = `translate3d(${moveX.toFixed(1)}px, ${moveY.toFixed(1)}px, 0)`;
+        });
+
+        ctx.clearRect(0, 0, width, height);
+
+        if (width >= 1024) {
+          // Left Sunlit Cream Flank Prism
+          drawPolyhedron(
+            prismShape,
+            {
+              xRatio: 0.09,
+              yRatio: 0.44,
+              scaleFactor: 0.11,
+              baseRx: 0.34,
+              baseRz: -0.26,
+              spinSpeed: 0.00018,
+              phase: 0.5,
+              parallaxX: 20,
+              parallaxY: 16,
+              frontStroke: 'rgba(9, 25, 58, 0.28)',
+              backStroke: 'rgba(9, 25, 58, 0.1)',
+              nodeColor: '#F59E0B',
+            },
+            timestamp
+          );
+
+          // Right Deep Royal-Navy Flank Prism
+          drawPolyhedron(
+            prismShape,
+            {
+              xRatio: 0.91,
+              yRatio: 0.58,
+              scaleFactor: 0.11,
+              baseRx: 0.36,
+              baseRz: 0.25,
+              spinSpeed: -0.00017,
+              phase: 2.3,
+              parallaxX: -20,
+              parallaxY: -16,
+              frontStroke: 'rgba(248, 190, 20, 0.48)',
+              backStroke: 'rgba(147, 197, 253, 0.18)',
+              nodeColor: '#F8BE14',
+            },
+            timestamp
+          );
+        }
+
+        requestAnimationFrame(animateBackground);
+      }
+      requestAnimationFrame(animateBackground);
+    });
+  </script>
+</body>
+</html>
