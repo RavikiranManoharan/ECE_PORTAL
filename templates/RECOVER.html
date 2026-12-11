@@ -581,9 +581,25 @@
           recoveryBtnLabel.textContent = 'Send Recovery Link';
 
           const isEmail = recoveryId.includes('@');
-          if (isEmail && !recoveryId.toLowerCase().endsWith('@smvec.ac.in')) {
+          var mailFlag = 0;
+          if(!recoveryId.includes("@")){
+            mailFlag = 1;
+          }
+          else{
+            if(!(recoveryId.toLowerCase().endsWith('@smvec.ac.in'))){
+                if(!(recoveryId.toLowerCase().endsWith('@gmail.com'))){
+                    mailFlag=1;
+                }
+            }
+            else{
+                if((recoveryId.toLowerCase().endsWith('@gmail.com'))){
+                    mailFlag = 1;
+                }
+            }
+          }
+          if(mailFlag) {
             recoveryMessage.className = 'mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700';
-            recoveryMessage.textContent = 'Please enter a valid @smvec.ac.in email address or your Register Number.';
+            recoveryMessage.textContent = 'Please enter a valid @smvec.ac.in or @gmail.com email address or your Register Number.';
             recoveryMessage.classList.remove('hidden');
             return;
           }
@@ -595,6 +611,21 @@
         }
       });
     });
+
+    document.getElementById('recoverySubmitBtn').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const recoveryId = document.getElementById('recoveryInput').value.trim();
+
+        const response = await fetch('/api/recover', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ recoveryId: recoveryId })
+        });
+
+        const result = await response.json();
+        recoveryMessage.textContent = result.message;
+        recoveryMessage.classList.remove('hidden');
+      });
   </script>
 </body>
 </html>
