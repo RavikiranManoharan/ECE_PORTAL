@@ -51,6 +51,14 @@ def login_page():
     # Render LOGIN.html and pass the currently logged-in user (or None if logged out)
     return render_template("LOGIN.html", user=session.get("user"))
 
+@app.route("/api/recover", methods=["POST"])
+def mail_recovery():
+    # data = request.get_json(silent=True) or {}
+    # resetMail = data.get("recoverId").strip().lower()
+    # print(resetMail)
+    # Render LOGIN.html and pass the currently logged-in user (or None if logged out)
+    return render_template("RECOVER.html", user=session.get("user"))
+
 
 # Route 2: Login API Endpoint (receives JSON data from the login form)
 @app.route("/api/login", methods=["POST"])
@@ -99,6 +107,7 @@ def login_api():
 
 
 # Route 3: Forgot Password Recovery API Endpoint
+'''
 @app.route("/api/recover", methods=["POST"])
 def recover_api():
     # Parse incoming JSON payload
@@ -122,7 +131,7 @@ def recover_api():
         "success": True,
         "message": f'Password reset link sent to the registered SMVEC address for "{recovery_id}".',
     })
-
+'''
 
 # Route 4: Logout API Endpoint
 @app.route("/api/logout", methods=["POST"])
