@@ -104,6 +104,18 @@
       box-shadow: 0 0 0 3px rgba(13, 33, 89, 0.12);
     }
 
+    .btn-primary-navy {
+      background-color: #09193A;
+      color: #F8BE14;
+    }
+    .btn-primary-navy:hover {
+      background-color: #1E3A8A;
+    }
+
+    .uppercase-field {
+      text-transform: uppercase;
+    }
+
     .section-scroll::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -210,159 +222,139 @@
     </svg>
   </div>
 
-  <!-- =========================================================
-       TOP HEADER: LOGGED-IN USER NAME & DESIGNATION FROM LOGIN PAGE
-       ========================================================= -->
-  <header class="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 pb-3">
-    <div class="portal-card rounded-2xl bg-[#FFFDF5]/95 backdrop-blur-xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-xl bg-white border border-amber-200/90 shadow-sm p-1.5 flex items-center justify-center shrink-0">
-          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SMVEC Official Emblem">
-            <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
-            <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
-            <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
-            <path d="M16 30 C27 34, 37 40, 43 48 C32 45, 22 39, 16 30 Z" fill="#DDA01E"/>
-            <path d="M84 30 C78 39, 68 45, 57 48 C63 40, 73 34, 84 30 Z" fill="#DDA01E"/>
-            <path d="M39 10 C42 15, 43 20, 42 25 C39 20, 38 15, 39 10 Z" fill="#DDA01E"/>
-            <path d="M61 10 C62 15, 61 20, 58 25 C57 20, 58 15, 61 10 Z" fill="#DDA01E"/>
-            <path d="M22 21 C26 24, 29 28, 30 33 C25 30, 23 26, 22 21 Z" fill="#DDA01E"/>
-            <path d="M78 21 C77 26, 75 30, 70 33 C71 28, 74 24, 78 21 Z" fill="#DDA01E"/>
-            <path d="M12 41 C17 41, 21 43, 24 46 C19 46, 15 45, 12 41 Z" fill="#DDA01E"/>
-            <path d="M88 41 C85 45, 81 46, 76 46 C79 43, 83 41, 88 41 Z" fill="#DDA01E"/>
-            <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#2A3990"/>
-            <path d="M50 53 V91" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M40 51 C45 51, 48.5 53.5, 50 57 C51.5 53.5, 55 51, 60 51" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-            <path d="M44 52 V73 M56 52 V73" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-            <path d="M11 64 H31 M69 64 H89" stroke="#FFFFFF" stroke-width="2.5"/>
-            <path d="M24 81 L36 71 M76 81 L64 71" stroke="#FFFFFF" stroke-width="2.5"/>
-          </svg>
-        </div>
-        <div>
-          <h1 class="font-display text-base sm:text-lg font-extrabold text-[#09193A] tracking-tight">
-            Sri Manakula Vinayagar Engineering College
-          </h1>
-          <p class="text-xs font-bold text-[#0D2159] mt-0.5">
-            Student profile
-          </p>
-        </div>
-      </div>
-
-      <!-- Logged-in User Name & Designation + Sign Out -->
-      <div class="flex items-center gap-3 flex-wrap">
-        <div class="bg-[#FEF3C7]/90 border border-amber-300/80 px-3.5 py-1.5 rounded-xl text-right">
-          <div id="logged-in-user-name" class="text-xs font-extrabold text-[#09193A]">
-            Dr. S. Muralidharan
-          </div>
-          <div id="logged-in-user-designation" class="text-[11px] font-semibold text-slate-600">
-            ECE Placement Coordinator
-          </div>
-        </div>
-
-        <a href="LOGIN.html" id="top-sign-out-link" class="px-3.5 py-2 rounded-xl bg-[#09193A] hover:bg-[#1E3A8A] text-[#F8BE14] text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
-          </svg>
-          Sign Out
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- =========================================================
-       ACCESS DENIED GATE (FOR STUDENT SESSIONS)
-       ========================================================= -->
-  <div id="access-denied-overlay" class="hidden relative z-30 max-w-xl mx-auto my-12 px-4">
-    <div class="portal-card rounded-3xl bg-[#FFFDF5] p-8 text-center">
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-red-100 text-red-700 flex items-center justify-center mb-4">
-        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
-        </svg>
-      </div>
-      <span class="px-3 py-1 rounded-full bg-red-100 text-red-800 text-xs font-extrabold uppercase tracking-wider">
-        403 • Restricted Page
-      </span>
-      <h2 class="font-display text-xl font-extrabold text-[#09193A] mt-3">
-        Access Restricted to Staff &amp; Management
-      </h2>
-      <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-        Student accounts cannot open this page directly from login.
-      </p>
-      <div class="mt-6 flex items-center justify-center gap-3">
-        <a href="LOGIN.html" class="px-5 py-2.5 rounded-xl bg-[#09193A] text-[#F8BE14] text-xs font-bold">
-          Return to Login
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MAIN WORKSPACE
-       ========================================================= -->
-  <main id="staff-workspace" class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 py-3 flex-1 space-y-5">
-
-    <!-- STUDENT SELECTOR BAR + ADD NEW STUDENT + DELETE BUTTON + VIEW DRIVE RESUME -->
-    <div class="portal-card rounded-2xl bg-[#FFFDF5]/95 backdrop-blur-xl px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-        <div class="relative">
+<!-- TOP CONTROL BAR: STRAIGHT ALIGNMENT WITH NAME/REGISTER NUMBER + ADD/REMOVE BATCH -->
+    <div class="portal-card rounded-2xl bg-[#FFFDF5]/95 backdrop-blur-xl px-4 sm:px-6 py-3.5 space-y-2.5">
+      <!-- Row 1: Search Input Straight-Aligned with Action Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="relative w-full sm:w-72 shrink-0">
           <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
           </span>
-          <select id="student-switcher" aria-label="Select Student Record" class="portal-input pl-9 pr-8 py-2 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-bold text-[#09193A] focus:outline-none cursor-pointer">
-            <option value="0">22EC045 — Arjun Karthikeyan (2022–2026)</option>
-            <option value="1">22EC078 — Priyadharshini S. (2022–2026)</option>
-            <option value="2">23EC019 — Vigneshwaran R. (2023–2027)</option>
-          </select>
+          <input
+            type="text"
+            id="student-search-input"
+            autocomplete="off"
+            placeholder="Name/Register number"
+            aria-label="Name/Register number"
+            class="uppercase-field portal-input w-full pl-9 pr-8 py-2 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-bold text-[#09193A] placeholder:font-normal placeholder:normal-case placeholder:text-slate-400 focus:outline-none"
+          />
+          <button
+            type="button"
+            id="toggle-name-reg-dropdown-btn"
+            title="Show Name / Register Number List"
+            aria-label="Show Name / Register Number List"
+            class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-[#09193A] hover:text-[#1E3A8A] cursor-pointer"
+          >
+            ▾
+          </button>
+
+          <div
+            id="student-search-suggestions"
+            class="hidden absolute left-0 right-0 mt-1.5 rounded-xl bg-white border border-amber-300 shadow-xl z-40 max-h-60 overflow-y-auto section-scroll"
+          ></div>
         </div>
 
-        <!-- ADD NEW STUDENT BUTTON -->
-        <button
-          type="button"
-          id="open-new-student-btn"
-          class="px-3.5 py-2 rounded-xl bg-[#09193A] hover:bg-[#1E3A8A] text-[#F8BE14] font-display font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition cursor-pointer"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-          </svg>
-          Add New Student
-        </button>
+        <div class="flex items-center gap-2.5 flex-wrap shrink-0">
+          <button
+            type="button"
+            id="open-new-student-btn"
+            class="btn-primary-navy px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition cursor-pointer shrink-0"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Add New Student</span>
+          </button>
 
-        <!-- DELETE STUDENT BUTTON (RIGHT AFTER ADD NEW STUDENT) -->
-        <button
-          type="button"
-          id="delete-student-btn"
-          class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 hover:border-red-600 font-display font-bold text-xs sm:text-sm shadow-xs flex items-center gap-1.5 transition cursor-pointer"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
-          </svg>
-          Delete
-        </button>
+          <button
+            type="button"
+            id="delete-student-btn"
+            class="btn-primary-navy px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition cursor-pointer shrink-0"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+            </svg>
+            <span>Delete</span>
+          </button>
 
-        <span id="mode-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-[#09193A] text-xs font-bold">
-          <svg class="w-3.5 h-3.5 text-[#0D2159]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-          </svg>
-          Read-Only Inspection Mode
-        </span>
+          <span id="mode-status-badge" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-[#09193A] text-xs font-bold shrink-0">
+            <svg class="w-3.5 h-3.5 text-[#0D2159] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Read-Only Inspection Mode</span>
+          </span>
+
+          <button
+            type="button"
+            id="view-more-drive-btn"
+            class="btn-primary-navy px-4 py-2 rounded-xl font-display font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition cursor-pointer shrink-0"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            <span>View More (Drive Resume)</span>
+          </button>
+        </div>
       </div>
 
-      <button
-        type="button"
-        id="view-more-drive-btn"
-        class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#F8BE14] to-[#F59E0B] hover:brightness-105 text-[#09193A] font-display font-extrabold text-xs sm:text-sm shadow-md shadow-amber-500/25 flex items-center gap-2 transition cursor-pointer self-start lg:self-auto"
-      >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
-        </svg>
-        View More (Drive Resume)
-      </button>
-    </div>
+      <!-- Row 2: Batch Dropdown + Add Batch & Remove Batch -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <select
+          id="batch-select-dropdown"
+          aria-label="Select Batch"
+          class="portal-input px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-bold text-[#09193A] focus:outline-none cursor-pointer"
+        >
+          <option value="">All Batches</option>
+          <option value="2024-2028">2024-2028</option>
+        </select>
 
+        <button
+          type="button"
+          id="add-batch-btn"
+          title="Add Batch"
+          class="btn-primary-navy px-3.5 py-2 rounded-xl text-xs font-bold shadow-xs transition cursor-pointer shrink-0"
+        >
+          Add Batch
+        </button>
+
+        <button
+          type="button"
+          id="remove-batch-btn"
+          title="Remove Selected Batch"
+          class="btn-primary-navy px-3.5 py-2 rounded-xl text-xs font-bold shadow-xs transition cursor-pointer shrink-0"
+        >
+          Remove Batch
+        </button>
+      </div>
+
+      <!-- Inline Add Batch Bar -->
+      <div id="batch-manager-bar" class="hidden pt-2.5 border-t border-amber-200/80 flex flex-wrap items-center gap-2">
+        <input
+          type="text"
+          id="new-batch-input"
+          placeholder="Enter batch (e.g., 2024-2028)"
+          class="portal-input px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-semibold text-[#09193A] focus:outline-none"
+        />
+        <button
+          type="button"
+          id="confirm-add-batch-btn"
+          class="btn-primary-navy px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer"
+        >
+          Save Batch
+        </button>
+        <button
+          type="button"
+          id="cancel-add-batch-btn"
+          class="px-3.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
     <!-- =========================================================
-         NEW STUDENT ENTRY FORM CARD
+         NEW STUDENT ENTRY FORM CARD (ALL FIELDS EMPTY + PLACEHOLDERS)
          ========================================================= -->
     <section id="new-student-panel" class="hidden golden-viewer-glow rounded-[26px] bg-[#FFFDF5] p-5 sm:p-7">
       <div class="flex items-center justify-between gap-4 pb-3 border-b border-amber-200">
@@ -377,7 +369,7 @@
         <button
           type="button"
           id="close-new-student-btn"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-xs font-extrabold transition cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold transition cursor-pointer"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -390,19 +382,20 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label class="block text-[11px] font-bold text-[#09193A] mb-1">Full Name *</label>
-            <input type="text" id="ns-fullName" required placeholder="e.g., Kavya Natarajan" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
+            <input type="text" id="ns-fullName" required placeholder="Enter full name" class="uppercase-field portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-[#09193A] mb-1">Register Number *</label>
-            <input type="text" id="ns-regNo" required placeholder="e.g., 23EC064" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
+            <input type="text" id="ns-regNo" required placeholder="Enter register number" class="uppercase-field portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-[#09193A] mb-1">Enroll Number *</label>
-            <input type="text" id="ns-enrollNo" required placeholder="e.g., SMVEC23ECE064" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
+            <input type="text" id="ns-enrollNo" required placeholder="Enter enrollment number" class="uppercase-field portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-[#09193A] mb-1">Gender *</label>
             <select id="ns-gender" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-bold text-[#09193A] cursor-pointer">
+              <option value="">Select gender</option>
               <option value="Male">Male</option>
               <option value="Female">Female</option>
               <option value="Non-Binary / Prefer not to say">Non-Binary / Prefer not to say</option>
@@ -413,51 +406,51 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label class="block text-[11px] font-bold text-[#09193A] mb-1">Batch *</label>
-            <input type="text" id="ns-batch" required placeholder="e.g., 2023–2027" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
+            <input type="text" id="ns-batch" required placeholder="Enter batch (e.g., 2024-2028)" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-[#09193A] mb-1">CGPA</label>
-            <input type="text" id="ns-cgpa" placeholder="e.g., 9.25 / 10.0" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
+            <input type="text" id="ns-cgpa" placeholder="Enter CGPA" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-[#09193A] mb-1">Mail (Personal / Private) *</label>
-            <input type="email" id="ns-personalEmail" required placeholder="student.personal@gmail.com" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
+            <input type="email" id="ns-personalEmail" required placeholder="Enter personal email" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-[#09193A] mb-1">Contact *</label>
-            <input type="tel" id="ns-contact" required placeholder="+91 98765 43210" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
+            <input type="tel" id="ns-contact" required placeholder="Enter contact number" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
           <div>
             <label class="block text-[11px] font-bold text-[#09193A] mb-1">Student Address *</label>
-            <input type="text" id="ns-address" required placeholder="Street, Area, Puducherry - Pin" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
+            <input type="text" id="ns-address" required placeholder="Enter student address" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-[#09193A] mb-1">Student Record drive line</label>
-            <input type="url" id="ns-resumeDriveUrl" placeholder="https://drive.google.com/file/d/..." class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
+            <input type="url" id="ns-resumeDriveUrl" placeholder="Enter Google Drive link" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-[#09193A] mb-1">Skills (Comma Separated)</label>
-            <input type="text" id="ns-skills" placeholder="e.g., Embedded C, Verilog, IoT" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
+            <input type="text" id="ns-skills" placeholder="Enter skills separated by commas" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-100/80 border border-amber-300 text-xs font-bold text-[#09193A] cursor-pointer">
+          <label class="btn-primary-navy inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">
             <input type="file" id="ns-photo-file" accept="image/*" class="hidden" />
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
             </svg>
-            <span id="ns-photo-label-text">Upload Passport Photo (Optional)</span>
+            <span id="ns-photo-label-text">Upload Passport Photo</span>
           </label>
 
           <div class="flex items-center gap-2.5">
             <button type="button" id="cancel-new-student-btn" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">
               Cancel
             </button>
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs sm:text-sm shadow-md cursor-pointer">
+            <button type="submit" class="btn-primary-navy px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm shadow-md cursor-pointer">
               Create Student Record
             </button>
           </div>
@@ -469,9 +462,7 @@
     <div id="action-toast" class="hidden rounded-xl px-4 py-3 text-xs font-bold border shadow-sm transition-all"></div>
 
     <!-- =========================================================
-         MAIN 12-COLUMN GRID:
-         LEFT (4 COLS): STATIC / FIXED STUDENT PROFILE
-         RIGHT (8 COLS): SCROLLABLE SKILLS, INTERNSHIPS, INDUSTRIAL TRAINING & VAULT
+         MAIN 12-COLUMN GRID
          ========================================================= -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
@@ -488,7 +479,6 @@
             </span>
           </div>
 
-          <!-- Passport Size Photo + Primary Identity Header -->
           <div class="flex flex-col items-center text-center pb-4 border-b border-amber-200/80">
             <div class="relative group">
               <div class="w-28 h-36 rounded-2xl p-1 bg-gradient-to-b from-[#F8BE14] to-[#09193A] shadow-lg">
@@ -503,7 +493,7 @@
               <label
                 id="photo-upload-label"
                 title="Change Passport Photo"
-                class="hidden absolute -bottom-2 -right-2 px-2.5 py-1.5 rounded-xl bg-[#09193A] text-[#F8BE14] text-[10px] font-bold shadow-md cursor-pointer hover:bg-[#1E3A8A] transition items-center gap-1"
+                class="btn-primary-navy hidden absolute -bottom-2 -right-2 px-2.5 py-1.5 rounded-xl text-[10px] font-bold shadow-md cursor-pointer transition items-center gap-1"
               >
                 <input type="file" id="passport-photo-input" accept="image/*" class="hidden" />
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -518,8 +508,9 @@
                 type="text"
                 id="field-fullName"
                 data-field="fullName"
+                placeholder="Student Full Name"
                 disabled
-                class="dossier-input w-full text-center font-display text-lg font-extrabold text-[#09193A] bg-transparent rounded-lg px-2 py-1 disabled:border-transparent border border-amber-300 focus:outline-none"
+                class="uppercase-field dossier-input w-full text-center font-display text-lg font-extrabold text-[#09193A] placeholder:normal-case placeholder:text-slate-400 bg-transparent rounded-lg px-2 py-1 disabled:border-transparent border border-amber-300 focus:outline-none"
               />
               <div class="mt-1 inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FEF3C7] border border-amber-300 text-[11px] font-bold text-[#09193A]">
                 B.Tech • Electronics &amp; Communication Engg.
@@ -527,16 +518,15 @@
             </div>
           </div>
 
-          <!-- Personal Details Fields -->
           <div class="mt-4 space-y-2.5">
             <div class="grid grid-cols-2 gap-2">
               <div class="p-2.5 rounded-xl bg-white border border-amber-200/80">
                 <label class="block text-[10px] font-bold uppercase text-slate-400">Register Number</label>
-                <input type="text" data-field="regNo" disabled class="dossier-input w-full mt-0.5 text-xs font-extrabold text-[#09193A] bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-300 focus:outline-none" />
+                <input type="text" data-field="regNo" placeholder="Register number" disabled class="uppercase-field dossier-input w-full mt-0.5 text-xs font-extrabold text-[#09193A] placeholder:font-normal placeholder:normal-case placeholder:text-slate-400 bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-300 focus:outline-none" />
               </div>
               <div class="p-2.5 rounded-xl bg-white border border-amber-200/80">
                 <label class="block text-[10px] font-bold uppercase text-slate-400">Enroll Number</label>
-                <input type="text" data-field="enrollNo" disabled class="dossier-input w-full mt-0.5 text-xs font-extrabold text-[#09193A] bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-300 focus:outline-none" />
+                <input type="text" data-field="enrollNo" placeholder="Enrollment number" disabled class="uppercase-field dossier-input w-full mt-0.5 text-xs font-extrabold text-[#09193A] placeholder:font-normal placeholder:normal-case placeholder:text-slate-400 bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-300 focus:outline-none" />
               </div>
             </div>
 
@@ -544,6 +534,7 @@
               <div class="p-2.5 rounded-xl bg-white border border-amber-200/80">
                 <label class="block text-[10px] font-bold uppercase text-slate-400">Gender</label>
                 <select data-field="gender" disabled class="dossier-input w-full mt-0.5 text-xs font-bold text-[#09193A] bg-transparent rounded px-1 py-0.5 disabled:border-transparent disabled:appearance-none border border-amber-300 focus:outline-none">
+                  <option value="">Select gender</option>
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
                   <option value="Non-Binary / Prefer not to say">Non-Binary / Prefer not to say</option>
@@ -551,29 +542,29 @@
               </div>
               <div class="p-2.5 rounded-xl bg-white border border-amber-200/80">
                 <label class="block text-[10px] font-bold uppercase text-slate-400">Batch</label>
-                <input type="text" data-field="batch" disabled class="dossier-input w-full mt-0.5 text-xs font-bold text-slate-800 bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-300 focus:outline-none" />
+                <input type="text" data-field="batch" placeholder="Batch" disabled class="dossier-input w-full mt-0.5 text-xs font-bold text-slate-800 placeholder:font-normal placeholder:text-slate-400 bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-300 focus:outline-none" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
               <div class="p-2.5 rounded-xl bg-[#FEF3C7]/60 border border-amber-300/80">
                 <label class="block text-[10px] font-bold uppercase text-[#09193A]">CGPA</label>
-                <input type="text" data-field="cgpa" disabled class="dossier-input w-full mt-0.5 text-xs font-extrabold text-[#09193A] bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-400 focus:outline-none" />
+                <input type="text" data-field="cgpa" placeholder="CGPA" disabled class="dossier-input w-full mt-0.5 text-xs font-extrabold text-[#09193A] placeholder:font-normal placeholder:text-slate-400 bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-400 focus:outline-none" />
               </div>
               <div class="p-2.5 rounded-xl bg-white border border-amber-200/80">
                 <label class="block text-[10px] font-bold uppercase text-slate-400">Contact</label>
-                <input type="tel" data-field="contact" disabled class="dossier-input w-full mt-0.5 text-xs font-bold text-slate-800 bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-300 focus:outline-none" />
+                <input type="tel" data-field="contact" placeholder="Phone number" disabled class="dossier-input w-full mt-0.5 text-xs font-bold text-slate-800 placeholder:font-normal placeholder:text-slate-400 bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-300 focus:outline-none" />
               </div>
             </div>
 
             <div class="p-2.5 rounded-xl bg-white border border-amber-200/80">
               <label class="block text-[10px] font-bold uppercase text-slate-400">Mail (Personal / Private)</label>
-              <input type="email" data-field="personalEmail" disabled class="dossier-input w-full mt-0.5 text-xs font-semibold text-slate-800 bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-300 focus:outline-none" />
+              <input type="email" data-field="personalEmail" placeholder="Personal email address" disabled class="dossier-input w-full mt-0.5 text-xs font-semibold text-slate-800 placeholder:font-normal placeholder:text-slate-400 bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-300 focus:outline-none" />
             </div>
 
             <div class="p-2.5 rounded-xl bg-white border border-amber-200/80">
               <label class="block text-[10px] font-bold uppercase text-slate-400">Student Address</label>
-              <textarea rows="2" data-field="address" disabled class="dossier-input w-full mt-0.5 text-xs font-medium text-slate-700 bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-300 focus:outline-none resize-none"></textarea>
+              <textarea rows="2" data-field="address" placeholder="Residential address" disabled class="dossier-input w-full mt-0.5 text-xs font-medium text-slate-700 placeholder:text-slate-400 bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-300 focus:outline-none resize-none"></textarea>
             </div>
 
             <div class="p-3 rounded-xl bg-[#09193A] text-white space-y-1.5">
@@ -586,8 +577,9 @@
               <input
                 type="url"
                 data-field="resumeDriveUrl"
+                placeholder="Google Drive record URL"
                 disabled
-                class="dossier-input w-full text-[11px] font-mono text-blue-100 bg-white/10 rounded-lg px-2.5 py-1.5 disabled:border-transparent border border-[#F8BE14] focus:outline-none"
+                class="dossier-input w-full text-[11px] font-mono text-blue-100 placeholder:text-blue-200/60 bg-white/10 rounded-lg px-2.5 py-1.5 disabled:border-transparent border border-[#F8BE14] focus:outline-none"
               />
             </div>
           </div>
@@ -611,25 +603,23 @@
               <input
                 type="text"
                 id="new-skill-input"
-                placeholder="Add skill (e.g., Verilog HDL)"
+                placeholder="Add skill"
                 class="portal-input px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-medium text-slate-800 focus:outline-none"
               />
               <button
                 type="button"
                 id="append-skill-btn"
-                class="px-3 py-1.5 rounded-xl bg-[#09193A] text-[#F8BE14] text-xs font-bold hover:bg-[#1E3A8A] transition cursor-pointer"
+                class="btn-primary-navy px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer"
               >
                 + Append
               </button>
             </div>
           </div>
 
-          <div id="skills-container" class="section-scroll mt-4 max-h-[175px] overflow-y-auto pr-1.5 flex flex-wrap gap-2 content-start">
-            <!-- Rendered dynamically via JS -->
-          </div>
+          <div id="skills-container" class="section-scroll mt-4 max-h-[175px] overflow-y-auto pr-1.5 flex flex-wrap gap-2 content-start"></div>
         </section>
 
-        <!-- 2. SCROLLABLE INTERNSHIPS & INDUSTRIAL TRAINING CARD -->
+        <!-- 2. SCROLLABLE INTERNSHIPS & INDUSTRIAL TRAINING CARD (ALWAYS-VISIBLE ADD PROJECT & ADD INTERNSHIP) -->
         <section class="portal-card rounded-[26px] bg-[#FFFDF5]/95 backdrop-blur-xl p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-200/80">
             <div>
@@ -639,18 +629,18 @@
               <p class="text-xs text-slate-500">record of internships, industrial training &amp; projects</p>
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 id="toggle-add-project-btn"
-                class="hidden px-3 py-1.5 rounded-xl bg-amber-100 text-[#09193A] border border-amber-300 text-xs font-bold hover:bg-amber-200 transition cursor-pointer"
+                class="btn-primary-navy px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer"
               >
                 + Add Project
               </button>
               <button
                 type="button"
                 id="toggle-add-internship-btn"
-                class="hidden px-3 py-1.5 rounded-xl bg-[#09193A] text-[#F8BE14] text-xs font-bold hover:bg-[#1E3A8A] transition cursor-pointer"
+                class="btn-primary-navy px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer"
               >
                 + Add Internship
               </button>
@@ -665,8 +655,8 @@
             </div>
             <input type="text" id="new-proj-desc" placeholder="Brief outcome or technical summary" class="portal-input w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs" />
             <div class="flex items-center gap-2">
-              <input type="url" id="new-proj-link" placeholder="Portfolio / GitHub / Drive URL" class="portal-input flex-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs" />
-              <button type="button" id="confirm-add-project-btn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">
+              <input type="url" id="new-proj-link" placeholder="Portfolio / Drive URL" class="portal-input flex-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs" />
+              <button type="button" id="confirm-add-project-btn" class="btn-primary-navy px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
                 Append Project
               </button>
             </div>
@@ -675,21 +665,22 @@
           <!-- Inline Add Internship Form -->
           <div id="add-internship-form" class="hidden mt-4 p-4 rounded-2xl bg-[#FEF3C7]/70 border border-amber-300 space-y-2.5">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <input type="text" id="new-intern-company" placeholder="Organization / Company" class="portal-input px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
+              <input type="text" id="new-intern-company" placeholder="Organization / Location" class="portal-input px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
               <input type="text" id="new-intern-role" placeholder="Role / Industrial Training" class="portal-input px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
-              <input type="text" id="new-intern-duration" placeholder="Duration (e.g., May–Jul 2025)" class="portal-input px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
+              <input type="text" id="new-intern-duration" placeholder="Duration" class="portal-input px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold" />
             </div>
             <div class="flex items-center gap-2">
-              <input type="text" id="new-intern-summary" placeholder="Key deliverables & mentor verification note" class="portal-input flex-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs" />
-              <button type="button" id="confirm-add-internship-btn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">
+              <input type="text" id="new-intern-summary" placeholder="Training / internship summary" class="portal-input flex-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs" />
+              <button type="button" id="confirm-add-internship-btn" class="btn-primary-navy px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
                 Append Internship
               </button>
             </div>
           </div>
 
-          <div class="section-scroll mt-4 max-h-[280px] overflow-y-auto pr-1.5 space-y-3">
+          <!-- Single Uniform Vertical Stack -->
+          <div class="section-scroll mt-4 max-h-[300px] overflow-y-auto pr-1.5 space-y-3">
             <div id="internships-container" class="space-y-3"></div>
-            <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1"></div>
+            <div id="projects-container" class="space-y-3"></div>
           </div>
         </section>
 
@@ -708,7 +699,7 @@
               <p class="text-xs text-slate-500">Click <strong>View</strong> on any document to open the glowing Golden View Card below</p>
             </div>
 
-            <label class="px-3.5 py-2 rounded-xl bg-[#09193A] hover:bg-[#1E3A8A] text-[#F8BE14] text-xs font-bold shadow-sm flex items-center gap-1.5 cursor-pointer transition">
+            <label class="btn-primary-navy px-3.5 py-2 rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5 cursor-pointer transition">
               <input type="file" id="vault-upload-new-input" accept=".pdf,.doc,.docx,.png,.jpg" class="hidden" />
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
@@ -717,9 +708,7 @@
             </label>
           </div>
 
-          <div id="documents-vault-grid" class="section-scroll mt-4 max-h-[210px] overflow-y-auto pr-1.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- Rendered dynamically via JS -->
-          </div>
+          <div id="documents-vault-grid" class="section-scroll mt-4 max-h-[210px] overflow-y-auto pr-1.5 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </section>
 
       </div>
@@ -738,45 +727,44 @@
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
+      <div class="flex items-center gap-2.5 shrink-0">
         <button
           type="button"
           id="modify-btn"
-          class="px-4 py-2.5 rounded-xl bg-[#09193A] hover:bg-[#1E3A8A] text-white font-display font-bold text-xs sm:text-sm shadow-md flex items-center gap-2 transition cursor-pointer"
+          class="btn-primary-navy px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm shadow-md flex items-center gap-2 transition cursor-pointer shrink-0"
         >
-          <svg class="w-4 h-4 text-[#F8BE14]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
           </svg>
-          Modify
+          <span>Modify</span>
         </button>
 
         <button
           type="button"
           id="save-btn"
-          class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5 transition cursor-pointer"
+          class="btn-primary-navy hidden px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5 transition cursor-pointer shrink-0"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <polyline points="20 6 9 17 4 12"/>
           </svg>
-          Save Changes
+          <span>Save Changes</span>
         </button>
 
         <button
           type="button"
           id="cancel-btn"
-          class="hidden px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-display font-bold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer"
+          class="hidden px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-display font-bold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer shrink-0"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
-          Cancel
+          <span>Cancel</span>
         </button>
       </div>
     </section>
 
     <!-- =========================================================
          BOTTOM GOLDEN-BRIGHTNESS GLOWING VIEW CARD
-         ONLY QUICK DOCUMENT UPDATE & SYNC + ✕ CLOSE BUTTON
          ========================================================= -->
     <section
       id="golden-view-card"
@@ -800,9 +788,7 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#09193A] text-[10px] font-extrabold uppercase tracking-wider border border-amber-300">
                   Active Document View Tab
                 </span>
-                <span id="viewer-doc-badge" class="text-[11px] font-semibold text-emerald-700">
-                  ● Student Record drive line
-                </span>
+                <span id="viewer-doc-badge" class="text-[11px] font-semibold text-emerald-700"></span>
               </div>
               <h2 id="viewer-doc-title" class="font-display text-lg sm:text-xl font-extrabold text-[#09193A] mt-0.5">
                 Quick Document Update &amp; Sync
@@ -815,7 +801,7 @@
             id="close-view-card-btn"
             title="Close View Tab"
             aria-label="Close Document View Card"
-            class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 hover:border-red-600 font-display font-extrabold text-xs shadow-sm transition-all cursor-pointer shrink-0"
+            class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-display font-extrabold text-xs shadow-sm transition-all cursor-pointer shrink-0"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -824,7 +810,6 @@
           </button>
         </div>
 
-        <!-- Quick Document Update & Sync Panel -->
         <div class="mt-5 rounded-2xl bg-[#FEF3C7]/65 border border-amber-300/80 p-4 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
@@ -840,7 +825,7 @@
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-4 py-2 rounded-xl bg-[#09193A] hover:bg-[#1E3A8A] text-[#F8BE14] text-xs font-bold inline-flex items-center gap-1.5 shadow transition shrink-0"
+              class="btn-primary-navy px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shadow transition shrink-0"
             >
               Open in Google Drive
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
@@ -856,7 +841,7 @@
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
               </svg>
               <span class="block text-xs font-extrabold text-[#09193A] mt-1">Upload / Replace File</span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">PDF, DOCX, PNG, JPG (Max 10MB)</span>
+              <span class="block text-[10px] text-slate-500 mt-0.5">PDF, DOCX, PNG, JPG</span>
             </label>
 
             <div class="rounded-xl bg-white/90 border border-amber-200 p-4 flex flex-col justify-center">
@@ -867,13 +852,13 @@
                 <input
                   type="url"
                   id="viewer-update-url-input"
-                  placeholder="https://drive.google.com/..."
+                  placeholder="Enter Google Drive link"
                   class="portal-input flex-1 px-3 py-2 rounded-lg bg-white border border-amber-300 text-xs font-medium text-slate-800 focus:outline-none"
                 />
                 <button
                   type="button"
                   id="viewer-save-url-btn"
-                  class="px-4 py-2 rounded-lg bg-[#09193A] text-[#F8BE14] text-xs font-bold hover:bg-[#1E3A8A] transition cursor-pointer"
+                  class="btn-primary-navy px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer"
                 >
                   Update
                 </button>
@@ -901,9 +886,6 @@
        ========================================================= -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. LOAD LOGGED-IN USER NAME & DESIGNATION FROM LOGIN PAGE
-      const loggedInUserNameEl = document.getElementById('logged-in-user-name');
-      const loggedInUserDesignationEl = document.getElementById('logged-in-user-designation');
       const staffWorkspace = document.getElementById('staff-workspace');
       const accessDeniedOverlay = document.getElementById('access-denied-overlay');
       const topSignOutLink = document.getElementById('top-sign-out-link');
@@ -915,13 +897,7 @@
         if (raw) sessionUser = JSON.parse(raw);
       } catch (_) {}
 
-      const userName = params.get('name') || (sessionUser && sessionUser.name) || 'Dr. S. Muralidharan';
-      const userDesignation = params.get('designation') || (sessionUser && sessionUser.designation) || 'ECE Placement Coordinator';
-      const userRole = (params.get('role') || (sessionUser && sessionUser.role) || 'placement').toLowerCase();
-
-      loggedInUserNameEl.textContent = userName;
-      loggedInUserDesignationEl.textContent = userDesignation;
-
+      const userRole = (params.get('role') || (sessionUser && sessionUser.role) || '').toLowerCase();
       if (userRole === 'student') {
         staffWorkspace.classList.add('hidden');
         accessDeniedOverlay.classList.remove('hidden');
@@ -931,188 +907,41 @@
         try { sessionStorage.removeItem('smvecLoggedInUser'); } catch (_) {}
       });
 
-      // 2. STUDENT DATABASE
-      function createDefaultAvatar(labelText, bgColor = '#DBEAFE', navyColor = '#0D2159') {
+      function createBlankAvatar() {
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(`
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 270">
-            <rect width="210" height="270" fill="${bgColor}"/>
-            <circle cx="105" cy="96" r="43" fill="#F1C27D"/>
-            <path d="M62 86 C64 46, 146 46, 148 86 Z" fill="#0F172A"/>
-            <path d="M35 270 C35 200, 175 200, 175 270 Z" fill="${navyColor}"/>
-            <text x="105" y="255" font-family="sans-serif" font-size="11" font-weight="bold" fill="#F8BE14" text-anchor="middle">${labelText}</text>
+            <rect width="210" height="270" fill="#FEF3C7"/>
+            <circle cx="105" cy="96" r="40" fill="#FDE68A" stroke="#0D2159" stroke-width="2"/>
+            <path d="M40 270 C40 205, 170 205, 170 270 Z" fill="#0D2159"/>
           </svg>
         `);
       }
 
-      const studentsDB = [
-        {
-          regNo: '22EC045',
-          enrollNo: 'SMVEC22ECE045',
-          fullName: 'Arjun Karthikeyan',
-          gender: 'Male',
-          batch: '2022–2026',
-          cgpa: '9.58 / 10.0',
-          personalEmail: 'arjun.karthik.ece@gmail.com',
-          contact: '+91 98423 67190',
-          address: 'No. 14, Bharathi Dasan Street, Lawspet, Puducherry - 605008',
-          resumeDriveUrl: 'https://drive.google.com/file/d/1SMVEC_22EC045_MasterResume/view',
-          photo: createDefaultAvatar('22EC045 • SMVEC', '#DBEAFE', '#0D2159'),
-          skills: [
-            'Embedded C & ARM Cortex-M',
-            'Verilog HDL & FPGA',
-            'ESP32 & IoT Protocols',
-            'Analog & Digital VLSI',
-            'MATLAB & Signal Processing',
-            'Python & Edge AI',
-            'PCB Design (KiCad)'
-          ],
-          projects: [
-            {
-              title: 'ESP32 Smart IoT Audio Companion',
-              stack: 'ESP32 • FreeRTOS • I2S Audio',
-              desc: 'Low-latency screen-free interactive learning device for children with cloud voice synthesis.',
-              link: 'https://drive.google.com/drive/folders/esp32-smart-speaker'
-            },
-            {
-              title: 'AI-Powered Sign Language Platform',
-              stack: 'Computer Vision • TensorFlow Lite',
-              desc: 'Real-time Indian Sign Language gesture-to-speech translator built for assistive classroom learning.',
-              link: 'https://drive.google.com/drive/folders/sign-language-ai'
-            }
-          ],
-          internships: [
-            {
-              company: 'Tessolve Semiconductor Pvt. Ltd., Bengaluru',
-              role: 'VLSI Design & Verification Intern',
-              duration: 'May 2025 – Jul 2025',
-              summary: 'Worked on SystemVerilog testbenches and timing closure checks for mixed-signal SoC blocks.'
-            },
-            {
-              company: 'BSNL Regional Telecom Training Centre, Chennai',
-              role: 'Optical Fiber & Wireless Industrial Training',
-              duration: 'Dec 2024 – Jan 2025',
-              summary: 'Completed hands-on industrial training on DWDM optical links, LTE base stations, and RF planning.'
-            }
-          ],
-          documents: [
-            {
-              id: 'doc-resume',
-              name: 'Master Resume (Placement Approved)',
-              type: 'PDF • 420 KB',
-              updated: 'Updated 2 days ago',
-              url: 'https://drive.google.com/file/d/1SMVEC_22EC045_MasterResume/view'
-            },
-            {
-              id: 'doc-sem',
-              name: 'Consolidated Semester Marksheets (Sem 1–6)',
-              type: 'PDF • 1.8 MB',
-              updated: 'Verified by COE',
-              url: 'https://drive.google.com/file/d/1SMVEC_22EC045_Marksheets/view'
-            },
-            {
-              id: 'doc-intern',
-              name: 'Tessolve Internship Completion Certificate',
-              type: 'PDF • 610 KB',
-              updated: 'Verified by HOD',
-              url: 'https://drive.google.com/file/d/1SMVEC_22EC045_TessolveCert/view'
-            }
-          ]
-        },
-        {
-          regNo: '22EC078',
-          enrollNo: 'SMVEC22ECE078',
-          fullName: 'Priyadharshini Subramanian',
-          gender: 'Female',
-          batch: '2022–2026',
-          cgpa: '9.42 / 10.0',
-          personalEmail: 'priyadharshini.s.ece@gmail.com',
-          contact: '+91 94431 88214',
-          address: '27, Anna Nagar Main Road, Nellithope, Puducherry - 605005',
-          resumeDriveUrl: 'https://drive.google.com/file/d/1SMVEC_22EC078_Resume/view',
-          photo: createDefaultAvatar('22EC078 • SMVEC', '#FEF3C7', '#13286B'),
-          skills: ['CMOS Analog Design', 'Cadence Virtuoso', 'Python & Data Analytics', 'Wireless Sensor Networks', 'C / C++'],
-          projects: [
-            {
-              title: 'Low-Power Cascode Amplifier for Biomedical Sensors',
-              stack: 'Cadence Virtuoso • 180nm CMOS',
-              desc: 'Designed a high-gain, low-noise operational transconductance amplifier for ECG signal acquisition.',
-              link: 'https://drive.google.com/drive/folders/cmos-ota-design'
-            }
-          ],
-          internships: [
-            {
-              company: 'NIELIT Chennai',
-              role: 'IoT & Industrial Automation Intern',
-              duration: 'Jun 2025 – Jul 2025',
-              summary: 'Built MQTT telemetry dashboards and sensor calibration routines for smart manufacturing.'
-            }
-          ],
-          documents: [
-            {
-              id: 'doc-resume-2',
-              name: 'Master Resume (Core & IT)',
-              type: 'PDF • 390 KB',
-              updated: 'Updated 5 days ago',
-              url: 'https://drive.google.com/file/d/1SMVEC_22EC078_Resume/view'
-            },
-            {
-              id: 'doc-sem-2',
-              name: 'Semester Grade Cards (Sem 1–6)',
-              type: 'PDF • 1.5 MB',
-              updated: 'Verified by COE',
-              url: 'https://drive.google.com/file/d/1SMVEC_22EC078_Marks/view'
-            }
-          ]
-        },
-        {
-          regNo: '23EC019',
-          enrollNo: 'SMVEC23ECE019',
-          fullName: 'Vigneshwaran Radhakrishnan',
-          gender: 'Male',
-          batch: '2023–2027',
-          cgpa: '9.15 / 10.0',
-          personalEmail: 'vignesh.r.23ec@gmail.com',
-          contact: '+91 97894 51023',
-          address: 'Plot 9, Kamaraj Salai, Thattanchavady, Puducherry - 605009',
-          resumeDriveUrl: 'https://drive.google.com/file/d/1SMVEC_23EC019_Resume/view',
-          photo: createDefaultAvatar('23EC019 • SMVEC', '#E0E7FF', '#0D2159'),
-          skills: ['Arduino & STM32', 'Digital Logic & FSM', 'RF & Microwave Basics', 'C Programming', 'Git & Linux'],
-          projects: [
-            {
-              title: '101 Sequence Detector & Digital Logic Trainer Kit',
-              stack: 'Digital Electronics • Verilog • PCB',
-              desc: 'Hardware fault-injection and sequence verification trainer board for 2nd-year ECE labs.',
-              link: 'https://drive.google.com/drive/folders/fsm-trainer'
-            }
-          ],
-          internships: [
-            {
-              company: 'Lucas TVS, Puducherry',
-              role: 'Automotive Electronics Industrial Training',
-              duration: 'Dec 2025',
-              summary: 'Observed ECU testing lines, CAN bus diagnostics, and automated optical inspection.'
-            }
-          ],
-          documents: [
-            {
-              id: 'doc-resume-3',
-              name: 'Internship & Pre-Final Resume',
-              type: 'PDF • 355 KB',
-              updated: 'Updated 1 week ago',
-              url: 'https://drive.google.com/file/d/1SMVEC_23EC019_Resume/view'
-            }
-          ]
-        }
-      ];
+      function normalizeBatch(val) {
+        return String(val || '').replace(/[–—−-]/g, '-').replace(/\s+/g, '').trim();
+      }
 
-      let activeStudentIndex = 0;
+      const batchesList = ['2024-2028'];
+      const studentsDB = [];
+
+      let activeStudentIndex = -1;
       let isEditMode = false;
       let backupSnapshot = null;
       let activeViewedDocIndex = null;
       let pendingNewStudentPhoto = null;
 
       // DOM REFERENCES
-      const studentSwitcher = document.getElementById('student-switcher');
+      const studentSearchInput = document.getElementById('student-search-input');
+      const toggleNameRegDropdownBtn = document.getElementById('toggle-name-reg-dropdown-btn');
+      const studentSearchSuggestions = document.getElementById('student-search-suggestions');
+      const batchSelectDropdown = document.getElementById('batch-select-dropdown');
+      const addBatchBtn = document.getElementById('add-batch-btn');
+      const removeBatchBtn = document.getElementById('remove-batch-btn');
+      const batchManagerBar = document.getElementById('batch-manager-bar');
+      const newBatchInput = document.getElementById('new-batch-input');
+      const confirmAddBatchBtn = document.getElementById('confirm-add-batch-btn');
+      const cancelAddBatchBtn = document.getElementById('cancel-add-batch-btn');
+
       const openNewStudentBtn = document.getElementById('open-new-student-btn');
       const deleteStudentBtn = document.getElementById('delete-student-btn');
       const newStudentPanel = document.getElementById('new-student-panel');
@@ -1151,7 +980,6 @@
       const documentsVaultGrid = document.getElementById('documents-vault-grid');
       const vaultUploadNewInput = document.getElementById('vault-upload-new-input');
 
-      // GOLDEN VIEWER CARD REFERENCES
       const goldenViewCard = document.getElementById('golden-view-card');
       const closeViewCardBtn = document.getElementById('close-view-card-btn');
       const viewMoreDriveBtn = document.getElementById('view-more-drive-btn');
@@ -1164,6 +992,17 @@
       const viewerUpdateUrlInput = document.getElementById('viewer-update-url-input');
       const viewerSaveUrlBtn = document.getElementById('viewer-save-url-btn');
 
+      // Enforce uppercase on name and register/enroll inputs
+      document.querySelectorAll('.uppercase-field').forEach((el) => {
+        el.addEventListener('input', () => {
+          const pos = el.selectionStart;
+          el.value = el.value.toUpperCase();
+          if (typeof pos === 'number' && el.setSelectionRange) {
+            el.setSelectionRange(pos, pos);
+          }
+        });
+      });
+
       function showToast(msg, variant = 'success') {
         actionToast.textContent = msg;
         actionToast.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-amber-50', 'border-amber-300', 'text-[#09193A]');
@@ -1175,19 +1014,191 @@
         clearTimeout(showToast._timer);
         showToast._timer = setTimeout(() => {
           actionToast.classList.add('hidden');
-        }, 3800);
+        }, 3500);
       }
 
-      function rebuildStudentDropdown() {
-        studentSwitcher.innerHTML = '';
-        studentsDB.forEach((st, idx) => {
+      // BATCH DROPDOWN (WITH ADD & REMOVE)
+      function syncBatchDropdown(selectedBatch = '') {
+        const allBatches = new Set(batchesList);
+        studentsDB.forEach((s) => {
+          if (s.batch) allBatches.add(s.batch);
+        });
+        const sorted = Array.from(allBatches);
+        const currentVal = selectedBatch !== undefined && selectedBatch !== null ? selectedBatch : batchSelectDropdown.value;
+
+        batchSelectDropdown.innerHTML = '<option value="">All Batches</option>';
+        sorted.forEach((b) => {
           const opt = document.createElement('option');
-          opt.value = String(idx);
-          opt.text = `${st.regNo} — ${st.fullName} (${st.batch})`;
-          if (idx === activeStudentIndex) opt.selected = true;
-          studentSwitcher.appendChild(opt);
+          opt.value = b;
+          opt.text = b;
+          if (normalizeBatch(b) === normalizeBatch(currentVal) && currentVal !== '') {
+            opt.selected = true;
+          }
+          batchSelectDropdown.appendChild(opt);
         });
       }
+
+      addBatchBtn.addEventListener('click', () => {
+        batchManagerBar.classList.toggle('hidden');
+        if (!batchManagerBar.classList.contains('hidden')) {
+          newBatchInput.focus();
+        }
+      });
+
+      cancelAddBatchBtn.addEventListener('click', () => {
+        newBatchInput.value = '';
+        batchManagerBar.classList.add('hidden');
+      });
+
+      confirmAddBatchBtn.addEventListener('click', () => {
+        const batchVal = newBatchInput.value.trim();
+        if (!batchVal) return;
+        if (!batchesList.some((b) => normalizeBatch(b) === normalizeBatch(batchVal))) {
+          batchesList.push(batchVal);
+        }
+        newBatchInput.value = '';
+        batchManagerBar.classList.add('hidden');
+        syncBatchDropdown(batchVal);
+        applyBatchFilterAndRefresh();
+        showToast(`Added batch "${batchVal}".`, 'success');
+      });
+
+      removeBatchBtn.addEventListener('click', () => {
+        const chosen = batchSelectDropdown.value;
+        if (!chosen) {
+          showToast('Select a batch in the Batch dropdown to remove.', 'info');
+          return;
+        }
+        const idx = batchesList.findIndex((b) => normalizeBatch(b) === normalizeBatch(chosen));
+        if (idx !== -1) batchesList.splice(idx, 1);
+        syncBatchDropdown('');
+        applyBatchFilterAndRefresh();
+        showToast(`Removed batch "${chosen}".`, 'info');
+      });
+
+      function applyBatchFilterAndRefresh() {
+        const selectedBatchNorm = normalizeBatch(batchSelectDropdown.value);
+        if (selectedBatchNorm) {
+          const firstMatchIdx = studentsDB.findIndex((s) => normalizeBatch(s.batch) === selectedBatchNorm);
+          if (firstMatchIdx !== -1) {
+            activeStudentIndex = firstMatchIdx;
+          } else {
+            activeStudentIndex = -1;
+          }
+        } else if (studentsDB.length > 0 && activeStudentIndex < 0) {
+          activeStudentIndex = 0;
+        }
+        renderStudent();
+        renderSearchSuggestions();
+      }
+
+      batchSelectDropdown.addEventListener('change', () => {
+        if (isEditMode) setEditMode(false);
+        goldenViewCard.classList.add('hidden');
+        activeViewedDocIndex = null;
+        applyBatchFilterAndRefresh();
+        studentSearchSuggestions.classList.remove('hidden');
+      });
+
+      // SEARCH INPUT + DROPDOWN LIST OF NAME / REGISTER NUMBER
+      function getMatchingStudents() {
+        const kw = studentSearchInput.value.trim().toLowerCase();
+        const batchFilterNorm = normalizeBatch(batchSelectDropdown.value);
+
+        return studentsDB
+          .map((student, index) => ({ student, index }))
+          .filter(({ student }) => {
+            const matchesBatch = !batchFilterNorm || normalizeBatch(student.batch) === batchFilterNorm;
+            if (!matchesBatch) return false;
+            if (!kw) return true;
+            const nameMatch = (student.fullName || '').toLowerCase().includes(kw);
+            const regMatch = (student.regNo || '').toLowerCase().includes(kw);
+            return nameMatch || regMatch;
+          });
+      }
+
+      function renderSearchSuggestions() {
+        const kw = studentSearchInput.value.trim().toUpperCase();
+        const batchFilter = batchSelectDropdown.value;
+        const matches = getMatchingStudents();
+
+        studentSearchSuggestions.innerHTML = '';
+
+        // Show typed Name/Register number entry at top of dropdown list when typing
+        if (kw) {
+          const typedRow = document.createElement('button');
+          typedRow.type = 'button';
+          typedRow.className = 'w-full text-left px-3.5 py-2 bg-[#FEF3C7]/70 hover:bg-[#FEF3C7] border-b border-amber-200 flex items-center justify-between gap-2 transition cursor-pointer';
+          typedRow.innerHTML = `
+            <span class="text-xs font-extrabold text-[#09193A]">${kw}</span>
+            <span class="text-[10px] font-bold text-[#0D2159] uppercase">Entered</span>
+          `;
+          typedRow.addEventListener('click', () => {
+            studentSearchInput.value = kw;
+            if (matches.length > 0) {
+              activeStudentIndex = matches[0].index;
+              renderStudent();
+            }
+            studentSearchSuggestions.classList.add('hidden');
+          });
+          studentSearchSuggestions.appendChild(typedRow);
+        }
+
+        if (matches.length === 0) {
+          const emptyNote = document.createElement('div');
+          emptyNote.className = 'px-3.5 py-2.5 text-xs text-slate-500';
+          emptyNote.textContent = batchFilter
+            ? `No students found in batch ${batchFilter}.`
+            : 'No matching student in records.';
+          studentSearchSuggestions.appendChild(emptyNote);
+          return;
+        }
+
+        matches.forEach(({ student, index }) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'w-full text-left px-3.5 py-2.5 hover:bg-[#FEF3C7] border-b last:border-b-0 border-amber-100 flex items-center justify-between gap-2 transition cursor-pointer';
+          item.innerHTML = `
+            <span class="text-xs font-extrabold text-[#09193A]">${student.fullName}</span>
+            <span class="text-[11px] font-mono font-bold text-[#0D2159]">${student.regNo}${student.batch ? ` • ${student.batch}` : ''}</span>
+          `;
+          item.addEventListener('click', () => {
+            if (isEditMode) setEditMode(false);
+            goldenViewCard.classList.add('hidden');
+            activeViewedDocIndex = null;
+            activeStudentIndex = index;
+            studentSearchInput.value = `${student.fullName} (${student.regNo})`;
+            studentSearchSuggestions.classList.add('hidden');
+            renderStudent();
+          });
+          studentSearchSuggestions.appendChild(item);
+        });
+      }
+
+      studentSearchInput.addEventListener('input', () => {
+        renderSearchSuggestions();
+        studentSearchSuggestions.classList.remove('hidden');
+      });
+
+      studentSearchInput.addEventListener('focus', () => {
+        renderSearchSuggestions();
+        studentSearchSuggestions.classList.remove('hidden');
+      });
+
+      toggleNameRegDropdownBtn.addEventListener('click', () => {
+        renderSearchSuggestions();
+        studentSearchSuggestions.classList.toggle('hidden');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (
+          !e.target.closest('#student-search-input') &&
+          !e.target.closest('#toggle-name-reg-dropdown-btn') &&
+          !e.target.closest('#student-search-suggestions')
+        ) {
+          studentSearchSuggestions.classList.add('hidden');
+        }
+      });
 
       // NEW STUDENT ENTRY
       function toggleNewStudentPanel(show) {
@@ -1200,7 +1211,7 @@
       cancelNewStudentBtn.addEventListener('click', () => {
         newStudentForm.reset();
         pendingNewStudentPhoto = null;
-        nsPhotoLabelText.textContent = 'Upload Passport Photo (Optional)';
+        nsPhotoLabelText.textContent = 'Upload Passport Photo';
         toggleNewStudentPanel(false);
       });
 
@@ -1210,25 +1221,39 @@
         const reader = new FileReader();
         reader.onload = (ev) => {
           pendingNewStudentPhoto = ev.target.result;
-          nsPhotoLabelText.textContent = `Selected: ${file.name}`;
+          nsPhotoLabelText.textContent = file.name;
         };
         reader.readAsDataURL(file);
       });
 
       newStudentForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const fullName = document.getElementById('ns-fullName').value.trim();
+        const fullName = document.getElementById('ns-fullName').value.trim().toUpperCase();
         const regNo = document.getElementById('ns-regNo').value.trim().toUpperCase();
         const enrollNo = document.getElementById('ns-enrollNo').value.trim().toUpperCase();
         const gender = document.getElementById('ns-gender').value;
         const batch = document.getElementById('ns-batch').value.trim();
-        const cgpa = document.getElementById('ns-cgpa').value.trim() || 'N/A';
+        const cgpa = document.getElementById('ns-cgpa').value.trim();
         const personalEmail = document.getElementById('ns-personalEmail').value.trim();
         const contact = document.getElementById('ns-contact').value.trim();
         const address = document.getElementById('ns-address').value.trim();
-        const resumeDriveUrl = document.getElementById('ns-resumeDriveUrl').value.trim() || `https://drive.google.com/file/d/1SMVEC_${regNo}_Resume/view`;
+        const resumeDriveUrl = document.getElementById('ns-resumeDriveUrl').value.trim();
         const rawSkills = document.getElementById('ns-skills').value.trim();
-        const skills = rawSkills ? rawSkills.split(',').map((s) => s.trim()).filter(Boolean) : ['ECE Core', 'C Programming'];
+        const skills = rawSkills ? rawSkills.split(',').map((s) => s.trim()).filter(Boolean) : [];
+
+        if (batch && !batchesList.some((b) => normalizeBatch(b) === normalizeBatch(batch))) {
+          batchesList.push(batch);
+        }
+
+        const documents = resumeDriveUrl
+          ? [{
+              id: 'doc-' + Date.now(),
+              name: `${fullName} — Student Record`,
+              type: 'Drive Link',
+              updated: 'Added just now',
+              url: resumeDriveUrl
+            }]
+          : [];
 
         studentsDB.push({
           regNo,
@@ -1241,173 +1266,183 @@
           contact,
           address,
           resumeDriveUrl,
-          photo: pendingNewStudentPhoto || createDefaultAvatar(`${regNo} • SMVEC`, '#FEF3C7', '#0D2159'),
+          photo: pendingNewStudentPhoto || createBlankAvatar(),
           skills,
           projects: [],
           internships: [],
-          documents: [
-            {
-              id: 'doc-' + Date.now(),
-              name: `${fullName} — Master Resume (Drive)`,
-              type: 'Drive Link',
-              updated: 'Added just now',
-              url: resumeDriveUrl
-            }
-          ]
+          documents
         });
 
         activeStudentIndex = studentsDB.length - 1;
-        rebuildStudentDropdown();
+        syncBatchDropdown(batch);
+        studentSearchInput.value = `${fullName} (${regNo})`;
         if (isEditMode) setEditMode(false);
         goldenViewCard.classList.add('hidden');
         activeViewedDocIndex = null;
 
         newStudentForm.reset();
         pendingNewStudentPhoto = null;
-        nsPhotoLabelText.textContent = 'Upload Passport Photo (Optional)';
+        nsPhotoLabelText.textContent = 'Upload Passport Photo';
         toggleNewStudentPanel(false);
         renderStudent();
-        showToast(`Added new student record: ${fullName} (${regNo}).`, 'success');
+        renderSearchSuggestions();
+        showToast(`Created student record: ${fullName} (${regNo}).`, 'success');
       });
 
       // DELETE SELECTED STUDENT RECORD
       deleteStudentBtn.addEventListener('click', () => {
-        if (studentsDB.length <= 1) {
-          showToast('At least one student record must remain in the directory.', 'info');
+        if (activeStudentIndex < 0 || !studentsDB[activeStudentIndex]) {
+          showToast('Search and select a student record to delete.', 'info');
           return;
         }
         const removed = studentsDB.splice(activeStudentIndex, 1)[0];
-        if (activeStudentIndex >= studentsDB.length) {
-          activeStudentIndex = studentsDB.length - 1;
-        }
+        activeStudentIndex = studentsDB.length > 0 ? Math.min(activeStudentIndex, studentsDB.length - 1) : -1;
+        studentSearchInput.value = activeStudentIndex >= 0
+          ? `${studentsDB[activeStudentIndex].fullName} (${studentsDB[activeStudentIndex].regNo})`
+          : '';
+
         if (isEditMode) setEditMode(false);
         goldenViewCard.classList.add('hidden');
         activeViewedDocIndex = null;
-        rebuildStudentDropdown();
+        syncBatchDropdown(batchSelectDropdown.value);
         renderStudent();
+        renderSearchSuggestions();
         showToast(`Deleted student record: ${removed.fullName} (${removed.regNo}).`, 'info');
       });
 
       // RENDER STUDENT DOSSIER
       function renderStudent() {
-        const student = studentsDB[activeStudentIndex];
-        passportPhotoImg.src = student.photo;
+        const student = activeStudentIndex >= 0 ? studentsDB[activeStudentIndex] : null;
+        const batchFilterNorm = normalizeBatch(batchSelectDropdown.value);
+        const visibleStudent = student && (!batchFilterNorm || normalizeBatch(student.batch) === batchFilterNorm)
+          ? student
+          : null;
+
+        passportPhotoImg.src = (visibleStudent && visibleStudent.photo) || createBlankAvatar();
 
         dossierInputs.forEach((input) => {
           const key = input.getAttribute('data-field');
-          if (key && student[key] !== undefined) {
-            input.value = student[key];
-          }
+          input.value = visibleStudent && visibleStudent[key] !== undefined ? visibleStudent[key] : '';
         });
 
         skillsContainer.innerHTML = '';
-        student.skills.forEach((skill, idx) => {
-          const pill = document.createElement('span');
-          pill.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-amber-300/90 text-xs font-bold text-[#09193A] shadow-xs';
-          pill.innerHTML = `
-            <span class="w-1.5 h-1.5 rounded-full bg-[#F8BE14]"></span>
-            <span ${isEditMode ? 'contenteditable="true"' : ''} data-skill-idx="${idx}" class="skill-editable focus:outline-none">${skill}</span>
-            ${isEditMode ? `<button type="button" data-del-skill="${idx}" class="text-red-500 hover:text-red-700 font-extrabold ml-1 cursor-pointer" title="Delete Skill">✕</button>` : ''}
-          `;
-          skillsContainer.appendChild(pill);
-        });
+        if (visibleStudent) {
+          visibleStudent.skills.forEach((skill, idx) => {
+            const pill = document.createElement('span');
+            pill.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-amber-300/90 text-xs font-bold text-[#09193A] shadow-xs';
+            pill.innerHTML = `
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F8BE14]"></span>
+              <span ${isEditMode ? 'contenteditable="true"' : ''} data-skill-idx="${idx}" class="skill-editable focus:outline-none">${skill}</span>
+              ${isEditMode ? `<button type="button" data-del-skill="${idx}" class="text-[#09193A] hover:text-[#1E3A8A] font-extrabold ml-1 cursor-pointer" title="Delete Skill">✕</button>` : ''}
+            `;
+            skillsContainer.appendChild(pill);
+          });
+        }
 
+        // Uniform full-width cards for Internships & Industrial Training
         internshipsContainer.innerHTML = '';
-        student.internships.forEach((intern, idx) => {
-          const row = document.createElement('div');
-          row.className = 'p-4 rounded-2xl bg-white border border-amber-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-          row.innerHTML = `
-            <div class="space-y-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-display text-sm font-extrabold text-[#09193A]">${intern.company}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#09193A] border border-blue-200 text-[10px] font-bold">${intern.duration}</span>
+        if (visibleStudent) {
+          visibleStudent.internships.forEach((intern, idx) => {
+            const row = document.createElement('div');
+            row.className = 'w-full p-4 rounded-2xl bg-white border border-amber-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+            row.innerHTML = `
+              <div class="space-y-1 min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-display text-sm font-extrabold text-[#09193A]">${intern.company}</span>
+                  ${intern.duration ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#09193A] border border-blue-200 text-[10px] font-bold">${intern.duration}</span>` : ''}
+                </div>
+                ${intern.role ? `<div class="text-xs font-bold text-[#0D2159]">${intern.role}</div>` : ''}
+                ${intern.summary ? `<p class="text-xs text-slate-600">${intern.summary}</p>` : ''}
               </div>
-              <div class="text-xs font-bold text-[#D97706]">${intern.role}</div>
-              <p class="text-xs text-slate-600">${intern.summary}</p>
-            </div>
-            ${isEditMode ? `
-              <button type="button" data-del-intern="${idx}" class="self-start sm:self-center px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white text-xs font-bold transition cursor-pointer shrink-0">
-                Delete
-              </button>
-            ` : ''}
-          `;
-          internshipsContainer.appendChild(row);
-        });
-
-        projectsContainer.innerHTML = '';
-        student.projects.forEach((proj, idx) => {
-          const card = document.createElement('div');
-          card.className = 'p-4 rounded-2xl bg-[#FFFBEB]/80 border border-amber-200/90 flex flex-col justify-between space-y-2';
-          card.innerHTML = `
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <h3 class="font-display text-xs sm:text-sm font-extrabold text-[#09193A]">${proj.title}</h3>
-                ${isEditMode ? `<button type="button" data-del-proj="${idx}" class="px-2 py-0.5 rounded bg-red-50 text-red-600 hover:bg-red-600 hover:text-white text-[10px] font-bold transition cursor-pointer">Delete</button>` : ''}
-              </div>
-              <span class="inline-block mt-1 px-2 py-0.5 rounded bg-amber-100 text-[#09193A] text-[10px] font-bold">${proj.stack}</span>
-              <p class="text-xs text-slate-600 mt-1.5">${proj.desc}</p>
-            </div>
-            <div class="pt-1 flex justify-end">
-              <button type="button" data-view-project="${idx}" class="text-xs font-extrabold text-[#09193A] hover:text-[#D97706] cursor-pointer">
-                View Portfolio →
-              </button>
-            </div>
-          `;
-          projectsContainer.appendChild(card);
-        });
-
-        documentsVaultGrid.innerHTML = '';
-        student.documents.forEach((doc, idx) => {
-          const docCard = document.createElement('div');
-          const isCurrentlyViewed = activeViewedDocIndex === idx && !goldenViewCard.classList.contains('hidden');
-          docCard.className = `p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
-            isCurrentlyViewed
-              ? 'bg-[#FEF3C7]/90 border-[#F8BE14] shadow-md'
-              : 'bg-white border-amber-200/90 hover:border-amber-400'
-          }`;
-
-          docCard.innerHTML = `
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-[#09193A] text-[#F8BE14] flex items-center justify-center font-display font-extrabold text-xs shrink-0">
-                DOC
-              </div>
-              <div class="min-w-0">
-                <h4 class="font-display text-xs sm:text-sm font-extrabold text-[#09193A] truncate">${doc.name}</h4>
-                <div class="text-[11px] text-slate-500 mt-0.5">${doc.type} • <span class="text-emerald-700 font-semibold">${doc.updated}</span></div>
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                data-view-doc="${idx}"
-                class="px-3 py-1.5 rounded-xl bg-[#F8BE14] hover:bg-amber-400 text-[#09193A] text-xs font-extrabold shadow-xs transition cursor-pointer"
-              >
-                View
-              </button>
               ${isEditMode ? `
-                <button
-                  type="button"
-                  data-del-doc="${idx}"
-                  title="Delete Document"
-                  class="px-2 py-1.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white text-xs font-bold transition cursor-pointer"
-                >
-                  ✕
+                <button type="button" data-del-intern="${idx}" class="btn-primary-navy self-start sm:self-center px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0">
+                  Delete
                 </button>
               ` : ''}
-            </div>
-          `;
-          documentsVaultGrid.appendChild(docCard);
-        });
+            `;
+            internshipsContainer.appendChild(row);
+          });
+        }
+
+        // Uniform full-width cards matching Internships & Industrial Training
+        projectsContainer.innerHTML = '';
+        if (visibleStudent) {
+          visibleStudent.projects.forEach((proj, idx) => {
+            const card = document.createElement('div');
+            card.className = 'w-full p-4 rounded-2xl bg-white border border-amber-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+            card.innerHTML = `
+              <div class="space-y-1 min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="font-display text-sm font-extrabold text-[#09193A]">${proj.title}</h3>
+                  ${proj.stack ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#09193A] border border-amber-300 text-[10px] font-bold">${proj.stack}</span>` : ''}
+                </div>
+                ${proj.desc ? `<p class="text-xs text-slate-600">${proj.desc}</p>` : ''}
+              </div>
+              <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
+                <button type="button" data-view-project="${idx}" class="btn-primary-navy px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+                  View Portfolio →
+                </button>
+                ${isEditMode ? `<button type="button" data-del-proj="${idx}" class="btn-primary-navy px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">Delete</button>` : ''}
+              </div>
+            `;
+            projectsContainer.appendChild(card);
+          });
+        }
+
+        documentsVaultGrid.innerHTML = '';
+        if (visibleStudent) {
+          visibleStudent.documents.forEach((doc, idx) => {
+            const docCard = document.createElement('div');
+            const isCurrentlyViewed = activeViewedDocIndex === idx && !goldenViewCard.classList.contains('hidden');
+            docCard.className = `p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
+              isCurrentlyViewed
+                ? 'bg-[#FEF3C7]/90 border-[#F8BE14] shadow-md'
+                : 'bg-white border-amber-200/90 hover:border-amber-400'
+            }`;
+
+            docCard.innerHTML = `
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-[#09193A] text-[#F8BE14] flex items-center justify-center font-display font-extrabold text-xs shrink-0">
+                  DOC
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-display text-xs sm:text-sm font-extrabold text-[#09193A] truncate">${doc.name}</h4>
+                  <div class="text-[11px] text-slate-500 mt-0.5">${doc.type} • <span class="text-emerald-700 font-semibold">${doc.updated}</span></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  data-view-doc="${idx}"
+                  class="btn-primary-navy px-3 py-1.5 rounded-xl text-xs font-extrabold shadow-xs transition cursor-pointer"
+                >
+                  View
+                </button>
+                ${isEditMode ? `
+                  <button
+                    type="button"
+                    data-del-doc="${idx}"
+                    title="Delete Document"
+                    class="btn-primary-navy px-2.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                ` : ''}
+              </div>
+            `;
+            documentsVaultGrid.appendChild(docCard);
+          });
+        }
       }
 
-      // GOLDEN VIEW CARD LOGIC (QUICK DOCUMENT UPDATE & SYNC ONLY)
+      // GOLDEN VIEW CARD LOGIC
       function openGoldenViewCard({ title, badge, url, docIndex = null }) {
         activeViewedDocIndex = docIndex;
         viewerDocTitle.textContent = title;
         viewerDocBadge.textContent = badge;
-        viewerDriveUrlText.textContent = url;
-        viewerExternalLink.href = url;
-        viewerUpdateUrlInput.value = url;
+        viewerDriveUrlText.textContent = url || '';
+        viewerExternalLink.href = url || '#';
+        viewerUpdateUrlInput.value = url || '';
 
         goldenViewCard.classList.remove('hidden');
         renderStudent();
@@ -1421,12 +1456,16 @@
       });
 
       function openMasterResumeViewer() {
-        const student = studentsDB[activeStudentIndex];
+        const student = activeStudentIndex >= 0 ? studentsDB[activeStudentIndex] : null;
+        if (!student) {
+          showToast('Select or add a student record first.', 'info');
+          return;
+        }
         openGoldenViewCard({
           title: `${student.fullName} — Student Record drive line`,
           badge: '● Student Record drive line',
           url: student.resumeDriveUrl,
-          docIndex: 0
+          docIndex: student.documents.length > 0 ? 0 : null
         });
       }
 
@@ -1435,8 +1474,8 @@
 
       viewerSaveUrlBtn.addEventListener('click', () => {
         const updatedUrl = viewerUpdateUrlInput.value.trim();
-        if (!updatedUrl) return;
-        const student = studentsDB[activeStudentIndex];
+        const student = activeStudentIndex >= 0 ? studentsDB[activeStudentIndex] : null;
+        if (!updatedUrl || !student) return;
 
         if (activeViewedDocIndex !== null && student.documents[activeViewedDocIndex]) {
           student.documents[activeViewedDocIndex].url = updatedUrl;
@@ -1449,13 +1488,13 @@
         viewerDriveUrlText.textContent = updatedUrl;
         viewerExternalLink.href = updatedUrl;
         renderStudent();
-        showToast('Google Drive document link updated and synced!', 'success');
+        showToast('Google Drive document link updated.', 'success');
       });
 
       viewerFileReplaceInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
-        if (!file) return;
-        const student = studentsDB[activeStudentIndex];
+        const student = activeStudentIndex >= 0 ? studentsDB[activeStudentIndex] : null;
+        if (!file || !student) return;
         const sizeKB = Math.max(1, Math.round(file.size / 1024));
 
         if (activeViewedDocIndex !== null && student.documents[activeViewedDocIndex]) {
@@ -1465,14 +1504,14 @@
           viewerDocTitle.textContent = file.name;
         }
         renderStudent();
-        showToast(`Replaced document with "${file.name}" (${sizeKB} KB).`, 'success');
+        showToast(`Replaced document with "${file.name}".`, 'success');
         e.target.value = '';
       });
 
       vaultUploadNewInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
-        if (!file) return;
-        const student = studentsDB[activeStudentIndex];
+        const student = activeStudentIndex >= 0 ? studentsDB[activeStudentIndex] : null;
+        if (!file || !student) return;
         const sizeKB = Math.max(1, Math.round(file.size / 1024));
 
         student.documents.push({
@@ -1484,7 +1523,7 @@
         });
 
         renderStudent();
-        showToast(`Uploaded "${file.name}" to ${student.fullName}'s Document Vault.`, 'success');
+        showToast(`Uploaded "${file.name}".`, 'success');
         e.target.value = '';
       });
 
@@ -1504,8 +1543,6 @@
         photoUploadLabel.classList.toggle('hidden', !enabled);
         photoUploadLabel.classList.toggle('inline-flex', enabled);
         addSkillControls.classList.toggle('hidden', !enabled);
-        toggleAddProjectBtn.classList.toggle('hidden', !enabled);
-        toggleAddInternshipBtn.classList.toggle('hidden', !enabled);
 
         if (!enabled) {
           addProjectForm.classList.add('hidden');
@@ -1517,32 +1554,40 @@
         cancelBtn.classList.toggle('hidden', !enabled);
 
         if (enabled) {
-          modeStatusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span> Edit Mode Active`;
-          modeStatusBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-400 text-[#09193A] text-xs font-extrabold';
+          modeStatusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#09193A]"></span> Edit Mode Active`;
+          modeStatusBadge.className = 'inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-100 border border-amber-400 text-[#09193A] text-xs font-extrabold shrink-0';
         } else {
           modeStatusBadge.innerHTML = `
-            <svg class="w-3.5 h-3.5 text-[#0D2159]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <svg class="w-3.5 h-3.5 text-[#0D2159] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
             </svg>
-            Read-Only Inspection Mode
+            <span>Read-Only Inspection Mode</span>
           `;
-          modeStatusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-[#09193A] text-xs font-bold';
+          modeStatusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-[#09193A] text-xs font-bold shrink-0';
         }
 
         renderStudent();
       }
 
       modifyBtn.addEventListener('click', () => {
+        if (activeStudentIndex < 0 || !studentsDB[activeStudentIndex]) {
+          showToast('Select or create a student record first.', 'info');
+          return;
+        }
         backupSnapshot = JSON.parse(JSON.stringify(studentsDB[activeStudentIndex]));
         setEditMode(true);
         showToast('Modify mode enabled.', 'info');
       });
 
       saveBtn.addEventListener('click', () => {
-        const student = studentsDB[activeStudentIndex];
+        const student = activeStudentIndex >= 0 ? studentsDB[activeStudentIndex] : null;
+        if (!student) return;
+
         dossierInputs.forEach((input) => {
           const key = input.getAttribute('data-field');
-          if (key) student[key] = input.value.trim();
+          if (!key) return;
+          const val = input.value.trim();
+          student[key] = input.classList.contains('uppercase-field') ? val.toUpperCase() : val;
         });
 
         document.querySelectorAll('.skill-editable').forEach((el) => {
@@ -1552,14 +1597,19 @@
           }
         });
 
-        rebuildStudentDropdown();
+        if (student.batch && !batchesList.some((b) => normalizeBatch(b) === normalizeBatch(student.batch))) {
+          batchesList.push(student.batch);
+        }
+        syncBatchDropdown(batchSelectDropdown.value);
+        renderSearchSuggestions();
+
         backupSnapshot = null;
         setEditMode(false);
-        showToast(`Saved changes for ${student.fullName} (${student.regNo}).`, 'success');
+        showToast(`Saved changes for ${student.fullName || student.regNo}.`, 'success');
       });
 
       cancelBtn.addEventListener('click', () => {
-        if (backupSnapshot) {
+        if (backupSnapshot && activeStudentIndex >= 0) {
           studentsDB[activeStudentIndex] = backupSnapshot;
           backupSnapshot = null;
         }
@@ -1569,29 +1619,37 @@
 
       passportPhotoInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
-        if (!file) return;
+        if (!file || activeStudentIndex < 0) return;
         const reader = new FileReader();
         reader.onload = (ev) => {
           studentsDB[activeStudentIndex].photo = ev.target.result;
           passportPhotoImg.src = ev.target.result;
-          showToast('Passport photo updated. Click Save Changes to commit.', 'info');
         };
         reader.readAsDataURL(file);
       });
 
       appendSkillBtn.addEventListener('click', () => {
         const val = newSkillInput.value.trim();
-        if (!val) return;
+        if (!val || activeStudentIndex < 0) return;
         studentsDB[activeStudentIndex].skills.push(val);
         newSkillInput.value = '';
         renderStudent();
       });
 
-      toggleAddProjectBtn.addEventListener('click', () => addProjectForm.classList.toggle('hidden'));
+      // Always-visible Add Project & Add Internship forms
+      toggleAddProjectBtn.addEventListener('click', () => {
+        if (activeStudentIndex < 0 || !studentsDB[activeStudentIndex]) {
+          showToast('Select or create a student record first.', 'info');
+          return;
+        }
+        addProjectForm.classList.toggle('hidden');
+      });
+
       confirmAddProjectBtn.addEventListener('click', () => {
+        if (activeStudentIndex < 0 || !studentsDB[activeStudentIndex]) return;
         const title = document.getElementById('new-proj-title').value.trim();
-        const stack = document.getElementById('new-proj-stack').value.trim() || 'ECE Core';
-        const desc = document.getElementById('new-proj-desc').value.trim() || 'Verified project build.';
+        const stack = document.getElementById('new-proj-stack').value.trim();
+        const desc = document.getElementById('new-proj-desc').value.trim();
         const link = document.getElementById('new-proj-link').value.trim() || studentsDB[activeStudentIndex].resumeDriveUrl;
         if (!title) return;
 
@@ -1604,12 +1662,20 @@
         renderStudent();
       });
 
-      toggleAddInternshipBtn.addEventListener('click', () => addInternshipForm.classList.toggle('hidden'));
+      toggleAddInternshipBtn.addEventListener('click', () => {
+        if (activeStudentIndex < 0 || !studentsDB[activeStudentIndex]) {
+          showToast('Select or create a student record first.', 'info');
+          return;
+        }
+        addInternshipForm.classList.toggle('hidden');
+      });
+
       confirmAddInternshipBtn.addEventListener('click', () => {
+        if (activeStudentIndex < 0 || !studentsDB[activeStudentIndex]) return;
         const company = document.getElementById('new-intern-company').value.trim();
-        const role = document.getElementById('new-intern-role').value.trim() || 'Industrial Training';
-        const duration = document.getElementById('new-intern-duration').value.trim() || '2025';
-        const summary = document.getElementById('new-intern-summary').value.trim() || 'Completed internship / industrial training.';
+        const role = document.getElementById('new-intern-role').value.trim();
+        const duration = document.getElementById('new-intern-duration').value.trim();
+        const summary = document.getElementById('new-intern-summary').value.trim();
         if (!company) return;
 
         studentsDB[activeStudentIndex].internships.push({ company, role, duration, summary });
@@ -1622,7 +1688,8 @@
       });
 
       document.addEventListener('click', (e) => {
-        const student = studentsDB[activeStudentIndex];
+        const student = activeStudentIndex >= 0 ? studentsDB[activeStudentIndex] : null;
+        if (!student) return;
 
         const delSkill = e.target.closest('[data-del-skill]');
         if (delSkill) {
@@ -1679,7 +1746,7 @@
           if (proj) {
             openGoldenViewCard({
               title: `Project Portfolio: ${proj.title}`,
-              badge: `● ${proj.stack}`,
+              badge: proj.stack ? `● ${proj.stack}` : '● Portfolio',
               url: proj.link,
               docIndex: null
             });
@@ -1687,14 +1754,7 @@
         }
       });
 
-      studentSwitcher.addEventListener('change', (e) => {
-        if (isEditMode) setEditMode(false);
-        goldenViewCard.classList.add('hidden');
-        activeViewedDocIndex = null;
-        activeStudentIndex = parseInt(e.target.value, 10) || 0;
-        renderStudent();
-      });
-
+      syncBatchDropdown('');
       renderStudent();
 
       // 3D CRYSTAL PRISMS & PARALLAX CANVAS
