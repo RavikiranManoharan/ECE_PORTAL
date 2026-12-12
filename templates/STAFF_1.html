@@ -222,9 +222,79 @@
     </svg>
   </div>
 
-<!-- TOP CONTROL BAR: STRAIGHT ALIGNMENT WITH NAME/REGISTER NUMBER + ADD/REMOVE BATCH -->
+  <!-- =========================================================
+       TOP HEADER
+       ========================================================= -->
+  <header class="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 pb-3">
+    <div class="portal-card rounded-2xl bg-[#FFFDF5]/95 backdrop-blur-xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-xl bg-white border border-amber-200/90 shadow-sm p-1.5 flex items-center justify-center shrink-0">
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SMVEC Official Emblem">
+            <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
+            <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
+            <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
+            <path d="M16 30 C27 34, 37 40, 43 48 C32 45, 22 39, 16 30 Z" fill="#DDA01E"/>
+            <path d="M84 30 C78 39, 68 45, 57 48 C63 40, 73 34, 84 30 Z" fill="#DDA01E"/>
+            <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#2A3990"/>
+            <path d="M50 53 V91 M44 52 V73 M56 52 V73 M11 64 H31 M69 64 H89" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-base sm:text-lg font-extrabold text-[#09193A] tracking-tight">
+            Sri Manakula Vinayagar Engineering College
+          </h1>
+          <p class="text-xs font-bold text-[#0D2159] mt-0.5">
+            Student profile
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="LOGIN.html" id="top-sign-out-link" class="btn-primary-navy px-3.5 py-2 rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Sign Out
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       ACCESS DENIED GATE (FOR STUDENT SESSIONS)
+       ========================================================= -->
+  <div id="access-denied-overlay" class="hidden relative z-30 max-w-xl mx-auto my-12 px-4">
+    <div class="portal-card rounded-3xl bg-[#FFFDF5] p-8 text-center">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FEF3C7] text-[#09193A] flex items-center justify-center mb-4">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+        </svg>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-[#FEF3C7] text-[#09193A] text-xs font-extrabold uppercase tracking-wider">
+        403 • Restricted Page
+      </span>
+      <h2 class="font-display text-xl font-extrabold text-[#09193A] mt-3">
+        Access Restricted to Staff &amp; Management
+      </h2>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        Student accounts cannot open this page directly from login.
+      </p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <a href="LOGIN.html" class="btn-primary-navy px-5 py-2.5 rounded-xl text-xs font-bold">
+          Return to Login
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN WORKSPACE
+       ========================================================= -->
+  <main id="staff-workspace" class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 py-3 flex-1 space-y-5">
+
+    <!-- TOP CONTROL BAR: STRAIGHT ALIGNMENT WITH NAME/REGISTER NUMBER + ADD/REMOVE BATCH -->
     <div class="portal-card rounded-2xl bg-[#FFFDF5]/95 backdrop-blur-xl px-4 sm:px-6 py-3.5 space-y-2.5">
-      <!-- Row 1: Search Input Straight-Aligned with Action Controls -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="relative w-full sm:w-72 shrink-0">
           <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
@@ -353,6 +423,7 @@
         </button>
       </div>
     </div>
+
     <!-- =========================================================
          NEW STUDENT ENTRY FORM CARD (ALL FIELDS EMPTY + PLACEHOLDERS)
          ========================================================= -->
@@ -533,7 +604,7 @@
             <div class="grid grid-cols-2 gap-2">
               <div class="p-2.5 rounded-xl bg-white border border-amber-200/80">
                 <label class="block text-[10px] font-bold uppercase text-slate-400">Gender</label>
-                <select data-field="gender" disabled class="dossier-input w-full mt-0.5 text-xs font-bold text-[#09193A] bg-transparent rounded px-1 py-0.5 disabled:border-transparent disabled:appearance-none border border-amber-300 focus:outline-none">
+                <select data-field="gender" disabled class="dossier-input w-full mt-0.5 block text-[12px] font text-slate-400 bg-transparent rounded px-1 py-0.5 disabled:border-transparent disabled:appearance-none border border-amber-300 focus:outline-none">
                   <option value="">Select gender</option>
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
@@ -547,9 +618,9 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2">
-              <div class="p-2.5 rounded-xl bg-[#FEF3C7]/60 border border-amber-300/80">
-                <label class="block text-[10px] font-bold uppercase text-[#09193A]">CGPA</label>
-                <input type="text" data-field="cgpa" placeholder="CGPA" disabled class="dossier-input w-full mt-0.5 text-xs font-extrabold text-[#09193A] placeholder:font-normal placeholder:text-slate-400 bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-400 focus:outline-none" />
+              <div class="p-2.5 rounded-xl bg-white border border-amber-200/80">
+                <label class="block text-[10px] font-bold uppercase text-slate-400">CGPA</label>
+                <input type="text" data-field="cgpa" placeholder="CGPA" disabled class="dossier-input w-full mt-0.5 text-xs font-bold text-slate-800 placeholder:font-normal placeholder:text-slate-400 bg-transparent rounded px-1 py-0.5 disabled:border-transparent border border-amber-300 focus:outline-none" />
               </div>
               <div class="p-2.5 rounded-xl bg-white border border-amber-200/80">
                 <label class="block text-[10px] font-bold uppercase text-slate-400">Contact</label>
@@ -619,7 +690,7 @@
           <div id="skills-container" class="section-scroll mt-4 max-h-[175px] overflow-y-auto pr-1.5 flex flex-wrap gap-2 content-start"></div>
         </section>
 
-        <!-- 2. SCROLLABLE INTERNSHIPS & INDUSTRIAL TRAINING CARD (ALWAYS-VISIBLE ADD PROJECT & ADD INTERNSHIP) -->
+        <!-- 2. SCROLLABLE INTERNSHIPS & INDUSTRIAL TRAINING CARD -->
         <section class="portal-card rounded-[26px] bg-[#FFFDF5]/95 backdrop-blur-xl p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-200/80">
             <div>
@@ -992,7 +1063,6 @@
       const viewerUpdateUrlInput = document.getElementById('viewer-update-url-input');
       const viewerSaveUrlBtn = document.getElementById('viewer-save-url-btn');
 
-      // Enforce uppercase on name and register/enroll inputs
       document.querySelectorAll('.uppercase-field').forEach((el) => {
         el.addEventListener('input', () => {
           const pos = el.selectionStart;
@@ -1080,11 +1150,7 @@
         const selectedBatchNorm = normalizeBatch(batchSelectDropdown.value);
         if (selectedBatchNorm) {
           const firstMatchIdx = studentsDB.findIndex((s) => normalizeBatch(s.batch) === selectedBatchNorm);
-          if (firstMatchIdx !== -1) {
-            activeStudentIndex = firstMatchIdx;
-          } else {
-            activeStudentIndex = -1;
-          }
+          activeStudentIndex = firstMatchIdx !== -1 ? firstMatchIdx : -1;
         } else if (studentsDB.length > 0 && activeStudentIndex < 0) {
           activeStudentIndex = 0;
         }
@@ -1124,7 +1190,6 @@
 
         studentSearchSuggestions.innerHTML = '';
 
-        // Show typed Name/Register number entry at top of dropdown list when typing
         if (kw) {
           const typedRow = document.createElement('button');
           typedRow.type = 'button';
@@ -1339,7 +1404,6 @@
           });
         }
 
-        // Uniform full-width cards for Internships & Industrial Training
         internshipsContainer.innerHTML = '';
         if (visibleStudent) {
           visibleStudent.internships.forEach((intern, idx) => {
@@ -1364,7 +1428,6 @@
           });
         }
 
-        // Uniform full-width cards matching Internships & Industrial Training
         projectsContainer.innerHTML = '';
         if (visibleStudent) {
           visibleStudent.projects.forEach((proj, idx) => {
@@ -1636,7 +1699,6 @@
         renderStudent();
       });
 
-      // Always-visible Add Project & Add Internship forms
       toggleAddProjectBtn.addEventListener('click', () => {
         if (activeStudentIndex < 0 || !studentsDB[activeStudentIndex]) {
           showToast('Select or create a student record first.', 'info');
