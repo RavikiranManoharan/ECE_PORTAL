@@ -51,6 +51,32 @@ def login_page():
     # Render LOGIN.html and pass the currently logged-in user (or None if logged out)
     return render_template("LOGIN.html", user=session.get("user"))
 
+@app.route("/api/placement", methods=["GET","POST"])
+def placement():
+    # Render LOGIN.html and pass the currently logged-in user (or None if logged out)
+    return render_template("PLACEMENT_TEST.html", user=session.get("user"))
+
+
+#---
+#---
+#Placement and test routes
+#---
+#---
+@app.route('/api/bulletins', methods=['POST'])
+def create_bulletin():
+    data = request.get_json(silent=True) or {}
+    print("\n" + "=" * 60)
+    print("[PAGE 1 - EXECUTIVE DASHBOARD] NEW BULLETIN SUBMITTED")
+    print("=" * 60)
+    print(f"Bulletin Category : {data.get('tag')}")
+    print(f"Announcement Text : {data.get('text')}")
+    print("=" * 60 + "\n")
+
+    return jsonify({"success": True, "message": "Bulletin received by Flask API"}), 200
+
+
+#----------placement and test routes ends----------
+
 @app.route("/api/recover", methods=["GET","POST"])
 def mail_recovery():
     data = request.get_json(silent=True) or {}

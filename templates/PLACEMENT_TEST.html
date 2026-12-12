@@ -2952,6 +2952,31 @@
       renderStandaloneOffers();
       syncDashboardCounts();
     });
+
+    //Responsive part tied with api
+
+        bulletinForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const tag = document.getElementById('bulletin-tag-input').value.trim() || 'Notice';
+      const text = document.getElementById('bulletin-text-input').value.trim();
+      if (!text) {
+        showToast('Announcement Required', 'Enter bulletin text before posting.', 'error');
+        return;
+      }
+
+      const payload = { id: 'bul-' + Date.now(), tag, text };
+
+      // Send to Flask API to print in Python terminal
+      await sendToFlaskApi('/api/bulletins', payload);
+
+      bulletins.unshift(payload);
+      saveStore(KEYS.BULLETINS, bulletins);
+      bulletinForm.reset();
+      renderBulletins();
+      showToast('Bulletin Posted', 'Announcement published on the Executive Dashboard.', 'success');
+      });
+
+
   </script>
 </body>
 </html>
