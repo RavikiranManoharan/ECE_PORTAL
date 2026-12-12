@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMVEC — Sri Manakula Vinayagar Engineering College</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #FFFBEB;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    @keyframes signalFlow {
+      0% { stroke-dashoffset: 1100; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes auroraDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(22px, -16px, 0) scale(1.05); }
+    }
+
+    @keyframes auroraDriftReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-20px, 16px, 0) scale(1.04); }
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+
+    @keyframes goldPulseBorder {
+      0%, 100% {
+        box-shadow:
+          0 20px 48px -12px rgba(248, 190, 20, 0.42),
+          0 0 28px rgba(245, 158, 11, 0.28),
+          0 14px 30px -12px rgba(9, 25, 58, 0.28);
+      }
+      50% {
+        box-shadow:
+          0 24px 56px -10px rgba(248, 190, 20, 0.62),
+          0 0 38px rgba(245, 158, 11, 0.42),
+          0 16px 34px -10px rgba(9, 25, 58, 0.34);
+      }
+    }
+
+    .circuit-pulse-slow {
+      stroke-dasharray: 95 1005;
+      animation: signalFlow 12s linear infinite !important;
+    }
+
+    .circuit-pulse-reverse {
+      stroke-dasharray: 85 1015;
+      animation: signalFlow 15s linear infinite reverse !important;
+    }
+
+    .aurora-blob-1 {
+      animation: auroraDrift 14s ease-in-out infinite !important;
+    }
+
+    .aurora-blob-2 {
+      animation: auroraDriftReverse 17s ease-in-out infinite !important;
+    }
+
+    .college-name-card {
+      background: rgba(255, 253, 245, 0.96);
+      backdrop-filter: blur(18px);
+      border: 2px solid rgba(248, 190, 20, 0.9);
+      animation: cardFloat 6s ease-in-out infinite !important; goldPulseBorder :4.5s ease-in-out infinite !important;
+    }
+
+    .dept-pill {
+      background: linear-gradient(90deg, rgba(248, 190, 20, 0.18), rgba(254, 243, 199, 0.85));
+      border: 1px solid rgba(245, 158, 11, 0.55);
+    }
+  </style>
+</head>
+<body class="smvec-portal-body relative flex items-center justify-center p-4 sm:p-8">
+
+  <!-- SHARED ANIMATED BACKGROUND (ALL PAGES) -->
+  <div id="smvec-shared-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#FFFDF7] via-[#FEF7DC] to-[#FDEAA8]"></div>
+
+    <div class="aurora-blob-1 absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-amber-300/40 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[35%] left-[6%] w-[420px] h-[420px] rounded-full bg-yellow-200/50 blur-[110px]"></div>
+
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="smvecDiagonalNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#162E7A" />
+          <stop offset="55%" stop-color="#12286C" />
+          <stop offset="100%" stop-color="#08153B" />
+        </linearGradient>
+        <linearGradient id="diagonalGoldSeam" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.7" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="1" />
+          <stop offset="100%" stop-color="#FDE047" stop-opacity="0.8" />
+        </linearGradient>
+      </defs>
+      <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecDiagonalNavy)" />
+      <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248, 190, 20, 0.26)" />
+      <line x1="1110" y1="0" x2="490" y2="900" stroke="url(#diagonalGoldSeam)" stroke-width="3.5" />
+    </svg>
+
+    <div class="aurora-blob-1 absolute bottom-[-10%] right-[-6%] w-[480px] h-[480px] rounded-full bg-blue-500/25 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[22%] right-[4%] w-[320px] h-[320px] rounded-full bg-amber-400/20 blur-[100px]"></div>
+
+    <canvas id="smvec-prism-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+    <svg data-smvec-parallax="0.015" class="smvec-parallax-layer w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="navyCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#12286C" stop-opacity="0" />
+          <stop offset="50%" stop-color="#12286C" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="goldCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F8BE14" stop-opacity="0" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <!-- Left / Upper Navy Circuit Traces & Hollow End Dots -->
+      <g stroke="rgba(18, 40, 108, 0.18)" stroke-width="1.5" fill="none">
+        <path d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+        <path d="M-20 255 H125 L180 310 H315" />
+        <path d="M90 0 V115 L145 170 H265" />
+      </g>
+      <g fill="none" stroke="rgba(18, 40, 108, 0.42)" stroke-width="1.8">
+        <circle cx="445" cy="225" r="4.5" />
+        <circle cx="315" cy="310" r="4.5" />
+        <circle cx="265" cy="170" r="4.5" />
+      </g>
+      <g stroke="url(#navyCircuitPulse)" stroke-width="2.4" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-slow" d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+      </g>
+
+      <!-- Right / Lower Gold Circuit Traces & Hollow End Dots -->
+      <g stroke="rgba(248, 190, 20, 0.26)" stroke-width="1.5" fill="none">
+        <path d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+        <path d="M1460 670 H1290 L1235 615 H1100" />
+        <path d="M1260 900 V765 L1205 710 H1080" />
+      </g>
+      <g fill="none" stroke="rgba(248, 190, 20, 0.72)" stroke-width="1.8">
+        <circle cx="965" cy="605" r="4.5" />
+        <circle cx="1100" cy="615" r="4.5" />
+        <circle cx="1080" cy="710" r="4.5" />
+      </g>
+      <g stroke="url(#goldCircuitPulse)" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-reverse" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- RESTRUCTURED LOGO & COLLEGE NAME CARD -->
+  <main class="relative z-10 w-full max-w-2xl">
+    <div class="college-name-card rounded-[28px] overflow-hidden">
+      <!-- Top Accent Tab Bar -->
+      <div class="flex justify-center">
+        <div class="w-44 h-2 rounded-b-full bg-gradient-to-r from-[#F8BE14] via-[#12286C] to-[#F8BE14]"></div>
+      </div>
+
+      <div class="px-6 py-8 sm:px-10 sm:py-9 flex flex-col items-center text-center">
+        <!-- 1. Logo Emblem -->
+        <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border border-amber-300 shadow-md p-2.5 flex items-center justify-center shrink-0 mb-4">
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SMVEC Logo">
+            <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
+            <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
+            <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
+            <path d="M16 30 C27 34, 37 40, 43 48 C32 45, 22 39, 16 30 Z" fill="#DDA01E"/>
+            <path d="M84 30 C78 39, 68 45, 57 48 C63 40, 73 34, 84 30 Z" fill="#DDA01E"/>
+            <path d="M39 10 C42 15, 43 20, 42 25 C39 20, 38 15, 39 10 Z" fill="#DDA01E"/>
+            <path d="M61 10 C62 15, 61 20, 58 25 C57 20, 58 15, 61 10 Z" fill="#DDA01E"/>
+            <path d="M22 21 C26 24, 29 28, 30 33 C25 30, 23 26, 22 21 Z" fill="#DDA01E"/>
+            <path d="M78 21 C77 26, 75 30, 70 33 C71 28, 74 24, 78 21 Z" fill="#DDA01E"/>
+            <path d="M12 41 C17 41, 21 43, 24 46 C19 46, 15 45, 12 41 Z" fill="#DDA01E"/>
+            <path d="M88 41 C85 45, 81 46, 76 46 C79 43, 83 41, 88 41 Z" fill="#DDA01E"/>
+            <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#12286C"/>
+            <path d="M50 53 V91" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M40 51 C45 51, 48.5 53.5, 50 57 C51.5 53.5, 55 51, 60 51" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path d="M44 52 V73 M56 52 V73" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path d="M11 64 H31 M69 64 H89" stroke="#FFFFFF" stroke-width="2.5"/>
+            <path d="M24 81 L36 71 M76 81 L64 71" stroke="#FFFFFF" stroke-width="2.5"/>
+          </svg>
+        </div>
+
+        <!-- 2. College Name -->
+        <h1 class="font-display text-xl sm:text-2xl md:text-3xl font-extrabold text-[#12286C] tracking-tight leading-snug">
+          Sri Manakula Vinayagar Engineering College
+        </h1>
+
+        <!-- Gold-Navy Divider Accent -->
+        <div class="w-24 h-1 rounded-full bg-gradient-to-r from-[#12286C] via-[#F8BE14] to-[#12286C] my-3"></div>
+
+        <!-- 3. ECE Department Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full dept-pill">
+          <span class="w-2 h-2 rounded-full bg-[#12286C]"></span>
+          <span class="text-xs sm:text-sm font-bold tracking-wide text-[#12286C]">
+            ECE Department
+          </span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#F59E0B]"></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- CONTINUOUS 3D PRISM (WITH CIRCULAR DOTS AT VERTICES/EDGES) & BACKGROUND ANIMATION SCRIPT -->
+  <script>
+    (function runContinuousSmvecBackground() {
+      const parallaxLayers = document.querySelectorAll('.smvec-parallax-layer');
+      const canvas = document.getElementById('smvec-prism-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+      let currentMouseX = 0;
+      let currentMouseY = 0;
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      function resizeCanvas() {
+        width = Math.max(window.innerWidth, 320);
+        height = Math.max(window.innerHeight, 320);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function buildHexPrism() {
+        const vertices = [{ x: 0, y: -1.75, z: 0 }];
+        const sides = 6;
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: -0.95, z: Math.sin(a) });
+        }
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: 0.95, z: Math.sin(a) });
+        }
+        vertices.push({ x: 0, y: 1.75, z: 0 });
+
+        const edges = [];
+        for (let i = 0; i < sides; i++) {
+          const next = (i + 1) % sides;
+          edges.push(
+            [0, 1 + i],
+            [1 + i, 1 + next],
+            [1 + i, 7 + i],
+            [7 + i, 7 + next],
+            [13, 7 + i]
+          );
+        }
+        return { vertices, edges };
+      }
+
+      const prism = buildHexPrism();
+
+      function rotate3D(v, rx, ry, rz) {
+        const y1 = v.y * Math.cos(rx) - v.z * Math.sin(rx);
+        const z1 = v.y * Math.sin(rx) + v.z * Math.cos(rx);
+        const x2 = v.x * Math.cos(ry) + z1 * Math.sin(ry);
+        const z2 = -v.x * Math.sin(ry) + z1 * Math.cos(ry);
+        return {
+          x: x2 * Math.cos(rz) - y1 * Math.sin(rz),
+          y: x2 * Math.sin(rz) + y1 * Math.cos(rz),
+          z: z2,
+        };
+      }
+
+      function drawPrism(opts, time) {
+        const cx = opts.xRatio * width + currentMouseX * opts.parallaxX;
+        const cy = opts.yRatio * height + currentMouseY * opts.parallaxY;
+        const scale = Math.max(48, Math.min(width, height) * opts.scaleFactor);
+        const rx = opts.baseRx + Math.sin(time * 0.00045 + opts.phase) * 0.22 + currentMouseY * 0.3;
+        const ry = time * opts.spinSpeed + opts.phase + currentMouseX * 0.4;
+        const rz = opts.baseRz + Math.cos(time * 0.00038 + opts.phase) * 0.14;
+
+        const fov = 5.6;
+        const projected = prism.vertices.map((v) => {
+          const r = rotate3D(v, rx, ry, rz);
+          const p = fov / (fov + r.z);
+          return { x: cx + r.x * scale * p, y: cy + r.y * scale * p, z: r.z };
+        });
+
+        // Draw edges
+        prism.edges.forEach(([i, j]) => {
+          const p1 = projected[i];
+          const p2 = projected[j];
+          const isFront = (p1.z + p2.z) * 0.5 < 0.15;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.lineWidth = isFront ? 1.6 : 0.95;
+          ctx.strokeStyle = isFront ? opts.frontStroke : opts.backStroke;
+          ctx.stroke();
+        });
+
+        // Draw circular dots on prism vertices/edge nodes
+        projected.forEach((pt) => {
+          const isFront = pt.z < 0.15;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, isFront ? 2.8 : 1.9, 0, Math.PI * 2);
+          ctx.fillStyle = isFront ? opts.frontDot : opts.backDot;
+          ctx.fill();
+        });
+      }
+
+      function renderFrame(timestamp) {
+        const t = Number.isFinite(timestamp) ? timestamp : performance.now();
+        currentMouseX += (targetMouseX - currentMouseX) * 0.05;
+        currentMouseY += (targetMouseY - currentMouseY) * 0.05;
+
+        parallaxLayers.forEach((layer) => {
+          const depth = parseFloat(layer.getAttribute('data-smvec-parallax')) || 0.015;
+          layer.style.transform = `translate3d(${(currentMouseX * depth * 550).toFixed(1)}px, ${(currentMouseY * depth * 550).toFixed(1)}px, 0)`;
+        });
+
+        ctx.clearRect(0, 0, width, height);
+
+        drawPrism({
+          xRatio: width < 768 ? 0.14 : 0.08,
+          yRatio: width < 768 ? 0.18 : 0.46,
+          scaleFactor: width < 768 ? 0.085 : 0.115,
+          baseRx: 0.34,
+          baseRz: -0.26,
+          spinSpeed: 0.00045,
+          phase: 0.5,
+          parallaxX: 22,
+          parallaxY: 18,
+          frontStroke: 'rgba(18, 40, 108, 0.34)',
+          backStroke: 'rgba(18, 40, 108, 0.14)',
+          frontDot: 'rgba(18, 40, 108, 0.65)',
+          backDot: 'rgba(245, 158, 11, 0.45)',
+        }, t);
+
+        drawPrism({
+          xRatio: width < 768 ? 0.86 : 0.92,
+          yRatio: width < 768 ? 0.82 : 0.60,
+          scaleFactor: width < 768 ? 0.085 : 0.115,
+          baseRx: 0.36,
+          baseRz: 0.25,
+          spinSpeed: -0.00042,
+          phase: 2.3,
+          parallaxX: -22,
+          parallaxY: -18,
+          frontStroke: 'rgba(248, 190, 20, 0.65)',
+          backStroke: 'rgba(147, 197, 253, 0.26)',
+          frontDot: 'rgba(248, 190, 20, 0.92)',
+          backDot: 'rgba(147, 197, 253, 0.55)',
+        }, t);
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      requestAnimationFrame(renderFrame);
+      setInterval(() => {
+        if (document.hidden) {
+          renderFrame(performance.now());
+        }
+      }, 60);
+    })();
+  </script>
+</body>
+</html>
