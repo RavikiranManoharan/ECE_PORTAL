@@ -758,12 +758,16 @@
         loginView.classList.remove('hidden');
       });
 
-      // 9. Switch between Login View and Forgot Password View
-      document.getElementById('openRecoveryBtn').addEventListener('click', () => {
-        loginView.classList.add('hidden');
-        recoveryView.classList.remove('hidden');
-        document.getElementById('recoveryMessage').classList.add('hidden');
+      document.getElementById('openRecoveryBtn').addEventListener('click', async () => {
+        window.location.href = '/api/recover';
       });
+
+      // 9. Switch between Login View and Forgot Password View
+      // document.getElementById('openRecoveryBtn').addEventListener('click', () => {
+      //   loginView.classList.add('hidden');
+      //   recoveryView.classList.remove('hidden');
+      //   document.getElementById('recoveryMessage').classList.add('hidden');
+      // });
 
       document.getElementById('backToLoginBtn').addEventListener('click', () => {
         recoveryView.classList.add('hidden');

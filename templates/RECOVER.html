@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMVEC ECE | Student Career Development Portal — Reset Password</title>
+
+  <!-- Load Google Fonts: Inter (body) & Plus Jakarta Sans (headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Load Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            smvec: {
+              navy: '#0D2159',
+              royal: '#13286B',
+              cobalt: '#1E3A8A',
+              gold: '#F8BE14',
+              amber: '#F59E0B',
+              ivory: '#FFFDF5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Cursor specular sheen coordinates */
+    :root {
+      --sheen-x: 50%;
+      --sheen-y: 50%;
+    }
+
+    body {
+      background-color: #FFFBEB;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Slow, Serene ECE Circuit Signal Flow */
+    @keyframes signalFlow {
+      0% { stroke-dashoffset: 1100; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    /* Slow Ambient Aurora Drift */
+    @keyframes auroraDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0) scale(1.04); }
+    }
+
+    @keyframes auroraDriftReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-16px, 14px, 0) scale(1.03); }
+    }
+
+    .circuit-pulse-slow {
+      stroke-dasharray: 95 1005;
+      animation: signalFlow 16s linear infinite;
+    }
+
+    .circuit-pulse-reverse {
+      stroke-dasharray: 80 1020;
+      animation: signalFlow 20s linear infinite reverse;
+    }
+
+    .aurora-blob-1 {
+      animation: auroraDrift 18s ease-in-out infinite;
+    }
+
+    .aurora-blob-2 {
+      animation: auroraDriftReverse 22s ease-in-out infinite;
+    }
+
+    /* Subtle 3D Perspective Stage */
+    .perspective-stage {
+      perspective: 1500px;
+    }
+
+    .portal-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      will-change: transform;
+      border: 2px solid rgba(248, 190, 20, 0.72);
+      box-shadow:
+        0 26px 65px -12px rgba(248, 190, 20, 0.42),
+        0 0 36px rgba(245, 158, 11, 0.25),
+        0 18px 42px -15px rgba(15, 29, 77, 0.34);
+    }
+
+    .portal-card-reset {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle Specular Cursor Sheen on Ivory Card */
+    .cursor-glow {
+      background: radial-gradient(
+        480px circle at var(--sheen-x) var(--sheen-y),
+        rgba(248, 190, 20, 0.11),
+        rgba(13, 33, 89, 0.03) 45%,
+        transparent 75%
+      );
+      pointer-events: none;
+    }
+
+    /* Custom navy focus outline for text inputs */
+    .input-field:focus {
+      border-color: #0D2159;
+      box-shadow: 0 0 0 3.5px rgba(13, 33, 89, 0.1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .circuit-pulse-slow,
+      .circuit-pulse-reverse,
+      .aurora-blob-1,
+      .aurora-blob-2 {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="text-slate-800 antialiased selection:bg-amber-300 selection:text-[#0D2159] flex flex-col justify-between relative">
+
+  <!-- =========================================================
+       ASYMMETRIC DIAGONAL SPLIT BACKGROUND (~62% GOLDEN CREAM / ~38% ROYAL NAVY)
+       WITH SOFT AURORA BLOBS, 3D ISOMETRIC PRISMS & ECE PCB CIRCUIT RIBBONS
+       ========================================================= -->
+  <div id="parallax-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <!-- Base Warm Golden-Cream Canvas (62% Upper-Left / Main Area) -->
+    <div class="absolute inset-0 bg-gradient-to-br from-[#FFFDF7] via-[#FEF7DC] to-[#FDEAA8]"></div>
+
+    <!-- Soft Aurora Blobs (Golden Cream Region) -->
+    <div class="aurora-blob-1 absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-amber-300/35 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[35%] left-[8%] w-[420px] h-[420px] rounded-full bg-yellow-200/45 blur-[110px]"></div>
+
+    <!-- Asymmetric Diagonal Partition Wedge (~38% Lower-Right Deep Royal Navy) & Glowing Amber Seam -->
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="smvecDiagonalNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#162E7A" />
+          <stop offset="55%" stop-color="#0D2159" />
+          <stop offset="100%" stop-color="#08153B" />
+        </linearGradient>
+        <linearGradient id="diagonalGoldSeam" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="1" />
+          <stop offset="100%" stop-color="#FDE047" stop-opacity="0.75" />
+        </linearGradient>
+      </defs>
+
+      <!-- Asymmetric Diagonal Polygon -->
+      <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecDiagonalNavy)" />
+
+      <!-- Soft Translucent Gold-Tinted Accent Ribbon Parallel to the Diagonal -->
+      <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248, 190, 20, 0.24)" />
+
+      <!-- Crisp Golden-Amber Diagonal Divider Line -->
+      <line x1="1110" y1="0" x2="490" y2="900" stroke="url(#diagonalGoldSeam)" stroke-width="3" />
+    </svg>
+
+    <!-- Soft Aurora Glow Inside the Royal Navy Diagonal Wedge -->
+    <div class="aurora-blob-1 absolute bottom-[-10%] right-[-6%] w-[480px] h-[480px] rounded-full bg-blue-500/20 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[22%] right-[4%] w-[320px] h-[320px] rounded-full bg-amber-400/15 blur-[100px]"></div>
+
+    <!-- Interactive 3D Isometric Crystal Prisms Canvas -->
+    <canvas id="crystal-3d-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+    <!-- ECE PCB Circuit Ribbons -->
+    <svg data-parallax-depth="0.012" class="parallax-layer w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="navyCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0D2159" stop-opacity="0" />
+          <stop offset="50%" stop-color="#0D2159" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="goldCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F8BE14" stop-opacity="0" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <!-- Upper-Left Sunlit Cream Side: Delicate ECE PCB Traces -->
+      <g stroke="rgba(13, 33, 89, 0.11)" stroke-width="1.4" fill="none">
+        <path d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+        <path d="M-20 255 H125 L180 310 H315" />
+        <path d="M90 0 V115 L145 170 H265" />
+      </g>
+      <g stroke="url(#navyCircuitPulse)" stroke-width="2" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-slow" d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+      </g>
+      <g fill="#FFFDF5" stroke="#0D2159" stroke-width="1.6" opacity="0.65">
+        <circle cx="345" cy="265" r="4" />
+        <circle cx="445" cy="225" r="3.5" />
+        <circle cx="265" cy="170" r="3.5" />
+      </g>
+
+      <!-- Lower-Right Royal Navy Wedge: Delicate Golden ECE PCB Traces -->
+      <g stroke="rgba(248, 190, 20, 0.18)" stroke-width="1.4" fill="none">
+        <path d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+        <path d="M1460 670 H1290 L1235 615 H1100" />
+        <path d="M1260 900 V765 L1205 710 H1080" />
+      </g>
+      <g stroke="url(#goldCircuitPulse)" stroke-width="2.1" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-reverse" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+      </g>
+      <g fill="#0D2159" stroke="#F8BE14" stroke-width="1.6" opacity="0.85">
+        <circle cx="1065" cy="565" r="4" />
+        <circle cx="965" cy="605" r="3.5" />
+        <circle cx="1080" cy="710" r="3.5" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       MAIN CENTERED PASSWORD RECOVERY CARD
+       ========================================================= -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-8 sm:py-10">
+    <section class="w-full max-w-[456px] perspective-stage">
+      <div id="recoveryCard" class="portal-card relative rounded-[30px] bg-[#FFFDF5]/95 backdrop-blur-xl overflow-hidden">
+
+        <!-- Mouse spotlight overlay -->
+        <div id="cursorGlow" class="cursor-glow absolute inset-0 z-10"></div>
+
+        <!-- Top decorative gold-navy bar -->
+        <div class="flex justify-center">
+          <div class="w-28 h-1.5 rounded-b-full bg-gradient-to-r from-[#F8BE14] via-[#0D2159] to-[#F8BE14]"></div>
+        </div>
+
+        <!-- =====================================================
+             FORGOT PASSWORD RECOVERY VIEW
+             ===================================================== -->
+        <div id="recoveryView" class="relative z-20 p-6 sm:p-9">
+
+          <!-- College Emblem SVG -->
+          <div class="flex justify-center mb-4">
+            <div class="w-16 h-16 rounded-2xl bg-white border border-amber-200 shadow-md p-2 flex items-center justify-center">
+              <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+                <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
+                <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
+                <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
+                <path d="M16 30 C27 34, 37 40, 43 48 C32 45, 22 39, 16 30 Z" fill="#DDA01E"/>
+                <path d="M84 30 C78 39, 68 45, 57 48 C63 40, 73 34, 84 30 Z" fill="#DDA01E"/>
+                <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#2A3990"/>
+                <path d="M50 53 V91 M44 52 V73 M56 52 V73 M11 64 H31 M69 64 H89" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- College Heading & Recovery Badge -->
+          <div class="text-center mb-5">
+            <h1 class="font-display text-lg sm:text-xl font-extrabold text-[#09193A] leading-snug">
+              Sri Manakula Vinayagar Engineering College
+            </h1>
+            <div class="mt-2">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#09193A] text-[#F8BE14] font-display text-[11px] font-bold tracking-wider uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#F8BE14]"></span>
+                Password Recovery
+              </span>
+            </div>
+          </div>
+
+          <h2 class="font-display text-lg font-extrabold text-[#09193A]">Reset Portal Password</h2>
+          <p class="text-xs text-slate-600 mt-1 mb-5 leading-relaxed">
+            Enter your SMVEC Register Number or official <strong>@smvec.ac.in</strong> email to receive a password reset link.
+          </p>
+
+          <form id="recoveryForm" class="space-y-4">
+            <div>
+              <label for="recoveryInput" class="block text-xs font-bold text-[#09193A] mb-1.5">
+                Register Number / Official Email
+              </label>
+              <input
+                id="recoveryInput"
+                type="text"
+                placeholder="e.g., 23EC045 or student@smvec.ac.in"
+                class="input-field w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm font-medium focus:outline-none transition"
+                required
+              />
+            </div>
+
+            <button type="submit" id="recoverySubmitBtn" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#162E7A] to-[#09193A] hover:from-[#1E3A8A] hover:to-[#0D2159] text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+              <span id="recoveryBtnLabel">Send Recovery Link</span>
+              <span class="text-[#F8BE14]">→</span>
+            </button>
+          </form>
+
+          <div id="recoveryMessage" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       JAVASCRIPT FOR 3D CARD TILT, CRYSTAL PRISMS & RECOVERY API
+       ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const recoveryCard = document.getElementById('recoveryCard');
+      const cursorGlow = document.getElementById('cursorGlow');
+      const parallaxLayers = document.querySelectorAll('.parallax-layer');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Subtle 3D mouse-tilt on desktop
+      const maxTilt = 5;
+
+      recoveryCard.addEventListener('mousemove', (event) => {
+        if (prefersReducedMotion || window.innerWidth < 768) return;
+        const rect = recoveryCard.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -maxTilt;
+        const rotateY = ((x - centerX) / centerX) * maxTilt;
+
+        recoveryCard.classList.remove('portal-card-reset');
+        recoveryCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+
+        cursorGlow.style.setProperty('--sheen-x', `${x}px`);
+        cursorGlow.style.setProperty('--sheen-y', `${y}px`);
+      });
+
+      recoveryCard.addEventListener('mouseleave', () => {
+        recoveryCard.classList.add('portal-card-reset');
+        recoveryCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+
+      // 2. Slow 3D Isometric Crystal Prisms & Parallax in Open Diagonal Spaces
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+      let currentMouseX = 0;
+      let currentMouseY = 0;
+
+      window.addEventListener('mousemove', (event) => {
+        if (prefersReducedMotion) return;
+        targetMouseX = (event.clientX / window.innerWidth - 0.5) * 2;
+        targetMouseY = (event.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      const canvas = document.getElementById('crystal-3d-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Build 6-sided hexagonal crystal prism
+      function buildCrystalPrism() {
+        const vertices = [{ x: 0, y: -1.75, z: 0 }];
+        const sides = 6;
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: -0.95, z: Math.sin(a) });
+        }
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: 0.95, z: Math.sin(a) });
+        }
+        vertices.push({ x: 0, y: 1.75, z: 0 });
+
+        const edges = [];
+        for (let i = 0; i < sides; i++) {
+          const next = (i + 1) % sides;
+          edges.push([0, 1 + i], [1 + i, 1 + next], [1 + i, 7 + i], [7 + i, 7 + next], [13, 7 + i]);
+        }
+        return { vertices, edges };
+      }
+
+      // Build 8-faced octahedron crystal
+      function buildOctahedron() {
+        const vertices = [
+          { x: 0, y: -1.35, z: 0 },
+          { x: 1.15, y: 0, z: 0 },
+          { x: 0, y: 0, z: 1.15 },
+          { x: -1.15, y: 0, z: 0 },
+          { x: 0, y: 0, z: -1.15 },
+          { x: 0, y: 1.35, z: 0 },
+        ];
+        const edges = [
+          [0, 1], [0, 2], [0, 3], [0, 4],
+          [5, 1], [5, 2], [5, 3], [5, 4],
+          [1, 2], [2, 3], [3, 4], [4, 1],
+        ];
+        return { vertices, edges };
+      }
+
+      const prismShape = buildCrystalPrism();
+      const octaShape = buildOctahedron();
+
+      function rotatePoint3D(v, rx, ry, rz) {
+        const y1 = v.y * Math.cos(rx) - v.z * Math.sin(rx);
+        const z1 = v.y * Math.sin(rx) + v.z * Math.cos(rx);
+        const x1 = v.x;
+
+        const x2 = x1 * Math.cos(ry) + z1 * Math.sin(ry);
+        const z2 = -x1 * Math.sin(ry) + z1 * Math.cos(ry);
+        const y2 = y1;
+
+        return {
+          x: x2 * Math.cos(rz) - y2 * Math.sin(rz),
+          y: x2 * Math.sin(rz) + y2 * Math.cos(rz),
+          z: z2,
+        };
+      }
+
+      function drawPolyhedron(shape, opts, time) {
+        const t = prefersReducedMotion ? 0 : time;
+        const cx = opts.xRatio * width + currentMouseX * opts.parallaxX;
+        const cy = opts.yRatio * height + currentMouseY * opts.parallaxY;
+        const scale = Math.min(width, height) * opts.scaleFactor;
+
+        const rx = opts.baseRx + Math.sin(t * 0.00018 + opts.phase) * 0.12 + currentMouseY * 0.3;
+        const ry = t * opts.spinSpeed + opts.phase + currentMouseX * 0.4;
+        const rz = opts.baseRz + Math.cos(t * 0.00015 + opts.phase) * 0.07;
+
+        const fov = 5.6;
+        const projected = shape.vertices.map((v) => {
+          const r = rotatePoint3D(v, rx, ry, rz);
+          const p = fov / (fov + r.z);
+          return { x: cx + r.x * scale * p, y: cy + r.y * scale * p, z: r.z };
+        });
+
+        shape.edges.forEach(([i, j]) => {
+          const p1 = projected[i];
+          const p2 = projected[j];
+          const isFront = (p1.z + p2.z) * 0.5 < 0.15;
+
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.lineWidth = isFront ? 1.4 : 0.85;
+          ctx.strokeStyle = isFront ? opts.frontStroke : opts.backStroke;
+          ctx.stroke();
+        });
+
+        projected.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = opts.nodeColor;
+          ctx.fill();
+        });
+      }
+
+      function animateBackground(timestamp) {
+        currentMouseX += (targetMouseX - currentMouseX) * 0.045;
+        currentMouseY += (targetMouseY - currentMouseY) * 0.045;
+
+        parallaxLayers.forEach((layer) => {
+          const depth = parseFloat(layer.getAttribute('data-parallax-depth')) || 0.015;
+          const moveX = currentMouseX * depth * 600;
+          const moveY = currentMouseY * depth * 600;
+          layer.style.transform = `translate3d(${moveX.toFixed(1)}px, ${moveY.toFixed(1)}px, 0)`;
+        });
+
+        ctx.clearRect(0, 0, width, height);
+
+        if (width >= 768) {
+          // Left Sunlit Golden-Cream Space: Royal-Navy & Amber 3D Crystal Prism
+          drawPolyhedron(
+            prismShape,
+            {
+              xRatio: 0.17,
+              yRatio: 0.48,
+              scaleFactor: 0.125,
+              baseRx: 0.34,
+              baseRz: -0.26,
+              spinSpeed: 0.00018,
+              phase: 0.5,
+              parallaxX: 24,
+              parallaxY: 18,
+              frontStroke: 'rgba(13, 33, 89, 0.34)',
+              backStroke: 'rgba(13, 33, 89, 0.12)',
+              nodeColor: '#F59E0B',
+            },
+            timestamp
+          );
+
+          // Lower-Right Deep Royal-Navy Wedge: Golden-Amber & Ice-Blue 3D Crystal Prism
+          drawPolyhedron(
+            prismShape,
+            {
+              xRatio: 0.83,
+              yRatio: 0.56,
+              scaleFactor: 0.125,
+              baseRx: 0.36,
+              baseRz: 0.25,
+              spinSpeed: -0.00017,
+              phase: 2.3,
+              parallaxX: -24,
+              parallaxY: -18,
+              frontStroke: 'rgba(248, 190, 20, 0.52)',
+              backStroke: 'rgba(147, 197, 253, 0.2)',
+              nodeColor: '#F8BE14',
+            },
+            timestamp
+          );
+
+          // Upper-Right Accent Octahedron near Diagonal Beam
+          drawPolyhedron(
+            octaShape,
+            {
+              xRatio: 0.87,
+              yRatio: 0.22,
+              scaleFactor: 0.075,
+              baseRx: 0.25,
+              baseRz: -0.2,
+              spinSpeed: 0.00016,
+              phase: 4.1,
+              parallaxX: 16,
+              parallaxY: 14,
+              frontStroke: 'rgba(191, 219, 254, 0.45)',
+              backStroke: 'rgba(248, 190, 20, 0.18)',
+              nodeColor: '#F8BE14',
+            },
+            timestamp
+          );
+        }
+
+        requestAnimationFrame(animateBackground);
+      }
+      requestAnimationFrame(animateBackground);
+
+      // 3. Handle Password Recovery Form Submission
+      document.getElementById('recoveryForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const recoveryId = document.getElementById('recoveryInput').value.trim();
+        const recoveryMessage = document.getElementById('recoveryMessage');
+        const recoveryBtnLabel = document.getElementById('recoveryBtnLabel');
+
+        if (!recoveryId) return;
+
+        recoveryBtnLabel.textContent = 'Sending Link...';
+
+        try {
+          const response = await fetch('/api/recover', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ recoveryId: recoveryId })
+          });
+
+          const result = await response.json();
+          recoveryBtnLabel.textContent = 'Send Recovery Link';
+
+          if (!response.ok || !result.success) {
+            recoveryMessage.className = 'mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700';
+            recoveryMessage.textContent = result.message || 'Unable to process recovery request.';
+            recoveryMessage.classList.remove('hidden');
+            return;
+          }
+
+          recoveryMessage.className = 'mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800';
+          recoveryMessage.textContent = result.message;
+          recoveryMessage.classList.remove('hidden');
+        } catch (error) {
+          recoveryBtnLabel.textContent = 'Send Recovery Link';
+
+          const isEmail = recoveryId.includes('@');
+          var mailFlag = 0;
+          if(!recoveryId.includes("@")){
+            mailFlag = 1;
+          }
+          else{
+            if(!(recoveryId.toLowerCase().endsWith('@smvec.ac.in'))){
+                if(!(recoveryId.toLowerCase().endsWith('@gmail.com'))){
+                    mailFlag=1;
+                }
+            }
+            else{
+                if((recoveryId.toLowerCase().endsWith('@gmail.com'))){
+                    mailFlag = 1;
+                }
+            }
+          }
+          if(mailFlag) {
+            recoveryMessage.className = 'mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700';
+            recoveryMessage.textContent = 'Please enter a valid @smvec.ac.in or @gmail.com email address or your Register Number.';
+            recoveryMessage.classList.remove('hidden');
+            return;
+          }
+
+          const target = isEmail ? recoveryId : `the official @smvec.ac.in email linked to ${recoveryId.toUpperCase()}`;
+          recoveryMessage.className = 'mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800';
+          recoveryMessage.textContent = `A password reset link has been sent to ${target}. Please check your inbox.`;
+          recoveryMessage.classList.remove('hidden');
+        }
+      });
+    });
+
+    document.getElementById('recoverySubmitBtn').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const recoveryId = document.getElementById('recoveryInput').value.trim();
+
+        const response = await fetch('/api/recover', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ recoveryId: recoveryId })
+        });
+
+        const result = await response.json();
+        recoveryMessage.textContent = result.message;
+        recoveryMessage.classList.remove('hidden');
+      });
+  </script>
+</body>
+</html>
