@@ -411,7 +411,7 @@
           </div>
 
           <div class="md:col-span-3">
-            <button type="submit" class="btn-royal-shimmer w-full px-4 py-2.5 rounded-lg text-white font-display font-bold text-xs sm:text-sm cursor-pointer">
+            <button type="submit" onclick="bulletin()" id="bulletinForm" class="btn-royal-shimmer w-full px-4 py-2.5 rounded-lg text-white font-display font-bold text-xs sm:text-sm cursor-pointer">
               + Post Bulletin
             </button>
           </div>
@@ -2955,26 +2955,72 @@
 
     //Responsive part tied with api
 
-        bulletinForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const tag = document.getElementById('bulletin-tag-input').value.trim() || 'Notice';
-      const text = document.getElementById('bulletin-text-input').value.trim();
-      if (!text) {
-        showToast('Announcement Required', 'Enter bulletin text before posting.', 'error');
+      //   document.getElementById('bulletinForm').addEventListener('submit', async (e) => {
+      // e.preventDefault();
+      // const tag = document.getElementById('bulletin-tag-input').value.trim() || 'Notice';
+      // const text = document.getElementById('bulletin-text-input').value.trim();
+      // if (!text) {
+      //   showToast('Announcement Required', 'Enter bulletin text before posting.', 'error');
+      //   return;
+      // }
+
+      // const payload = { id: 'bul-' + Date.now(), tag, text };
+      // console.log(payload);
+
+      // // Send to Flask API to print in Python terminal
+      // await sendToFlaskApi('/api/bulletins', payload);
+
+      // bulletins.unshift(payload);
+      // saveStore(KEYS.BULLETINS, bulletins);
+      // bulletinForm.reset();
+      // renderBulletins();
+      // showToast('Bulletin Posted', 'Announcement published on the Executive Dashboard.', 'success');
+      // });
+
+      
+        document.addEventListener('DOMContentLoaded', () => {
+  // ... existing code (bulletins, showToast, renderBulletins, etc.) ...
+
+  // Expose bulletin() globally while keeping access to showToast & bulletins
+  window.bulletin = async function () {
+    const tag = document.getElementById('bulletin-tag-input').value.trim() || 'Notice';
+    const text = document.getElementById('bulletin-text-input').value.trim();
+
+    if (!text) {
+      showToast('Announcement Required', 'Enter bulletin text before posting.', 'error');
+      return;
+    }
+
+    const payload = { id: 'bul-' + Date.now(), tag, text };
+    console.log(payload);
+
+    try {
+      const response = await fetch('/api/bulletins', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        showToast('Server Error', result.message || 'Failed to send bulletin to Flask.', 'error');
         return;
       }
-
-      const payload = { id: 'bul-' + Date.now(), tag, text };
-
-      // Send to Flask API to print in Python terminal
-      await sendToFlaskApi('/api/bulletins', payload);
 
       bulletins.unshift(payload);
       saveStore(KEYS.BULLETINS, bulletins);
       bulletinForm.reset();
       renderBulletins();
       showToast('Bulletin Posted', 'Announcement published on the Executive Dashboard.', 'success');
-      });
+    } catch (error) {
+      console.error('Fetch Error:', error);
+      showToast('Connection Error', 'Cannot connect to Flask server.', 'error');
+    }
+  };
+});
 
 
   </script>
