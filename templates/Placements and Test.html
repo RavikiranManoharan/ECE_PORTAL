@@ -1,0 +1,2957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMVEC ECE | Placement &amp; Assessment Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SheetJS for real .xlsx / .xls / .csv parsing in browser -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            smvec: {
+              navy: '#09193A',
+              royal: '#12286C',
+              cobalt: '#1E3A8A',
+              gold: '#F8BE14',
+              amber: '#F59E0B',
+              ivory: '#FFFDF5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFBEB;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    @keyframes signalFlow {
+      0% { stroke-dashoffset: 1100; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes auroraDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0) scale(1.04); }
+    }
+
+    @keyframes auroraDriftReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-16px, 14px, 0) scale(1.03); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .circuit-pulse-slow {
+      stroke-dasharray: 95 1005;
+      animation: signalFlow 16s linear infinite;
+    }
+
+    .circuit-pulse-reverse {
+      stroke-dasharray: 80 1020;
+      animation: signalFlow 20s linear infinite reverse;
+    }
+
+    .aurora-blob-1 { animation: auroraDrift 18s ease-in-out infinite; }
+    .aurora-blob-2 { animation: auroraDriftReverse 22s ease-in-out infinite; }
+
+    .smvec-card {
+      background: rgba(255, 253, 245, 0.97);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(248, 190, 20, 0.8);
+      box-shadow:
+        0 18px 42px -14px rgba(248, 190, 20, 0.34),
+        0 0 24px rgba(245, 158, 11, 0.22),
+        0 12px 26px -14px rgba(9, 25, 58, 0.22);
+    }
+
+    .card-partition {
+      height: 3px;
+      width: 100%;
+      margin: 1.5rem 0;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(248, 190, 20, 0.25), #F8BE14, #12286C, #F8BE14, rgba(248, 190, 20, 0.25));
+      box-shadow: 0 0 14px rgba(248, 190, 20, 0.65), 0 0 24px rgba(245, 158, 11, 0.35);
+    }
+
+    .q-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(245, 158, 11, 0.72);
+      border-left: 6px solid #12286C;
+      box-shadow: 0 10px 24px -10px rgba(9, 25, 58, 0.14), 0 0 18px rgba(248, 190, 20, 0.2);
+    }
+
+    .company-inserted-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF5 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.88);
+      border-top: 5px solid #12286C;
+      box-shadow:
+        0 14px 30px -10px rgba(9, 25, 58, 0.16),
+        0 0 22px rgba(248, 190, 20, 0.3);
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+
+    .portal-input {
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      box-shadow: 0 0 12px rgba(248, 190, 20, 0.16);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .portal-input:hover:not(:disabled) {
+      border-color: rgba(245, 158, 11, 0.92);
+      box-shadow: 0 0 16px rgba(248, 190, 20, 0.26);
+    }
+    .portal-input:focus {
+      border-color: #12286C;
+      box-shadow: 0 0 0 3px rgba(18, 40, 108, 0.14), 0 0 18px rgba(248, 190, 20, 0.3);
+      outline: none;
+    }
+
+    .btn-royal-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #162E7A 0%, #12286C 55%, #09193A 100%);
+      box-shadow: 0 10px 24px -6px rgba(9, 25, 58, 0.32);
+    }
+    .btn-royal-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(248, 190, 20, 0.32), transparent);
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    .btn-royal-shimmer:hover::after {
+      animation: shimmerSweep 0.85s ease forwards;
+    }
+
+    .btn-gold-toggle {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #F8BE14 0%, #F59E0B 100%);
+      box-shadow: 0 10px 24px -6px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .btn-gold-toggle::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    .btn-gold-toggle:hover::after {
+      animation: shimmerSweep 0.85s ease forwards;
+    }
+
+    .module-view { display: none; }
+    .module-view.is-active {
+      display: block;
+      animation: fadeSlideIn 0.24s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .circuit-pulse-slow,
+      .circuit-pulse-reverse,
+      .aurora-blob-1,
+      .aurora-blob-2 {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-300 selection:text-[#09193A] relative">
+
+  <!-- BACKGROUND -->
+  <div id="parallax-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#FFFDF7] via-[#FEF7DC] to-[#FDEAA8]"></div>
+    <div class="aurora-blob-1 absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-amber-300/35 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[35%] left-[6%] w-[420px] h-[420px] rounded-full bg-yellow-200/45 blur-[110px]"></div>
+
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="smvecDiagonalNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#162E7A" />
+          <stop offset="55%" stop-color="#12286C" />
+          <stop offset="100%" stop-color="#08153B" />
+        </linearGradient>
+        <linearGradient id="diagonalGoldSeam" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="1" />
+          <stop offset="100%" stop-color="#FDE047" stop-opacity="0.75" />
+        </linearGradient>
+      </defs>
+      <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecDiagonalNavy)" />
+      <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248, 190, 20, 0.24)" />
+      <line x1="1110" y1="0" x2="490" y2="900" stroke="url(#diagonalGoldSeam)" stroke-width="3" />
+    </svg>
+
+    <div class="aurora-blob-1 absolute bottom-[-10%] right-[-6%] w-[480px] h-[480px] rounded-full bg-blue-500/20 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[22%] right-[4%] w-[320px] h-[320px] rounded-full bg-amber-400/15 blur-[100px]"></div>
+
+    <canvas id="crystal-3d-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+    <svg data-parallax-depth="0.012" class="parallax-layer w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="navyCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#12286C" stop-opacity="0" />
+          <stop offset="50%" stop-color="#12286C" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="goldCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F8BE14" stop-opacity="0" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g stroke="rgba(18, 40, 108, 0.11)" stroke-width="1.4" fill="none">
+        <path d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+        <path d="M-20 255 H125 L180 310 H315" />
+        <path d="M90 0 V115 L145 170 H265" />
+      </g>
+      <g stroke="url(#navyCircuitPulse)" stroke-width="2" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-slow" d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+      </g>
+      <g stroke="rgba(248, 190, 20, 0.18)" stroke-width="1.4" fill="none">
+        <path d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+        <path d="M1460 670 H1290 L1235 615 H1100" />
+        <path d="M1260 900 V765 L1205 710 H1080" />
+      </g>
+      <g stroke="url(#goldCircuitPulse)" stroke-width="2.1" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-reverse" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ONE-STEP DELETE VERIFICATION CARD -->
+  <div id="delete-verify-modal" class="hidden fixed inset-0 z-50 bg-[#09193A]/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="smvec-card rounded-2xl max-w-md w-full overflow-hidden border-2 border-[#F8BE14]">
+      <div class="h-2 w-full bg-gradient-to-r from-[#12286C] via-[#F8BE14] to-[#12286C]"></div>
+      <div class="p-6 space-y-4">
+        <h3 class="font-display text-lg font-extrabold text-[#12286C]">Confirm Deletion</h3>
+        <p id="delete-verify-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Are you sure you want to delete this item?
+        </p>
+        <div class="pt-3 border-t border-amber-300/80 flex items-center justify-end gap-3">
+          <button type="button" id="cancel-delete-verify-btn" class="px-4 py-2 rounded-lg bg-white hover:bg-amber-50 text-[#12286C] border border-amber-400 text-xs font-bold cursor-pointer">
+            Cancel
+          </button>
+          <button type="button" id="confirm-delete-verify-btn" class="px-5 py-2 rounded-lg bg-[#12286C] hover:bg-[#1E3A8A] text-[#F8BE14] font-display text-xs font-extrabold cursor-pointer">
+            Confirm Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SHELL -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- HEADER & 5-MODULE NAVIGATION -->
+    <header class="smvec-card rounded-[26px] overflow-hidden">
+      <div class="flex justify-center">
+        <div class="w-40 h-1.5 rounded-b-full bg-gradient-to-r from-[#F8BE14] via-[#12286C] to-[#F8BE14]"></div>
+      </div>
+
+      <div class="px-5 sm:px-8 py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-amber-300/80">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border border-amber-200/90 shadow-md shadow-amber-500/15 p-2 flex items-center justify-center shrink-0">
+            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SMVEC Official Emblem">
+              <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
+              <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
+              <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
+              <path d="M16 30 C27 34, 37 40, 43 48 C32 45, 22 39, 16 30 Z" fill="#DDA01E"/>
+              <path d="M84 30 C78 39, 68 45, 57 48 C63 40, 73 34, 84 30 Z" fill="#DDA01E"/>
+              <path d="M39 10 C42 15, 43 20, 42 25 C39 20, 38 15, 39 10 Z" fill="#DDA01E"/>
+              <path d="M61 10 C62 15, 61 20, 58 25 C57 20, 58 15, 61 10 Z" fill="#DDA01E"/>
+              <path d="M22 21 C26 24, 29 28, 30 33 C25 30, 23 26, 22 21 Z" fill="#DDA01E"/>
+              <path d="M78 21 C77 26, 75 30, 70 33 C71 28, 74 24, 78 21 Z" fill="#DDA01E"/>
+              <path d="M12 41 C17 41, 21 43, 24 46 C19 46, 15 45, 12 41 Z" fill="#DDA01E"/>
+              <path d="M88 41 C85 45, 81 46, 76 46 C79 43, 83 41, 88 41 Z" fill="#DDA01E"/>
+              <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#12286C"/>
+              <path d="M50 53 V91" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M40 51 C45 51, 48.5 53.5, 50 57 C51.5 53.5, 55 51, 60 51" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M44 52 V73 M56 52 V73" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M11 64 H31 M69 64 H89" stroke="#FFFFFF" stroke-width="2.5"/>
+              <path d="M24 81 L36 71 M76 81 L64 71" stroke="#FFFFFF" stroke-width="2.5"/>
+            </svg>
+          </div>
+
+          <div>
+            <h1 class="font-display text-lg sm:text-xl md:text-2xl font-extrabold text-[#12286C] tracking-tight leading-snug">
+              Sri Manakula Vinayagar Engineering College
+            </h1>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5 flex flex-wrap items-center gap-1.5">
+              <span class="text-[#12286C] font-bold">ECE Department</span>
+              <span class="text-amber-500">•</span>
+              <span id="active-module-subtitle">Executive Dashboard</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#12286C] text-white text-xs font-bold shadow-sm self-start lg:self-center">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F8BE14] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F8BE14]"></span>
+          </span>
+          <span>Faculty Staff</span>
+        </div>
+      </div>
+
+      <nav aria-label="Portal Modules" class="px-4 sm:px-8 py-3 bg-[#FFFBEB]/90 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+        <button type="button" data-nav-target="dashboard" class="nav-pill-btn px-3 py-2 rounded-lg text-xs font-display font-extrabold text-center transition cursor-pointer bg-[#12286C] text-[#F8BE14]">
+          1. Executive Dashboard
+        </button>
+        <button type="button" data-nav-target="test-portal" class="nav-pill-btn px-3 py-2 rounded-lg text-xs font-display font-extrabold text-center transition cursor-pointer bg-white hover:bg-amber-100/80 text-[#12286C] border border-amber-400/85">
+          2. Test Portal
+        </button>
+        <button type="button" data-nav-target="interview-prep" class="nav-pill-btn px-3 py-2 rounded-lg text-xs font-display font-extrabold text-center transition cursor-pointer bg-white hover:bg-amber-100/80 text-[#12286C] border border-amber-400/85">
+          3. Interview Questions
+        </button>
+        <button type="button" data-nav-target="company-drives" class="nav-pill-btn px-3 py-2 rounded-lg text-xs font-display font-extrabold text-center transition cursor-pointer bg-white hover:bg-amber-100/80 text-[#12286C] border border-amber-400/85">
+          4. Company Details
+        </button>
+        <button type="button" data-nav-target="offers-ledger" class="nav-pill-btn col-span-2 sm:col-span-1 px-3 py-2 rounded-lg text-xs font-display font-extrabold text-center transition cursor-pointer bg-white hover:bg-amber-100/80 text-[#12286C] border border-amber-400/85">
+          5. Placement Offers
+        </button>
+      </nav>
+    </header>
+
+    <div class="card-partition"></div>
+
+    <!-- TOAST BANNER -->
+    <div id="toast-banner" role="status" aria-live="polite" class="hidden mb-6 rounded-xl px-5 py-3.5 border border-amber-400/90 shadow-md flex items-center justify-between gap-3 bg-[#FFFDF5] text-[#12286C]">
+      <div class="flex items-center gap-3">
+        <span id="toast-icon" class="w-7 h-7 rounded-lg bg-[#12286C] text-[#F8BE14] flex items-center justify-center shrink-0 font-bold text-sm"></span>
+        <div>
+          <p id="toast-title" class="text-xs sm:text-sm font-extrabold text-[#12286C]"></p>
+          <p id="toast-message" class="text-xs text-slate-700"></p>
+        </div>
+      </div>
+      <button type="button" id="close-toast-btn" class="text-xs font-bold px-2.5 py-1 rounded-lg text-[#12286C] hover:bg-amber-100/80 cursor-pointer">
+        Dismiss
+      </button>
+    </div>
+
+    <!-- =========================================================
+         1. EXECUTIVE DASHBOARD
+         ========================================================= -->
+    <section id="view-dashboard" class="module-view is-active space-y-6">
+      <div class="smvec-card rounded-xl overflow-hidden">
+        <div class="h-1.5 w-full bg-gradient-to-r from-[#F8BE14] via-[#12286C] to-[#F8BE14]"></div>
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-2">
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#12286C]">
+              Executive Placement &amp; Assessment Dashboard
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Manage timed proctored tests, bulk Excel/PDF/Image question papers, interview question banks, company eligibility profiles, and placement offers in separate dedicated workspaces.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <button type="button" data-nav-target="test-portal" class="btn-gold-toggle w-full lg:w-auto px-5 py-3.5 rounded-xl font-display font-extrabold text-xs sm:text-sm text-[#09193A] tracking-wide cursor-pointer">
+              Open Test Portal →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-partition"></div>
+
+      <div class="smvec-card rounded-xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-300/80 pb-3">
+          <h3 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">
+            Placement &amp; Assessment Bulletins
+          </h3>
+          <span class="px-3 py-1 rounded-md bg-[#12286C] text-[#F8BE14] text-xs font-extrabold self-start sm:self-auto">
+            Active Bulletins: <span id="dash-bulletins-count">0</span>
+          </span>
+        </div>
+
+        <form id="bulletin-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end" novalidate>
+          <div class="md:col-span-3">
+            <label for="bulletin-tag-input" class="block text-xs font-bold text-[#12286C] mb-1.5">Bulletin Category</label>
+            <input type="text" id="bulletin-tag-input" list="bulletin-category-list" placeholder="e.g., Test Schedule" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-xs sm:text-sm font-semibold text-[#12286C]" />
+            <datalist id="bulletin-category-list">
+              <option value="Test Schedule"></option>
+              <option value="Placement Drive"></option>
+              <option value="Eligibility Notice"></option>
+              <option value="Offer Update"></option>
+            </datalist>
+          </div>
+
+          <div class="md:col-span-6">
+            <label for="bulletin-text-input" class="block text-xs font-bold text-[#12286C] mb-1.5">Bulletin Announcement</label>
+            <input type="text" id="bulletin-text-input" placeholder="Enter official announcement for students and faculty..." required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-xs sm:text-sm font-medium text-slate-800" />
+          </div>
+
+          <div class="md:col-span-3">
+            <button type="submit" class="btn-royal-shimmer w-full px-4 py-2.5 rounded-lg text-white font-display font-bold text-xs sm:text-sm cursor-pointer">
+              + Post Bulletin
+            </button>
+          </div>
+        </form>
+
+        <div id="bulletins-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1"></div>
+        <div id="empty-bulletins" class="py-5 text-center rounded-lg bg-[#FFFBEB] border border-dashed border-amber-400">
+          <p class="text-xs text-slate-600">No bulletins posted yet.</p>
+        </div>
+      </div>
+
+      <div class="card-partition"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="smvec-card rounded-xl p-6 flex flex-col justify-between gap-4 border-2 border-[#F8BE14]">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">Test Portal</h3>
+              <span id="dash-tests-count" class="px-2.5 py-0.5 rounded bg-[#12286C] text-[#F8BE14] text-xs font-extrabold">0 Tests</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Frame questions manually, bulk-import from Excel sheets, or upload PDF/Excel/Image question papers so students can either download the file or attend question-by-question.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-amber-300/80 flex items-center justify-between">
+            <span id="dash-questions-count" class="text-xs font-bold text-slate-700">0 Questions • 0 Submissions</span>
+            <button type="button" data-nav-target="test-portal" class="btn-royal-shimmer px-4 py-2 rounded-lg text-white font-display font-bold text-xs cursor-pointer">
+              Open Module →
+            </button>
+          </div>
+        </div>
+
+        <div class="smvec-card rounded-xl p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">Interview Questions</h3>
+              <span id="dash-interview-count" class="px-2.5 py-0.5 rounded bg-[#FEF3C7] border border-amber-400 text-[#12286C] text-xs font-extrabold">0 Questions</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Practice repository with custom faculty-written categories, interview questions, and structured answering guidance.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-amber-300/80 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Practice &amp; Guidance</span>
+            <button type="button" data-nav-target="interview-prep" class="px-4 py-2 rounded-lg bg-[#12286C] hover:bg-[#1E3A8A] text-[#F8BE14] font-display font-bold text-xs cursor-pointer">
+              Open Module →
+            </button>
+          </div>
+        </div>
+
+        <div class="smvec-card rounded-xl p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">Company Details</h3>
+              <span id="dash-companies-count" class="px-2.5 py-0.5 rounded bg-[#FEF3C7] border border-amber-400 text-[#12286C] text-xs font-extrabold">0 Companies</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Hardware-based and software-based company profiles, packages, selection rounds, drive dates, and student eligibility criteria for analysis.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-amber-300/80 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Eligibility &amp; Drives</span>
+            <button type="button" data-nav-target="company-drives" class="px-4 py-2 rounded-lg bg-[#12286C] hover:bg-[#1E3A8A] text-[#F8BE14] font-display font-bold text-xs cursor-pointer">
+              Open Module →
+            </button>
+          </div>
+        </div>
+
+        <div class="smvec-card rounded-xl p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">Placement Offers</h3>
+              <span id="dash-offers-count" class="px-2.5 py-0.5 rounded bg-[#FEF3C7] border border-amber-400 text-[#12286C] text-xs font-extrabold">0 Offers</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Record student offers obtained, packages, offer types, and batch selections.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-amber-300/80 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Selections &amp; CTC</span>
+            <button type="button" data-nav-target="offers-ledger" class="px-4 py-2 rounded-lg bg-[#12286C] hover:bg-[#1E3A8A] text-[#F8BE14] font-display font-bold text-xs cursor-pointer">
+              Open Module →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. TEST PORTAL (MANUAL + BULK EXCEL/PDF/IMAGE UPLOAD + MODES)
+         ========================================================= -->
+    <section id="view-test-portal" class="module-view space-y-6">
+      <div id="test-builder-panel" class="space-y-6">
+
+        <!-- Test Schedule, Audience, Delivery Mode & Staff Permissions -->
+        <div class="smvec-card rounded-xl overflow-hidden">
+          <div class="h-2 w-full bg-gradient-to-r from-[#12286C] via-[#F8BE14] to-[#12286C]"></div>
+          <div class="p-5 sm:p-7 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-300/80 pb-3">
+              <h2 class="font-display text-lg sm:text-xl font-extrabold text-[#12286C]">
+                Test Configuration &amp; Delivery Mode
+              </h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-lg bg-white border border-amber-400 text-xs font-bold text-[#12286C]">
+                  Questions: <strong id="builder-q-count">0</strong>
+                </span>
+                <span class="px-3 py-1 rounded-lg bg-[#12286C] text-[#F8BE14] text-xs font-extrabold">
+                  Total Marks: <strong id="builder-total-marks">0</strong>
+                </span>
+                <button type="button" id="switch-to-exam-preview-btn" class="btn-gold-toggle px-3.5 py-1.5 rounded-lg text-[#09193A] text-xs font-display font-extrabold cursor-pointer">
+                  Start Student Test
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="test-title-input" class="block text-xs font-bold text-[#12286C] mb-1.5">Test / Assignment Title *</label>
+                <input type="text" id="test-title-input" placeholder="e.g., Embedded & Digital Systems Test" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-bold text-[#12286C]" />
+              </div>
+
+              <div>
+                <label for="test-date-input" class="block text-xs font-bold text-[#12286C] mb-1.5">Scheduled Date *</label>
+                <input type="date" id="test-date-input" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-[#12286C]" />
+              </div>
+
+              <div>
+                <label for="test-minutes-input" class="block text-xs font-bold text-[#12286C] mb-1.5">Duration (Minutes) *</label>
+                <input type="number" id="test-minutes-input" min="1" max="240" value="30" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-extrabold text-[#12286C]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="test-year-select" class="block text-xs font-bold text-[#12286C] mb-1.5">Target Year *</label>
+                <select id="test-year-select" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-bold text-[#12286C]">
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year" selected>3rd Year</option>
+                  <option value="4th Year">4th Year</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="test-semester-select" class="block text-xs font-bold text-[#12286C] mb-1.5">Target Semester *</label>
+                <select id="test-semester-select" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-bold text-[#12286C]">
+                  <option value="Semester 1">Semester 1</option>
+                  <option value="Semester 2">Semester 2</option>
+                  <option value="Semester 3">Semester 3</option>
+                  <option value="Semester 4">Semester 4</option>
+                  <option value="Semester 5" selected>Semester 5</option>
+                  <option value="Semester 6">Semester 6</option>
+                  <option value="Semester 7">Semester 7</option>
+                  <option value="Semester 8">Semester 8</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="test-sections-input" class="block text-xs font-bold text-[#12286C] mb-1.5">Attending Sections *</label>
+                <input type="text" id="test-sections-input" value="Section A, Section B" placeholder="e.g., Section A, Section B, Section C" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-[#12286C]" />
+              </div>
+            </div>
+
+            <!-- FACULTY CHOICE: HOW STUDENTS ATTEND THE TEST / ASSIGNMENT -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 rounded-xl bg-white border-2 border-amber-400/90">
+              <div class="md:col-span-6">
+                <label for="test-delivery-mode" class="block text-xs font-extrabold text-[#12286C] mb-1.5">
+                  Student Assessment Mode (Faculty Selection) *
+                </label>
+                <select id="test-delivery-mode" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-[#FFFDF5] text-xs sm:text-sm font-extrabold text-[#12286C]">
+                  <option value="question-by-question" selected>Question-by-Question (Interactive Online)</option>
+                  <option value="downloadable-file">Downloadable Question File (PDF / Excel / Image) + Response Upload</option>
+                  <option value="hybrid-both">Hybrid (Downloadable Question File + Question-by-Question)</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-6">
+                <label for="test-file-total-marks" class="block text-xs font-bold text-[#12286C] mb-1.5">
+                  Uploaded Question Paper Total Marks (Used when no individual questions are added)
+                </label>
+                <input type="number" id="test-file-total-marks" min="1" max="500" value="50" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-extrabold text-[#12286C]" />
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#FFFBEB] border border-amber-400/85 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display text-xs sm:text-sm font-extrabold text-[#12286C] uppercase tracking-wide">
+                  Staff Permissions &amp; Proctoring Controls
+                </h3>
+                <select id="tab-violation-policy" class="portal-input px-3 py-1.5 rounded-lg bg-white text-xs font-bold text-[#12286C]">
+                  <option value="immediate-submit">Auto-Submit on 1st Tab Switch</option>
+                  <option value="warn-then-submit">1 Warning, Auto-Submit on 2nd Tab Switch</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                <label class="p-3 rounded-lg bg-white border border-amber-300 flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" id="perm-auto-submit" checked class="accent-[#12286C] w-4 h-4 shrink-0" />
+                  <span class="font-bold text-[#12286C]">Allow Timer Auto-Close &amp; Auto-Submit</span>
+                </label>
+
+                <label class="p-3 rounded-lg bg-white border border-amber-300 flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" id="perm-block-tab-switch" checked class="accent-[#12286C] w-4 h-4 shrink-0" />
+                  <span class="font-bold text-[#12286C]">Strictly Prohibit Tab Switching</span>
+                </label>
+
+                <label class="p-3 rounded-lg bg-white border border-amber-300 flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" id="perm-staff-authorized" checked class="accent-[#12286C] w-4 h-4 shrink-0" />
+                  <span class="font-bold text-[#12286C]">Staff Launch Permission Approved</span>
+                </label>
+
+                <label class="p-3 rounded-lg bg-white border border-amber-300 flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" id="perm-block-copy" checked class="accent-[#12286C] w-4 h-4 shrink-0" />
+                  <span class="font-bold text-[#12286C]">Disable Copy &amp; Paste During Test</span>
+                </label>
+
+                <label class="p-3 rounded-lg bg-white border border-amber-300 flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" id="perm-shuffle-questions" class="accent-[#12286C] w-4 h-4 shrink-0" />
+                  <span class="font-bold text-[#12286C]">Shuffle Question Order per Student</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-partition"></div>
+
+        <!-- BULK QUESTION UPLOAD (PDF / EXCEL SHEET / IMAGE) -->
+        <div class="smvec-card rounded-xl overflow-hidden">
+          <div class="h-1.5 w-full bg-gradient-to-r from-[#F8BE14] via-[#12286C] to-[#F8BE14]"></div>
+          <div class="p-5 sm:p-7 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-300/80 pb-3">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">
+                  Upload Question File (PDF, Excel Sheet, or Image)
+                </h3>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Save faculty time: upload an Excel sheet (<strong>.xlsx / .xls / .csv</strong>) to auto-import questions, or attach a <strong>PDF / Excel / Image</strong> paper for students to download and complete.
+                </p>
+              </div>
+              <button type="button" id="download-excel-template-btn" class="px-3.5 py-2 rounded-lg bg-[#FEF3C7] hover:bg-amber-200 border border-amber-400 text-[#12286C] text-xs font-extrabold cursor-pointer">
+                ↓ Download Excel Template (.csv)
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <!-- Upload Box -->
+              <div class="lg:col-span-7 flex flex-col justify-between gap-3">
+                <label for="bulk-paper-upload" class="flex-1 flex flex-col items-center justify-center p-6 rounded-xl bg-white border-2 border-dashed border-amber-400 hover:border-[#12286C] text-center cursor-pointer transition">
+                  <span class="px-3 py-1 rounded-md bg-[#12286C] text-[#F8BE14] text-xs font-extrabold uppercase tracking-wide mb-2">
+                    Select Question Paper File
+                  </span>
+                  <span class="text-xs sm:text-sm font-bold text-[#12286C]">
+                    Upload Excel (.xlsx, .xls, .csv), PDF (.pdf), or Image (.png, .jpg, .webp)
+                  </span>
+                  <span class="text-[11px] text-slate-500 mt-1">
+                    Excel files automatically extract questions into the test bank AND remain downloadable if enabled
+                  </span>
+                  <input type="file" id="bulk-paper-upload" accept=".pdf,.xlsx,.xls,.csv,image/png,image/jpeg,image/webp" class="hidden" />
+                </label>
+
+                <!-- Uploaded File Status Card -->
+                <div id="uploaded-paper-card" class="hidden p-4 rounded-xl bg-[#FFFDF5] border-2 border-[#12286C] flex flex-wrap items-center justify-between gap-3">
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span id="uploaded-paper-badge" class="px-2 py-0.5 rounded bg-[#12286C] text-[#F8BE14] text-[10px] font-extrabold uppercase">FILE</span>
+                      <span id="uploaded-paper-name" class="text-xs sm:text-sm font-extrabold text-[#12286C] truncate"></span>
+                    </div>
+                    <p id="uploaded-paper-meta" class="text-[11px] text-slate-600"></p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <a id="uploaded-paper-preview-link" href="#" download="" class="px-3 py-1.5 rounded-lg bg-[#FEF3C7] border border-amber-400 text-[#12286C] text-xs font-extrabold">
+                      Download File
+                    </a>
+                    <button type="button" id="remove-uploaded-paper-btn" class="px-3 py-1.5 rounded-lg bg-white border border-amber-400 text-[#12286C] text-xs font-bold cursor-pointer">
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Instructions & Student Assignment Guidance -->
+              <div class="lg:col-span-5 p-4 rounded-xl bg-[#FFFBEB] border border-amber-400/85 flex flex-col justify-between gap-3">
+                <div>
+                  <label for="assignment-instructions-input" class="block text-xs font-extrabold text-[#12286C] mb-1.5">
+                    Instructions for Downloadable Paper / Assignment
+                  </label>
+                  <textarea id="assignment-instructions-input" rows="4" placeholder="e.g., Download the attached PDF/Excel question sheet, solve all problems clearly, and upload your completed PDF/Excel/Image solution before the timer ends." class="portal-input w-full px-3 py-2 rounded-lg bg-white text-xs sm:text-sm font-medium text-slate-800"></textarea>
+                </div>
+                <div class="text-[11px] text-slate-600 bg-white p-2.5 rounded-lg border border-amber-300">
+                  <strong class="text-[#12286C]">Excel Columns Supported:</strong> Type, Question, Option A, Option B, Option C, Option D, Correct Answer, Marks, Required
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-partition"></div>
+
+        <!-- STRICTLY ORDERED & STRUCTURED INDIVIDUAL QUESTION FRAMING CARD -->
+        <div class="q-card rounded-xl p-5 sm:p-7 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200 pb-3">
+            <div>
+              <h3 id="composer-heading-label" class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">
+                Add Individual Question (Manual Entry)
+              </h3>
+              <p class="text-[11px] font-semibold text-slate-500 mt-0.5">
+                Order: 1. Type, Marks &amp; Requirement → 2. Question Statement &amp; Image → 3. Options / Answer Key
+              </p>
+            </div>
+            <span id="editing-indicator-badge" class="hidden px-3 py-1 rounded-md bg-[#12286C] text-[#F8BE14] text-xs font-extrabold self-start sm:self-auto">
+              Editing Question
+            </span>
+          </div>
+
+          <!-- Row 1: Ordered Question Parameters -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#FFFDF5] border border-amber-300/80">
+            <div>
+              <label for="gf-question-type" class="block text-xs font-bold text-[#12286C] mb-1.5">1. Question Type</label>
+              <select id="gf-question-type" class="portal-input w-full px-3 py-2.5 rounded-lg bg-white text-xs sm:text-sm font-bold text-[#12286C]">
+                <option value="MCQ">MCQ</option>
+                <option value="Checkboxes">Checkboxes</option>
+                <option value="Fill in the Blank">Fill in the Blank</option>
+                <option value="One Word">One Word</option>
+                <option value="Sentence Type">Sentence Type</option>
+                <option value="Coding Type">Coding Type</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="gf-question-marks" class="block text-xs font-bold text-[#12286C] mb-1.5">2. Marks</label>
+              <input type="number" id="gf-question-marks" min="0.5" max="100" step="0.5" value="2" class="portal-input w-full px-3 py-2.5 rounded-lg bg-white text-xs sm:text-sm font-extrabold text-[#12286C]" />
+            </div>
+
+            <div>
+              <label for="gf-question-required" class="block text-xs font-bold text-[#12286C] mb-1.5">3. Question Requirement</label>
+              <select id="gf-question-required" class="portal-input w-full px-3 py-2.5 rounded-lg bg-white text-xs sm:text-sm font-bold text-[#12286C]">
+                <option value="required" selected>Required (Cannot Skip)</option>
+                <option value="optional">Optional (Can Skip)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 2: Ordered Content -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div class="lg:col-span-7 flex flex-col">
+              <label for="gf-question-text" class="block text-xs font-bold text-[#12286C] mb-1.5">4. Question Statement *</label>
+              <textarea id="gf-question-text" rows="5" placeholder="Enter question text clearly..." class="portal-input flex-1 w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-medium text-slate-800"></textarea>
+            </div>
+
+            <div class="lg:col-span-5 p-4 rounded-xl bg-[#FFFBEB] border border-amber-400/85 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-[#12286C]">5. Question Image (Optional)</span>
+                <button type="button" id="gf-clear-image-btn" class="hidden text-xs font-bold text-[#12286C] underline cursor-pointer">
+                  Remove Image
+                </button>
+              </div>
+
+              <label for="gf-image-upload" class="flex-1 flex flex-col items-center justify-center p-4 rounded-lg bg-white border-2 border-dashed border-amber-400 hover:border-[#12286C] text-center cursor-pointer min-h-[115px]">
+                <span class="text-xs font-bold text-[#12286C]">Choose Image File</span>
+                <span class="text-[11px] text-slate-500 mt-1">PNG, JPG, WebP</span>
+                <input type="file" id="gf-image-upload" accept="image/*" class="hidden" />
+              </label>
+
+              <div id="gf-image-preview-box" class="hidden rounded-lg overflow-hidden border border-amber-300 bg-white p-2">
+                <img id="gf-image-preview" src="" alt="Question Image Preview" class="w-full max-h-36 object-contain rounded" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Ordered Options / Answer Key -->
+          <div id="gf-mcq-builder" class="p-4 sm:p-5 rounded-xl bg-[#FFFDF5] border border-amber-300 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-[#12286C]">6. Options &amp; Answer Key (Select Correct Answer)</span>
+              <button type="button" id="gf-add-option-btn" class="px-3 py-1 rounded-md bg-[#12286C] text-[#F8BE14] text-xs font-bold cursor-pointer">
+                + Add Option
+              </button>
+            </div>
+            <div id="gf-options-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <div id="gf-text-key-builder" class="hidden p-4 sm:p-5 rounded-xl bg-[#FFFDF5] border border-amber-300 space-y-2">
+            <label for="gf-expected-answer" class="block text-xs font-extrabold text-[#12286C]">6. Answer / Evaluation Key</label>
+            <textarea id="gf-expected-answer" rows="2" placeholder="Enter expected answer or evaluation notes..." class="portal-input w-full px-3 py-2 rounded-lg bg-white text-xs sm:text-sm font-medium text-slate-800"></textarea>
+          </div>
+
+          <div class="pt-3 border-t border-amber-200 flex flex-wrap items-center justify-end gap-3">
+            <button type="button" id="cancel-edit-question-btn" class="hidden px-4 py-2.5 rounded-lg bg-white border border-amber-400 text-[#12286C] text-xs font-bold cursor-pointer">
+              Cancel Edit
+            </button>
+            <button type="button" id="gf-add-question-btn" class="btn-royal-shimmer px-5 py-2.5 rounded-lg text-white font-display font-bold text-xs sm:text-sm cursor-pointer">
+              + Save Question
+            </button>
+          </div>
+        </div>
+
+        <div class="card-partition"></div>
+
+        <!-- Questions List -->
+        <div class="smvec-card rounded-xl p-5 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-300/80 pb-3">
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">
+              Questions in Current Test (<span id="stream-q-count">0</span>)
+            </h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="clear-all-questions-btn" class="hidden px-3.5 py-2 rounded-lg bg-white border border-amber-400 text-[#12286C] text-xs font-bold cursor-pointer">
+                Clear Questions
+              </button>
+              <button type="button" id="save-test-paper-btn" class="btn-gold-toggle px-4 py-2 rounded-lg text-[#09193A] font-display font-extrabold text-xs cursor-pointer">
+                Save &amp; Publish Test
+              </button>
+            </div>
+          </div>
+
+          <div id="framed-questions-stream" class="space-y-4"></div>
+          <div id="empty-framed-questions" class="py-8 text-center rounded-lg bg-[#FFFBEB] border border-dashed border-amber-400">
+            <p class="text-xs text-slate-600">No individual questions added yet. You can upload an Excel/PDF/Image paper above or add questions manually.</p>
+          </div>
+        </div>
+
+        <div class="card-partition"></div>
+
+        <!-- Saved Tests Manager -->
+        <div class="smvec-card rounded-xl p-5 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-300/80 pb-3">
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">
+              Scheduled &amp; Published Tests (<span id="saved-tests-count">0</span>)
+            </h3>
+            <button type="button" id="new-blank-test-btn" class="px-3.5 py-1.5 rounded-lg bg-[#12286C] text-[#F8BE14] text-xs font-extrabold cursor-pointer">
+              + New Test
+            </button>
+          </div>
+
+          <div id="saved-tests-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="empty-saved-tests" class="py-6 text-center rounded-lg bg-[#FFFBEB] border border-dashed border-amber-400">
+            <p class="text-xs text-slate-600">Saved tests and downloadable assignments will appear here.</p>
+          </div>
+        </div>
+
+        <div class="card-partition"></div>
+
+        <!-- STUDENT SUBMISSIONS & RESULTS LEDGER -->
+        <div class="smvec-card rounded-xl p-5 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-300/80 pb-3">
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">
+              Student Test Submissions &amp; Answer Sheets (<span id="submissions-ledger-count">0</span>)
+            </h3>
+            <span class="px-3 py-1 rounded-md bg-[#FEF3C7] border border-amber-400 text-[#12286C] text-xs font-extrabold">
+              Auto-Recorded on Submit
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[720px] rounded-lg overflow-hidden border border-amber-400/80 bg-white">
+              <thead>
+                <tr class="bg-[#12286C] text-white text-xs font-display uppercase tracking-wider">
+                  <th class="py-3 px-4">Register No.</th>
+                  <th class="py-3 px-4">Student Name</th>
+                  <th class="py-3 px-4">Test Title</th>
+                  <th class="py-3 px-4">Mode</th>
+                  <th class="py-3 px-4">Score / Status</th>
+                  <th class="py-3 px-4">Answer File</th>
+                  <th class="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="test-submissions-tbody" class="divide-y divide-amber-200/70 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+          <div id="empty-test-submissions" class="py-6 text-center rounded-lg bg-[#FFFBEB] border border-dashed border-amber-400">
+            <p class="text-xs text-slate-600">No student submissions recorded yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIMED STUDENT TEST & DOWNLOADABLE ASSIGNMENT RUNNER -->
+      <div id="test-exam-runner-panel" class="hidden space-y-6">
+        <div id="exam-permission-gate" class="smvec-card rounded-xl overflow-hidden">
+          <div class="h-2 w-full bg-gradient-to-r from-[#F8BE14] via-[#12286C] to-[#F8BE14]"></div>
+          <div class="p-6 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-300/80 pb-3">
+              <div>
+                <span id="gate-mode-badge" class="inline-block px-2.5 py-0.5 rounded bg-[#12286C] text-[#F8BE14] text-[10px] font-extrabold uppercase mb-1"></span>
+                <h3 id="gate-test-title" class="font-display text-lg sm:text-xl font-extrabold text-[#12286C]">Test Ready</h3>
+                <p id="gate-schedule-meta" class="text-xs font-semibold text-slate-600 mt-0.5"></p>
+              </div>
+              <div class="px-4 py-2 rounded-lg bg-[#FEF3C7] border border-amber-400 text-xs font-extrabold text-[#12286C]">
+                <span id="gate-duration-label">30</span> Mins • <span id="gate-marks-label">0</span> Marks
+              </div>
+            </div>
+
+            <div id="gate-rules-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div>
+                <label for="candidate-reg-input" class="block text-xs font-bold text-[#12286C] mb-1">Register Number *</label>
+                <input type="text" id="candidate-reg-input" placeholder="Enter Register Number" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold uppercase text-slate-800" />
+              </div>
+              <div>
+                <label for="candidate-name-input" class="block text-xs font-bold text-[#12286C] mb-1">Student Name *</label>
+                <input type="text" id="candidate-name-input" placeholder="Enter Student Name" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-medium text-slate-800" />
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-amber-300/80 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" id="back-to-builder-from-gate" class="px-4 py-2.5 rounded-lg bg-white border border-amber-400 text-[#12286C] text-xs font-bold cursor-pointer">
+                ← Back to Test Setup
+              </button>
+              <button type="button" id="start-proctored-exam-btn" class="btn-royal-shimmer px-6 py-3 rounded-lg text-white font-display font-bold text-xs sm:text-sm cursor-pointer">
+                Start Assessment
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="active-exam-container" class="hidden space-y-5">
+          <div class="smvec-card rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-4 border-2 border-[#12286C]">
+            <div>
+              <div id="live-exam-header-title" class="font-display text-sm sm:text-base font-extrabold text-[#12286C]"></div>
+              <div id="live-candidate-badge" class="text-xs font-semibold text-slate-600"></div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="px-3 py-1.5 rounded-lg bg-[#FEF3C7] border border-amber-400 text-xs font-extrabold text-[#12286C]">
+                Tab Switches: <span id="tab-switch-counter">0</span>
+              </div>
+              <div class="px-4 py-2 rounded-xl bg-[#12286C] text-white text-center min-w-[115px]">
+                <div class="text-[10px] uppercase tracking-wider text-blue-100">Time Left</div>
+                <div id="exam-countdown-display" class="font-display text-lg font-extrabold text-[#F8BE14]">30:00</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOWNLOADABLE QUESTION PAPER CARD FOR STUDENTS (SHOWN IN FILE OR HYBRID MODE) -->
+          <div id="student-download-paper-box" class="hidden smvec-card rounded-xl p-5 sm:p-6 border-2 border-[#F8BE14] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-300/80 pb-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded bg-[#12286C] text-[#F8BE14] text-[10px] font-extrabold uppercase">Faculty Question Paper</span>
+                <h4 id="student-paper-filename" class="font-display text-base sm:text-lg font-extrabold text-[#12286C] mt-1"></h4>
+              </div>
+              <a id="student-paper-download-btn" href="#" download="" class="btn-gold-toggle px-5 py-2.5 rounded-xl text-[#09193A] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2">
+                ↓ Download Question File
+              </a>
+            </div>
+
+            <div id="student-paper-image-preview" class="hidden p-3 rounded-xl bg-white border border-amber-300">
+              <img id="student-paper-img-tag" src="" alt="Uploaded Question Paper" class="max-h-96 mx-auto rounded object-contain" />
+            </div>
+
+            <p id="student-paper-instructions" class="text-xs sm:text-sm text-slate-700 bg-[#FFFBEB] p-3.5 rounded-lg border border-amber-300 leading-relaxed"></p>
+
+            <!-- Student Answer Sheet Upload & Written Response -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-xl bg-white border border-amber-400 space-y-2">
+                <label for="student-answer-file-upload" class="block text-xs font-extrabold text-[#12286C]">
+                  Upload Completed Answer Sheet (PDF / Excel / Image)
+                </label>
+                <input type="file" id="student-answer-file-upload" accept=".pdf,.xlsx,.xls,.csv,.doc,.docx,image/*" class="block w-full text-xs text-slate-700 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-[#12286C] file:text-[#F8BE14] cursor-pointer" />
+                <p id="student-answer-file-status" class="text-[11px] font-semibold text-slate-500">No solution file attached yet.</p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-white border border-amber-400 space-y-2">
+                <label for="student-written-summary" class="block text-xs font-extrabold text-[#12286C]">
+                  Written Answers / Submission Notes
+                </label>
+                <textarea id="student-written-summary" rows="3" placeholder="Type your answers or notes for faculty review..." class="portal-input w-full px-3 py-2 rounded-lg bg-[#FFFDF5] text-xs sm:text-sm font-medium text-slate-800"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUESTION-BY-QUESTION CONTAINER -->
+          <div id="live-exam-questions-list" class="space-y-4"></div>
+
+          <div class="smvec-card rounded-xl p-5 flex items-center justify-end">
+            <button type="button" id="manual-submit-exam-btn" class="btn-royal-shimmer px-6 py-3 rounded-lg text-white font-display font-bold text-sm cursor-pointer">
+              Submit Assessment
+            </button>
+          </div>
+        </div>
+
+        <div id="exam-submitted-card" class="hidden smvec-card rounded-xl overflow-hidden">
+          <div class="h-2 w-full bg-gradient-to-r from-[#12286C] via-[#F8BE14] to-[#12286C]"></div>
+          <div class="p-6 sm:p-8 space-y-4">
+            <h3 id="submission-reason-title" class="font-display text-lg sm:text-xl font-extrabold text-[#12286C]">Assessment Submitted</h3>
+            <p id="submission-summary-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+            <div id="submission-score-box" class="p-4 rounded-lg bg-[#FEF3C7]/80 border border-amber-400 text-xs sm:text-sm text-[#12286C] font-bold"></div>
+            <div class="pt-2">
+              <button type="button" id="exit-submitted-exam-btn" class="px-5 py-2.5 rounded-lg bg-[#12286C] text-[#F8BE14] text-xs font-extrabold cursor-pointer">
+                Back to Test Portal
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. INTERVIEW QUESTIONS (DYNAMIC FACULTY-WRITTEN CATEGORY)
+         ========================================================= -->
+    <section id="view-interview-prep" class="module-view space-y-6">
+      <div class="smvec-card rounded-xl p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-300/80 pb-4">
+          <h2 class="font-display text-lg sm:text-xl font-extrabold text-[#12286C]">
+            Interview Questions
+          </h2>
+          <span class="px-3 py-1 rounded-lg bg-[#12286C] text-[#F8BE14] text-xs font-extrabold">
+            Total: <span id="iv-module-count">0</span>
+          </span>
+        </div>
+
+        <form id="independent-interview-form" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="iv-topic-input" class="block text-xs font-bold text-[#12286C] mb-1.5">Category *</label>
+              <input
+                type="text"
+                id="iv-topic-input"
+                list="dynamic-iv-categories"
+                placeholder="Write custom category (e.g., Microprocessors, Technical Round 1)"
+                required
+                class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-[#12286C]"
+              />
+              <datalist id="dynamic-iv-categories">
+                <option value="Core ECE & Embedded"></option>
+                <option value="Programming & DSA"></option>
+                <option value="VLSI & Digital Design"></option>
+                <option value="Networking & IoT"></option>
+                <option value="HR & Behavioral"></option>
+              </datalist>
+            </div>
+
+            <div>
+              <label for="iv-standalone-q" class="block text-xs font-bold text-[#12286C] mb-1.5">Interview Question *</label>
+              <input type="text" id="iv-standalone-q" placeholder="Enter interview question..." required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-slate-800" />
+            </div>
+          </div>
+
+          <div>
+            <label for="iv-standalone-answer" class="block text-xs font-bold text-[#12286C] mb-1.5">How to Answer *</label>
+            <textarea id="iv-standalone-answer" rows="3" placeholder="Enter recommended answer approach and key points..." required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-medium text-slate-800"></textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="btn-royal-shimmer px-5 py-2.5 rounded-lg text-white font-display font-bold text-xs sm:text-sm cursor-pointer">
+              + Add Interview Question
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card-partition"></div>
+
+      <div class="smvec-card rounded-xl p-5 sm:p-8 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center border-b border-amber-300/80 pb-3">
+          <h3 class="font-display text-base font-extrabold text-[#12286C]">Saved Interview Questions</h3>
+          <input type="text" id="search-iv-bank" placeholder="Filter by category, question, or answer..." class="portal-input w-full px-3.5 py-2 rounded-lg bg-white text-xs sm:text-sm" />
+        </div>
+
+        <div id="standalone-iv-list" class="space-y-4"></div>
+        <div id="empty-standalone-iv" class="py-8 text-center rounded-lg bg-[#FFFBEB] border border-dashed border-amber-400">
+          <p class="text-xs text-slate-600">No interview questions added yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. COMPANY DETAILS (HARDWARE / SOFTWARE DROPDOWN + ANALYSIS)
+         ========================================================= -->
+    <section id="view-company-drives" class="module-view space-y-6">
+      <div class="smvec-card rounded-xl p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-300/80 pb-4">
+          <h2 class="font-display text-lg sm:text-xl font-extrabold text-[#12286C]">
+            Company Details &amp; Eligibility Criteria
+          </h2>
+          <span class="px-3 py-1 rounded-lg bg-[#12286C] text-[#F8BE14] text-xs font-extrabold">
+            Companies: <span id="comp-module-count">0</span>
+          </span>
+        </div>
+
+        <form id="independent-company-form" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="comp-name" class="block text-xs font-bold text-[#12286C] mb-1.5">Company Name *</label>
+              <input type="text" id="comp-name" placeholder="e.g., Texas Instruments" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-slate-800" />
+            </div>
+
+            <div>
+              <label for="comp-type" class="block text-xs font-bold text-[#12286C] mb-1.5">Company Type *</label>
+              <select id="comp-type" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-bold text-[#12286C]">
+                <option value="Hardware Based">Hardware Based</option>
+                <option value="Software Based">Software Based</option>
+                <option value="Hardware &amp; Software (Hybrid)">Hardware &amp; Software (Hybrid)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="comp-sector" class="block text-xs font-bold text-[#12286C] mb-1.5">Sector / Domain *</label>
+              <input type="text" id="comp-sector" placeholder="e.g., VLSI / Embedded / IT" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-slate-800" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="comp-role" class="block text-xs font-bold text-[#12286C] mb-1.5">Job Role *</label>
+              <input type="text" id="comp-role" placeholder="e.g., Embedded Systems Engineer" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-medium text-slate-800" />
+            </div>
+            <div>
+              <label for="comp-ctc" class="block text-xs font-bold text-[#12286C] mb-1.5">Package / CTC *</label>
+              <input type="text" id="comp-ctc" placeholder="e.g., 8.5 LPA" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-bold text-[#12286C]" />
+            </div>
+            <div>
+              <label for="comp-date" class="block text-xs font-bold text-[#12286C] mb-1.5">Drive Date *</label>
+              <input type="date" id="comp-date" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-[#12286C]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label for="comp-location" class="block text-xs font-bold text-[#12286C] mb-1.5">Work Location *</label>
+              <input type="text" id="comp-location" placeholder="e.g., Bengaluru / Chennai" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-medium text-slate-800" />
+            </div>
+            <div>
+              <label for="comp-min-cgpa" class="block text-xs font-bold text-[#12286C] mb-1.5">Minimum CGPA *</label>
+              <input type="number" id="comp-min-cgpa" step="0.01" min="0" max="10" placeholder="e.g., 7.50" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-bold text-[#12286C]" />
+            </div>
+            <div>
+              <label for="comp-batches" class="block text-xs font-bold text-[#12286C] mb-1.5">Eligible Batches *</label>
+              <input type="text" id="comp-batches" placeholder="e.g., 2023-27, 2024-28" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-slate-800" />
+            </div>
+            <div>
+              <label for="comp-arrears" class="block text-xs font-bold text-[#12286C] mb-1.5">Standing Arrears Policy *</label>
+              <input type="text" id="comp-arrears" placeholder="e.g., 0 Active Arrears" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-slate-800" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="comp-rounds" class="block text-xs font-bold text-[#12286C] mb-1.5">Selection Rounds *</label>
+              <input type="text" id="comp-rounds" placeholder="e.g., Online Assessment + Technical Interview + HR" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-medium text-slate-800" />
+            </div>
+            <div>
+              <label for="comp-bond" class="block text-xs font-bold text-[#12286C] mb-1.5">Bond / Service Terms</label>
+              <input type="text" id="comp-bond" placeholder="e.g., No Bond / 12 Months Service Agreement" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-medium text-slate-800" />
+            </div>
+          </div>
+
+          <div>
+            <label for="comp-desc" class="block text-xs font-bold text-[#12286C] mb-1.5">Company Profile &amp; Preparation Notes *</label>
+            <textarea id="comp-desc" rows="3" placeholder="Provide key details about what the company looks for in ECE students, core skill expectations, and drive notes..." required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-medium text-slate-800"></textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="btn-royal-shimmer px-5 py-2.5 rounded-lg text-white font-display font-bold text-xs sm:text-sm cursor-pointer">
+              + Save Company Profile
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card-partition"></div>
+
+      <div class="smvec-card rounded-xl p-5 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-300/80 pb-3">
+          <h3 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">
+            Listed Companies &amp; Eligibility Criteria
+          </h3>
+          <div id="company-analytics-bar" class="flex flex-wrap items-center gap-2 text-xs font-bold text-[#12286C]">
+            <span class="px-3 py-1 rounded-md bg-[#FEF3C7] border border-amber-400">Hardware: <strong id="comp-hw-count">0</strong></span>
+            <span class="px-3 py-1 rounded-md bg-[#FEF3C7] border border-amber-400">Software: <strong id="comp-sw-count">0</strong></span>
+            <span class="px-3 py-1 rounded-md bg-[#FEF3C7] border border-amber-400">Avg Min CGPA: <strong id="comp-avg-cgpa">0.00</strong></span>
+            <span class="px-3 py-1 rounded-md bg-[#FEF3C7] border border-amber-400">Zero-Arrear: <strong id="comp-zero-arrear-count">0</strong></span>
+          </div>
+        </div>
+
+        <div id="standalone-comp-list" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        <div id="empty-standalone-comp" class="py-8 text-center rounded-lg bg-[#FFFBEB] border border-dashed border-amber-400">
+          <p class="text-xs text-slate-600">No company profiles added yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. PLACEMENT OFFERS
+         ========================================================= -->
+    <section id="view-offers-ledger" class="module-view space-y-6">
+      <div class="smvec-card rounded-xl p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-300/80 pb-4">
+          <h2 class="font-display text-lg sm:text-xl font-extrabold text-[#12286C]">
+            Placement Offers
+          </h2>
+          <span class="px-3 py-1 rounded-lg bg-[#12286C] text-[#F8BE14] text-xs font-extrabold">
+            Offers: <span id="offer-module-count">0</span>
+          </span>
+        </div>
+
+        <form id="independent-offer-form" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="off-reg" class="block text-xs font-bold text-[#12286C] mb-1.5">Register Number *</label>
+              <input type="text" id="off-reg" placeholder="Enter register number" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold uppercase text-slate-800" />
+            </div>
+            <div>
+              <label for="off-student" class="block text-xs font-bold text-[#12286C] mb-1.5">Student Name *</label>
+              <input type="text" id="off-student" placeholder="Enter student name" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-medium text-slate-800" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="off-company" class="block text-xs font-bold text-[#12286C] mb-1.5">Company Name *</label>
+              <input type="text" id="off-company" placeholder="Enter company name" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-slate-800" />
+            </div>
+            <div>
+              <label for="off-package" class="block text-xs font-bold text-[#12286C] mb-1.5">Package / CTC *</label>
+              <input type="text" id="off-package" placeholder="e.g., 8.0 LPA" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-bold text-[#12286C]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="off-type" class="block text-xs font-bold text-[#12286C] mb-1.5">Offer Type *</label>
+              <input type="text" id="off-type" list="offer-types-list" placeholder="e.g., Full-Time Offer" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-[#12286C]" />
+              <datalist id="offer-types-list">
+                <option value="Full-Time Offer"></option>
+                <option value="Internship + PPO"></option>
+                <option value="Internship Offer"></option>
+              </datalist>
+            </div>
+            <div>
+              <label for="off-batch" class="block text-xs font-bold text-[#12286C] mb-1.5">Batch *</label>
+              <input type="text" id="off-batch" placeholder="e.g., 2024-28" required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-slate-800" />
+            </div>
+            <div>
+              <label for="off-status" class="block text-xs font-bold text-[#12286C] mb-1.5">Status</label>
+              <input type="text" id="off-status" placeholder="e.g., Issued" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-medium text-slate-800" />
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="btn-royal-shimmer px-5 py-2.5 rounded-lg text-white font-display font-bold text-xs sm:text-sm cursor-pointer">
+              + Add Placement Offer
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card-partition"></div>
+
+      <div class="smvec-card rounded-xl p-5 sm:p-8 overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[700px] rounded-lg overflow-hidden border border-amber-400/80 bg-white">
+          <thead>
+            <tr class="bg-[#12286C] text-white text-xs font-display uppercase tracking-wider">
+              <th class="py-3 px-4">Register No.</th>
+              <th class="py-3 px-4">Student Name</th>
+              <th class="py-3 px-4">Batch</th>
+              <th class="py-3 px-4">Company</th>
+              <th class="py-3 px-4">Offer Type</th>
+              <th class="py-3 px-4">Package</th>
+              <th class="py-3 px-4">Status</th>
+              <th class="py-3 px-4 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="standalone-offers-tbody" class="divide-y divide-amber-200/70 text-xs sm:text-sm"></tbody>
+        </table>
+        <div id="empty-standalone-offers" class="mt-3 py-8 text-center rounded-lg bg-[#FFFBEB] border border-dashed border-amber-400">
+          <p class="text-xs text-slate-600">No placement offers recorded yet.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. 3D PRISMS & PARALLAX
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const parallaxLayers = document.querySelectorAll('.parallax-layer');
+      const canvas = document.getElementById('crystal-3d-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let targetMouseX = 0, targetMouseY = 0, currentMouseX = 0, currentMouseY = 0;
+      let width = window.innerWidth, height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      window.addEventListener('mousemove', (e) => {
+        if (prefersReducedMotion) return;
+        targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function buildCrystalPrism() {
+        const vertices = [{ x: 0, y: -1.75, z: 0 }];
+        const sides = 6;
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: -0.95, z: Math.sin(a) });
+        }
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: 0.95, z: Math.sin(a) });
+        }
+        vertices.push({ x: 0, y: 1.75, z: 0 });
+        const edges = [];
+        for (let i = 0; i < sides; i++) {
+          const next = (i + 1) % sides;
+          edges.push([0, 1 + i], [1 + i, 1 + next], [1 + i, 7 + i], [7 + i, 7 + next], [13, 7 + i]);
+        }
+        return { vertices, edges };
+      }
+
+      const prismShape = buildCrystalPrism();
+
+      function rotatePoint3D(v, rx, ry, rz) {
+        const y1 = v.y * Math.cos(rx) - v.z * Math.sin(rx);
+        const z1 = v.y * Math.sin(rx) + v.z * Math.cos(rx);
+        const x2 = v.x * Math.cos(ry) + z1 * Math.sin(ry);
+        const z2 = -v.x * Math.sin(ry) + z1 * Math.cos(ry);
+        return {
+          x: x2 * Math.cos(rz) - y1 * Math.sin(rz),
+          y: x2 * Math.sin(rz) + y1 * Math.cos(rz),
+          z: z2,
+        };
+      }
+
+      function drawPrism(opts, time) {
+        const t = prefersReducedMotion ? 0 : time;
+        const cx = opts.xRatio * width + currentMouseX * opts.parallaxX;
+        const cy = opts.yRatio * height + currentMouseY * opts.parallaxY;
+        const scale = Math.min(width, height) * opts.scaleFactor;
+        const rx = opts.baseRx + Math.sin(t * 0.00018 + opts.phase) * 0.12 + currentMouseY * 0.25;
+        const ry = t * opts.spinSpeed + opts.phase + currentMouseX * 0.35;
+        const rz = opts.baseRz + Math.cos(t * 0.00015 + opts.phase) * 0.07;
+
+        const fov = 5.6;
+        const projected = prismShape.vertices.map((v) => {
+          const r = rotatePoint3D(v, rx, ry, rz);
+          const p = fov / (fov + r.z);
+          return { x: cx + r.x * scale * p, y: cy + r.y * scale * p, z: r.z };
+        });
+
+        prismShape.edges.forEach(([i, j]) => {
+          const p1 = projected[i], p2 = projected[j];
+          const isFront = (p1.z + p2.z) * 0.5 < 0.15;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.lineWidth = isFront ? 1.4 : 0.85;
+          ctx.strokeStyle = isFront ? opts.frontStroke : opts.backStroke;
+          ctx.stroke();
+        });
+      }
+
+      function animateBackground(timestamp) {
+        currentMouseX += (targetMouseX - currentMouseX) * 0.045;
+        currentMouseY += (targetMouseY - currentMouseY) * 0.045;
+        parallaxLayers.forEach((layer) => {
+          const depth = parseFloat(layer.getAttribute('data-parallax-depth')) || 0.012;
+          layer.style.transform = `translate3d(${(currentMouseX * depth * 550).toFixed(1)}px, ${(currentMouseY * depth * 550).toFixed(1)}px, 0)`;
+        });
+        ctx.clearRect(0, 0, width, height);
+        if (width >= 768) {
+          drawPrism({ xRatio: 0.07, yRatio: 0.45, scaleFactor: 0.11, baseRx: 0.34, baseRz: -0.26, spinSpeed: 0.00018, phase: 0.5, parallaxX: 20, parallaxY: 16, frontStroke: 'rgba(18, 40, 108, 0.28)', backStroke: 'rgba(18, 40, 108, 0.1)' }, timestamp);
+          drawPrism({ xRatio: 0.93, yRatio: 0.62, scaleFactor: 0.11, baseRx: 0.36, baseRz: 0.25, spinSpeed: -0.00017, phase: 2.3, parallaxX: -20, parallaxY: -16, frontStroke: 'rgba(248, 190, 20, 0.5)', backStroke: 'rgba(147, 197, 253, 0.2)' }, timestamp);
+        }
+        requestAnimationFrame(animateBackground);
+      }
+      requestAnimationFrame(animateBackground);
+
+      // 2. STORES
+      const KEYS = {
+        TESTS: 'smvec_ece_tests_v5',
+        SUBMISSIONS: 'smvec_ece_submissions_v5',
+        INTERVIEWS: 'smvec_ece_interviews_v5',
+        COMPANIES: 'smvec_ece_companies_v5',
+        OFFERS: 'smvec_ece_offers_v5',
+        BULLETINS: 'smvec_ece_bulletins_v5',
+      };
+
+      function loadStore(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch { return []; }
+      }
+
+      function saveStore(key, data) {
+        try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
+      }
+
+      let savedTests = loadStore(KEYS.TESTS);
+      let testSubmissions = loadStore(KEYS.SUBMISSIONS);
+      let independentInterviews = loadStore(KEYS.INTERVIEWS);
+      let independentCompanies = loadStore(KEYS.COMPANIES);
+      let independentOffers = loadStore(KEYS.OFFERS);
+      let bulletins = loadStore(KEYS.BULLETINS);
+
+      // 3. ONE-STEP DELETE VERIFICATION
+      const deleteVerifyModal = document.getElementById('delete-verify-modal');
+      const deleteVerifyText = document.getElementById('delete-verify-text');
+      const cancelDeleteVerifyBtn = document.getElementById('cancel-delete-verify-btn');
+      const confirmDeleteVerifyBtn = document.getElementById('confirm-delete-verify-btn');
+      let pendingDeleteCallback = null;
+
+      function requestOneStepDelete(label, onConfirm) {
+        pendingDeleteCallback = onConfirm;
+        deleteVerifyText.textContent = `Confirm deletion of "${label}". This action removes the item immediately.`;
+        deleteVerifyModal.classList.remove('hidden');
+      }
+
+      cancelDeleteVerifyBtn.addEventListener('click', () => {
+        pendingDeleteCallback = null;
+        deleteVerifyModal.classList.add('hidden');
+      });
+
+      confirmDeleteVerifyBtn.addEventListener('click', () => {
+        const cb = pendingDeleteCallback;
+        pendingDeleteCallback = null;
+        deleteVerifyModal.classList.add('hidden');
+        if (typeof cb === 'function') cb();
+      });
+
+      // 4. TOAST & HELPERS
+      const toastBanner = document.getElementById('toast-banner');
+      const toastIcon = document.getElementById('toast-icon');
+      const toastTitle = document.getElementById('toast-title');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(title, message, type = 'info') {
+        clearTimeout(toastTimer);
+        toastBanner.classList.remove('hidden');
+        toastIcon.textContent = type === 'error' ? '!' : type === 'edit' ? '✎' : '✓';
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+        toastTimer = setTimeout(() => toastBanner.classList.add('hidden'), 4500);
+      }
+      document.getElementById('close-toast-btn').addEventListener('click', () => toastBanner.classList.add('hidden'));
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatMarks(val) {
+        const num = Number(val) || 0;
+        return Number.isInteger(num) ? String(num) : num.toFixed(1);
+      }
+
+      function formatDeliveryModeLabel(mode) {
+        if (mode === 'downloadable-file') return 'Downloadable File + Upload';
+        if (mode === 'hybrid-both') return 'Hybrid (File + Questions)';
+        return 'Question-by-Question';
+      }
+
+      // 5. NAVIGATION
+      const SUBTITLES = {
+        dashboard: 'Executive Dashboard',
+        'test-portal': 'Test Portal',
+        'interview-prep': 'Interview Questions',
+        'company-drives': 'Company Details',
+        'offers-ledger': 'Placement Offers',
+      };
+      const activeModuleSubtitle = document.getElementById('active-module-subtitle');
+      const moduleViews = document.querySelectorAll('.module-view');
+      const examSession = { active: false, config: null, renderedQuestions: [], timerId: null, secondsLeft: 0, tabSwitches: 0, candidateReg: '', candidateName: '', answerFileData: '', answerFileName: '' };
+
+      function navigateToModule(targetKey) {
+        if (examSession.active) {
+          showToast('Assessment Active', 'Navigation is locked during an active timed assessment.', 'error');
+          return;
+        }
+        moduleViews.forEach((v) => v.classList.remove('is-active'));
+        const el = document.getElementById('view-' + targetKey);
+        if (el) el.classList.add('is-active');
+        activeModuleSubtitle.textContent = SUBTITLES[targetKey] || SUBTITLES.dashboard;
+
+        document.querySelectorAll('.nav-pill-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-nav-target') === targetKey;
+          btn.className = active
+            ? 'nav-pill-btn px-3 py-2 rounded-lg text-xs font-display font-extrabold text-center transition cursor-pointer bg-[#12286C] text-[#F8BE14]'
+            : 'nav-pill-btn px-3 py-2 rounded-lg text-xs font-display font-extrabold text-center transition cursor-pointer bg-white hover:bg-amber-100/80 text-[#12286C] border border-amber-400/85';
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-nav-target]').forEach((btn) => {
+        btn.addEventListener('click', () => navigateToModule(btn.getAttribute('data-nav-target')));
+      });
+
+      // 6. DASHBOARD & BULLETINS
+      function syncDashboardCounts() {
+        const qTotal = savedTests.reduce((sum, t) => sum + (t.questions ? t.questions.length : 0), 0);
+        document.getElementById('dash-tests-count').textContent = `${savedTests.length} Test${savedTests.length === 1 ? '' : 's'}`;
+        document.getElementById('dash-questions-count').textContent = `${qTotal} Question${qTotal === 1 ? '' : 's'} • ${testSubmissions.length} Submission${testSubmissions.length === 1 ? '' : 's'}`;
+        document.getElementById('dash-interview-count').textContent = `${independentInterviews.length} Question${independentInterviews.length === 1 ? '' : 's'}`;
+        document.getElementById('dash-companies-count').textContent = `${independentCompanies.length} Compan${independentCompanies.length === 1 ? 'y' : 'ies'}`;
+        document.getElementById('dash-offers-count').textContent = `${independentOffers.length} Offer${independentOffers.length === 1 ? '' : 's'}`;
+        document.getElementById('dash-bulletins-count').textContent = String(bulletins.length);
+
+        document.getElementById('iv-module-count').textContent = String(independentInterviews.length);
+        document.getElementById('comp-module-count').textContent = String(independentCompanies.length);
+        document.getElementById('offer-module-count').textContent = String(independentOffers.length);
+        document.getElementById('saved-tests-count').textContent = String(savedTests.length);
+        document.getElementById('submissions-ledger-count').textContent = String(testSubmissions.length);
+      }
+
+      const bulletinForm = document.getElementById('bulletin-form');
+      const bulletinsList = document.getElementById('bulletins-list');
+      const emptyBulletins = document.getElementById('empty-bulletins');
+
+      function renderBulletins() {
+        syncDashboardCounts();
+        bulletinsList.innerHTML = '';
+        if (bulletins.length === 0) {
+          emptyBulletins.classList.remove('hidden');
+          return;
+        }
+        emptyBulletins.classList.add('hidden');
+
+        bulletins.forEach((b) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-white border border-amber-400/85 shadow-xs flex items-start justify-between gap-3';
+          card.innerHTML = `
+            <div class="space-y-1">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-[#12286C] text-[#F8BE14] text-[10px] font-extrabold uppercase">${escapeHtml(b.tag || 'Notice')}</span>
+              <p class="text-xs sm:text-sm font-semibold text-slate-800">${escapeHtml(b.text)}</p>
+            </div>
+            <button type="button" data-del-bul="${escapeHtml(b.id)}" class="px-3 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-[#12286C] border border-amber-400 text-xs font-bold shrink-0 cursor-pointer">
+              Delete
+            </button>
+          `;
+          bulletinsList.appendChild(card);
+        });
+
+        bulletinsList.querySelectorAll('[data-del-bul]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-bul');
+            const target = bulletins.find((x) => x.id === id);
+            requestOneStepDelete(target ? target.text : 'Bulletin', () => {
+              bulletins = bulletins.filter((x) => x.id !== id);
+              saveStore(KEYS.BULLETINS, bulletins);
+              renderBulletins();
+            });
+          });
+        });
+      }
+
+      bulletinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const tag = document.getElementById('bulletin-tag-input').value.trim() || 'Notice';
+        const text = document.getElementById('bulletin-text-input').value.trim();
+        if (!text) {
+          showToast('Announcement Required', 'Enter bulletin text before posting.', 'error');
+          return;
+        }
+        bulletins.unshift({ id: 'bul-' + Date.now(), tag, text });
+        saveStore(KEYS.BULLETINS, bulletins);
+        bulletinForm.reset();
+        renderBulletins();
+        showToast('Bulletin Posted', 'Announcement published on the Executive Dashboard.', 'success');
+      });
+
+      // 7. TEST PORTAL + BULK EXCEL / PDF / IMAGE PAPER UPLOAD
+      const testBuilderPanel = document.getElementById('test-builder-panel');
+      const testExamRunnerPanel = document.getElementById('test-exam-runner-panel');
+      const testTitleInput = document.getElementById('test-title-input');
+      const testDateInput = document.getElementById('test-date-input');
+      const testMinutesInput = document.getElementById('test-minutes-input');
+      const testYearSelect = document.getElementById('test-year-select');
+      const testSemesterSelect = document.getElementById('test-semester-select');
+      const testSectionsInput = document.getElementById('test-sections-input');
+      const testDeliveryMode = document.getElementById('test-delivery-mode');
+      const testFileTotalMarks = document.getElementById('test-file-total-marks');
+      const assignmentInstructionsInput = document.getElementById('assignment-instructions-input');
+
+      const permAutoSubmit = document.getElementById('perm-auto-submit');
+      const permBlockTabSwitch = document.getElementById('perm-block-tab-switch');
+      const permStaffAuthorized = document.getElementById('perm-staff-authorized');
+      const permBlockCopy = document.getElementById('perm-block-copy');
+      const permShuffleQuestions = document.getElementById('perm-shuffle-questions');
+      const tabViolationPolicy = document.getElementById('tab-violation-policy');
+
+      const bulkPaperUpload = document.getElementById('bulk-paper-upload');
+      const uploadedPaperCard = document.getElementById('uploaded-paper-card');
+      const uploadedPaperBadge = document.getElementById('uploaded-paper-badge');
+      const uploadedPaperName = document.getElementById('uploaded-paper-name');
+      const uploadedPaperMeta = document.getElementById('uploaded-paper-meta');
+      const uploadedPaperPreviewLink = document.getElementById('uploaded-paper-preview-link');
+      const removeUploadedPaperBtn = document.getElementById('remove-uploaded-paper-btn');
+
+      const gfQuestionType = document.getElementById('gf-question-type');
+      const gfQuestionMarks = document.getElementById('gf-question-marks');
+      const gfQuestionRequired = document.getElementById('gf-question-required');
+      const gfQuestionText = document.getElementById('gf-question-text');
+      const gfMcqBuilder = document.getElementById('gf-mcq-builder');
+      const gfOptionsList = document.getElementById('gf-options-list');
+      const gfAddOptionBtn = document.getElementById('gf-add-option-btn');
+      const gfTextKeyBuilder = document.getElementById('gf-text-key-builder');
+      const gfExpectedAnswer = document.getElementById('gf-expected-answer');
+
+      const gfImageUpload = document.getElementById('gf-image-upload');
+      const gfImagePreviewBox = document.getElementById('gf-image-preview-box');
+      const gfImagePreview = document.getElementById('gf-image-preview');
+      const gfClearImageBtn = document.getElementById('gf-clear-image-btn');
+      const gfAddQuestionBtn = document.getElementById('gf-add-question-btn');
+      const cancelEditQuestionBtn = document.getElementById('cancel-edit-question-btn');
+      const composerHeadingLabel = document.getElementById('composer-heading-label');
+      const editingIndicatorBadge = document.getElementById('editing-indicator-badge');
+
+      const framedQuestionsStream = document.getElementById('framed-questions-stream');
+      const emptyFramedQuestions = document.getElementById('empty-framed-questions');
+      const clearAllQuestionsBtn = document.getElementById('clear-all-questions-btn');
+      const savedTestsList = document.getElementById('saved-tests-list');
+      const emptySavedTests = document.getElementById('empty-saved-tests');
+
+      if (!testDateInput.value) {
+        testDateInput.value = new Date().toISOString().split('T')[0];
+      }
+
+      let currentQuestionImageBase64 = '';
+      let uploadedQuestionPaper = null; // { name, type, mime, sizeLabel, dataUrl }
+      let editingQuestionIndex = -1;
+      let activeEditingTestId = null;
+      let currentMcqOptions = [
+        { text: '', isCorrect: true },
+        { text: '', isCorrect: false },
+        { text: '', isCorrect: false },
+        { text: '', isCorrect: false },
+      ];
+      let currentPaperQuestions = [];
+
+      function renderUploadedPaperState() {
+        if (!uploadedQuestionPaper) {
+          uploadedPaperCard.classList.add('hidden');
+          return;
+        }
+        uploadedPaperCard.classList.remove('hidden');
+        uploadedPaperBadge.textContent = uploadedQuestionPaper.type;
+        uploadedPaperName.textContent = uploadedQuestionPaper.name;
+        uploadedPaperMeta.textContent = `${uploadedQuestionPaper.sizeLabel} • Available for students to download`;
+        uploadedPaperPreviewLink.href = uploadedQuestionPaper.dataUrl;
+        uploadedPaperPreviewLink.download = uploadedQuestionPaper.name;
+      }
+
+      removeUploadedPaperBtn.addEventListener('click', () => {
+        uploadedQuestionPaper = null;
+        bulkPaperUpload.value = '';
+        renderUploadedPaperState();
+        renderFramedQuestionsStream();
+        showToast('File Removed', 'Uploaded question paper removed.', 'info');
+      });
+
+      // Download sample Excel CSV template
+      document.getElementById('download-excel-template-btn').addEventListener('click', () => {
+        const csvLines = [
+          'Type,Question,Option A,Option B,Option C,Option D,Correct Answer,Marks,Required',
+          'MCQ,"What is the resolution of a 10-bit ADC?","256","512","1024","2048","Option C",2,Required',
+          'MCQ,"Which protocol uses SDA and SCL lines?","SPI","UART","I2C","CAN","Option C",2,Required',
+          'One Word,"Name the non-volatile memory inside ATmega328P used for storing firmware.",,,,,"Flash",2,Required',
+          'Coding Type,"Write a C function to toggle bit 3 of PORTB.",,,,,"PORTB ^= (1 << 3);",5,Optional'
+        ];
+        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'SMVEC_ECE_Questions_Template.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      function normalizeImportedFormat(rawType) {
+        const t = String(rawType || '').trim().toLowerCase();
+        if (t.includes('check')) return 'Checkboxes';
+        if (t.includes('fill') || t.includes('blank')) return 'Fill in the Blank';
+        if (t.includes('one')) return 'One Word';
+        if (t.includes('sentence') || t.includes('short') || t.includes('essay')) return 'Sentence Type';
+        if (t.includes('cod') || t.includes('prog')) return 'Coding Type';
+        return 'MCQ';
+      }
+
+      function parseExcelRowsToQuestions(rows) {
+        const imported = [];
+        rows.forEach((row, idx) => {
+          const keys = Object.keys(row);
+          const getCol = (candidates) => {
+            for (const c of candidates) {
+              const foundKey = keys.find((k) => k.trim().toLowerCase() === c);
+              if (foundKey && row[foundKey] !== undefined && String(row[foundKey]).trim() !== '') {
+                return String(row[foundKey]).trim();
+              }
+            }
+            return '';
+          };
+
+          const prompt = getCol(['question', 'question statement', 'problem', 'prompt']);
+          if (!prompt) return;
+
+          const format = normalizeImportedFormat(getCol(['type', 'question type', 'format']));
+          const marksVal = parseFloat(getCol(['marks', 'mark', 'score', 'points']));
+          const marks = !Number.isNaN(marksVal) && marksVal > 0 ? marksVal : 2;
+          const reqRaw = getCol(['required', 'requirement', 'mandatory']).toLowerCase();
+          const required = !reqRaw.includes('opt');
+
+          const optA = getCol(['option a', 'option 1', 'a', 'opt1']);
+          const optB = getCol(['option b', 'option 2', 'b', 'opt2']);
+          const optC = getCol(['option c', 'option 3', 'c', 'opt3']);
+          const optD = getCol(['option d', 'option 4', 'd', 'opt4']);
+          const ansRaw = getCol(['correct answer', 'answer', 'correct', 'key']);
+
+          const usesOptions = format === 'MCQ' || format === 'Checkboxes';
+          let options = [];
+          if (usesOptions) {
+            const rawOpts = [optA, optB, optC, optD].filter((v) => v.length > 0);
+            if (rawOpts.length >= 2) {
+              const ansLower = ansRaw.toLowerCase();
+              options = rawOpts.map((text, oIdx) => {
+                const letter = ['a', 'b', 'c', 'd'][oIdx];
+                const numStr = String(oIdx + 1);
+                const isMatch =
+                  ansLower === text.toLowerCase() ||
+                  ansLower === letter ||
+                  ansLower === `option ${letter}` ||
+                  ansLower === `option ${numStr}` ||
+                  ansLower === numStr ||
+                  ansLower.split(',').map((s) => s.trim()).includes(letter) ||
+                  ansLower.split(',').map((s) => s.trim()).includes(text.toLowerCase());
+                return { text, isCorrect: isMatch };
+              });
+              if (!options.some((o) => o.isCorrect)) {
+                options[0].isCorrect = true;
+              }
+            }
+          }
+
+          imported.push({
+            id: `q-imp-${Date.now()}-${idx}`,
+            format: options.length >= 2 ? format : usesOptions ? 'Sentence Type' : format,
+            marks,
+            required,
+            prompt,
+            imageData: '',
+            options,
+            expectedAnswer: options.length >= 2 ? '' : ansRaw,
+          });
+        });
+        return imported;
+      }
+
+      bulkPaperUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        const sizeKb = Math.max(1, Math.round(file.size / 1024));
+        const sizeLabel = sizeKb > 1024 ? `${(sizeKb / 1024).toFixed(2)} MB` : `${sizeKb} KB`;
+        const fileTypeBadge =
+          ext === 'pdf' ? 'PDF PAPER' :
+          ['xlsx', 'xls', 'csv'].includes(ext) ? 'EXCEL SHEET' :
+          'IMAGE PAPER';
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          uploadedQuestionPaper = {
+            name: file.name,
+            type: fileTypeBadge,
+            mime: file.type || ext,
+            sizeLabel,
+            dataUrl,
+          };
+          renderUploadedPaperState();
+
+          // If Excel/CSV, also parse rows into questions automatically
+          if (['xlsx', 'xls', 'csv'].includes(ext) && typeof XLSX !== 'undefined') {
+            const binaryReader = new FileReader();
+            binaryReader.onload = (evt) => {
+              try {
+                const data = new Uint8Array(evt.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+                const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+                const extracted = parseExcelRowsToQuestions(rows);
+                if (extracted.length > 0) {
+                  currentPaperQuestions.push(...extracted);
+                  renderFramedQuestionsStream();
+                  showToast('Excel Questions Imported', `Extracted ${extracted.length} question(s) from "${file.name}".`, 'success');
+                } else {
+                  showToast('Excel Attached', `"${file.name}" attached for download (no standard question columns found).`, 'info');
+                }
+              } catch {
+                showToast('File Attached', `"${file.name}" attached as downloadable question sheet.`, 'info');
+              }
+            };
+            binaryReader.readAsArrayBuffer(file);
+          } else {
+            // Switch automatically to downloadable-file mode if no individual questions exist yet
+            if (currentPaperQuestions.length === 0 && testDeliveryMode.value === 'question-by-question') {
+              testDeliveryMode.value = 'downloadable-file';
+            }
+            renderFramedQuestionsStream();
+            showToast('Question File Uploaded', `"${file.name}" ready for students to download.`, 'success');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function renderMcqOptionRows() {
+        const isCheckbox = gfQuestionType.value === 'Checkboxes';
+        gfOptionsList.innerHTML = '';
+        currentMcqOptions.forEach((opt, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-2 p-2 rounded-lg bg-white border border-amber-200';
+          row.innerHTML = `
+            <input type="${isCheckbox ? 'checkbox' : 'radio'}" name="gf-correct-option" data-opt-check="${idx}" ${opt.isCorrect ? 'checked' : ''} class="accent-[#12286C] w-4 h-4 shrink-0 cursor-pointer" />
+            <input type="text" data-opt-text="${idx}" value="${escapeHtml(opt.text)}" placeholder="Option ${idx + 1}" class="portal-input flex-1 px-3 py-1.5 rounded-md bg-white text-xs sm:text-sm font-medium text-slate-800" />
+            ${currentMcqOptions.length > 2 ? `<button type="button" data-opt-del="${idx}" class="px-2.5 py-1 rounded-md bg-white border border-amber-300 text-xs font-bold text-[#12286C] cursor-pointer">✕</button>` : ''}
+          `;
+          gfOptionsList.appendChild(row);
+        });
+
+        gfOptionsList.querySelectorAll('[data-opt-text]').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            currentMcqOptions[parseInt(inp.getAttribute('data-opt-text'), 10)].text = inp.value;
+          });
+        });
+
+        gfOptionsList.querySelectorAll('[data-opt-check]').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            const idx = parseInt(chk.getAttribute('data-opt-check'), 10);
+            if (isCheckbox) currentMcqOptions[idx].isCorrect = chk.checked;
+            else currentMcqOptions.forEach((o, i) => (o.isCorrect = i === idx));
+          });
+        });
+
+        gfOptionsList.querySelectorAll('[data-opt-del]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentMcqOptions.splice(parseInt(btn.getAttribute('data-opt-del'), 10), 1);
+            renderMcqOptionRows();
+          });
+        });
+      }
+
+      gfAddOptionBtn.addEventListener('click', () => {
+        currentMcqOptions.push({ text: '', isCorrect: false });
+        renderMcqOptionRows();
+      });
+
+      function syncQuestionComposerFormat() {
+        const fmt = gfQuestionType.value;
+        if (fmt === 'MCQ' || fmt === 'Checkboxes') {
+          gfMcqBuilder.classList.remove('hidden');
+          gfTextKeyBuilder.classList.add('hidden');
+          renderMcqOptionRows();
+        } else {
+          gfMcqBuilder.classList.add('hidden');
+          gfTextKeyBuilder.classList.remove('hidden');
+        }
+      }
+      gfQuestionType.addEventListener('change', syncQuestionComposerFormat);
+
+      gfImageUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          currentQuestionImageBase64 = String(reader.result || '');
+          gfImagePreview.src = currentQuestionImageBase64;
+          gfImagePreviewBox.classList.remove('hidden');
+          gfClearImageBtn.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      gfClearImageBtn.addEventListener('click', () => {
+        currentQuestionImageBase64 = '';
+        gfImageUpload.value = '';
+        gfImagePreview.src = '';
+        gfImagePreviewBox.classList.add('hidden');
+        gfClearImageBtn.classList.add('hidden');
+      });
+
+      function resetQuestionComposer() {
+        editingQuestionIndex = -1;
+        composerHeadingLabel.textContent = 'Add Individual Question (Manual Entry)';
+        editingIndicatorBadge.classList.add('hidden');
+        cancelEditQuestionBtn.classList.add('hidden');
+        gfAddQuestionBtn.textContent = '+ Save Question';
+        gfQuestionText.value = '';
+        gfExpectedAnswer.value = '';
+        gfQuestionMarks.value = '2';
+        gfQuestionRequired.value = 'required';
+        currentQuestionImageBase64 = '';
+        gfImageUpload.value = '';
+        gfImagePreview.src = '';
+        gfImagePreviewBox.classList.add('hidden');
+        gfClearImageBtn.classList.add('hidden');
+        currentMcqOptions = [
+          { text: '', isCorrect: true },
+          { text: '', isCorrect: false },
+          { text: '', isCorrect: false },
+          { text: '', isCorrect: false },
+        ];
+        syncQuestionComposerFormat();
+      }
+
+      cancelEditQuestionBtn.addEventListener('click', resetQuestionComposer);
+
+      function getComputedTotalMarks() {
+        const qSum = currentPaperQuestions.reduce((sum, q) => sum + (Number(q.marks) || 0), 0);
+        if (qSum > 0) return qSum;
+        if (uploadedQuestionPaper) return Math.max(1, parseFloat(testFileTotalMarks.value) || 50);
+        return 0;
+      }
+
+      testFileTotalMarks.addEventListener('input', () => {
+        document.getElementById('builder-total-marks').textContent = formatMarks(getComputedTotalMarks());
+      });
+
+      function renderFramedQuestionsStream() {
+        const count = currentPaperQuestions.length;
+        const totalMarks = getComputedTotalMarks();
+        document.getElementById('builder-q-count').textContent = String(count);
+        document.getElementById('stream-q-count').textContent = String(count);
+        document.getElementById('builder-total-marks').textContent = formatMarks(totalMarks);
+
+        framedQuestionsStream.innerHTML = '';
+        if (count === 0) {
+          emptyFramedQuestions.classList.remove('hidden');
+          clearAllQuestionsBtn.classList.add('hidden');
+          return;
+        }
+        emptyFramedQuestions.classList.add('hidden');
+        clearAllQuestionsBtn.classList.remove('hidden');
+
+        currentPaperQuestions.forEach((q, idx) => {
+          const card = document.createElement('div');
+          card.className = 'q-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4';
+
+          const reqBadge = q.required
+            ? '<span class="px-2 py-0.5 rounded bg-[#12286C] text-[#F8BE14] text-[10px] font-extrabold uppercase">Required</span>'
+            : '<span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-700 text-[10px] font-bold uppercase">Optional</span>';
+
+          let bodyExtra = '';
+          if (q.options && q.options.length > 0) {
+            bodyExtra = `<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.options.map((o) => `
+                <div class="px-3 py-1.5 rounded-md text-xs border ${o.isCorrect ? 'bg-[#FEF3C7] border-amber-400 font-bold text-[#12286C]' : 'bg-[#FFFDF5] border-amber-200 text-slate-700'}">
+                  ${o.isCorrect ? '✓ ' : '○ '}${escapeHtml(o.text)}
+                </div>
+              `).join('')}
+            </div>`;
+          } else if (q.expectedAnswer) {
+            bodyExtra = `<div class="mt-2.5 px-3 py-2 rounded-md bg-[#FFFBEB] border border-amber-200 text-xs text-slate-700">
+              <strong class="text-[#12286C]">Answer:</strong> ${escapeHtml(q.expectedAnswer)}
+            </div>`;
+          }
+
+          const imageHtml = q.imageData
+            ? `<div class="mt-3 p-2 rounded-lg bg-[#FFFDF5] border border-amber-300 inline-block">
+                 <img src="${q.imageData}" alt="Question Image" class="max-h-44 rounded object-contain" />
+               </div>`
+            : '';
+
+          card.innerHTML = `
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="font-display font-extrabold text-xs text-[#12286C]">Q${idx + 1}</span>
+                <span class="px-2.5 py-0.5 rounded bg-[#FEF3C7] border border-amber-400 text-[#12286C] text-[11px] font-extrabold">${escapeHtml(q.format)}</span>
+                ${reqBadge}
+              </div>
+              <p class="text-sm font-semibold text-slate-800 whitespace-pre-line">${escapeHtml(q.prompt)}</p>
+              ${imageHtml}
+              ${bodyExtra}
+            </div>
+
+            <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
+              <div class="w-24 h-9 rounded-lg bg-[#12286C] text-[#F8BE14] font-display text-xs font-extrabold flex items-center justify-center">
+                ${formatMarks(q.marks)} Marks
+              </div>
+              <button type="button" data-edit-stream-q="${idx}" class="w-24 h-9 rounded-lg bg-[#FEF3C7] hover:bg-amber-200 text-[#12286C] border border-amber-400 font-display text-xs font-extrabold flex items-center justify-center cursor-pointer">
+                Edit
+              </button>
+              <button type="button" data-del-stream-q="${idx}" class="w-24 h-9 rounded-lg bg-white hover:bg-amber-50 text-[#12286C] border border-amber-400 font-display text-xs font-bold flex items-center justify-center cursor-pointer">
+                Delete
+              </button>
+            </div>
+          `;
+          framedQuestionsStream.appendChild(card);
+        });
+
+        framedQuestionsStream.querySelectorAll('[data-edit-stream-q]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-edit-stream-q'), 10);
+            const target = currentPaperQuestions[idx];
+            if (!target) return;
+            editingQuestionIndex = idx;
+            composerHeadingLabel.textContent = `Edit Question ${idx + 1}`;
+            editingIndicatorBadge.classList.remove('hidden');
+            cancelEditQuestionBtn.classList.remove('hidden');
+            gfAddQuestionBtn.textContent = 'Update Question';
+
+            gfQuestionType.value = target.format;
+            gfQuestionMarks.value = String(target.marks);
+            gfQuestionRequired.value = target.required ? 'required' : 'optional';
+            gfQuestionText.value = target.prompt;
+            gfExpectedAnswer.value = target.expectedAnswer || '';
+            currentQuestionImageBase64 = target.imageData || '';
+            if (currentQuestionImageBase64) {
+              gfImagePreview.src = currentQuestionImageBase64;
+              gfImagePreviewBox.classList.remove('hidden');
+              gfClearImageBtn.classList.remove('hidden');
+            } else {
+              gfImagePreview.src = '';
+              gfImagePreviewBox.classList.add('hidden');
+              gfClearImageBtn.classList.add('hidden');
+            }
+
+            if (target.options && target.options.length > 0) {
+              currentMcqOptions = target.options.map((o) => ({ ...o }));
+            } else {
+              currentMcqOptions = [
+                { text: '', isCorrect: true },
+                { text: '', isCorrect: false },
+                { text: '', isCorrect: false },
+                { text: '', isCorrect: false },
+              ];
+            }
+            syncQuestionComposerFormat();
+            gfQuestionText.focus();
+          });
+        });
+
+        framedQuestionsStream.querySelectorAll('[data-del-stream-q]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-del-stream-q'), 10);
+            const target = currentPaperQuestions[idx];
+            requestOneStepDelete(target ? target.prompt : `Question ${idx + 1}`, () => {
+              currentPaperQuestions.splice(idx, 1);
+              if (editingQuestionIndex === idx) resetQuestionComposer();
+              renderFramedQuestionsStream();
+            });
+          });
+        });
+      }
+
+      clearAllQuestionsBtn.addEventListener('click', () => {
+        requestOneStepDelete(`All ${currentPaperQuestions.length} Questions`, () => {
+          currentPaperQuestions = [];
+          resetQuestionComposer();
+          renderFramedQuestionsStream();
+        });
+      });
+
+      gfAddQuestionBtn.addEventListener('click', () => {
+        const format = gfQuestionType.value;
+        const marks = parseFloat(gfQuestionMarks.value);
+        const required = gfQuestionRequired.value === 'required';
+        const prompt = gfQuestionText.value.trim();
+
+        if (!prompt) {
+          showToast('Question Required', 'Enter the question text.', 'error');
+          gfQuestionText.focus();
+          return;
+        }
+        if (Number.isNaN(marks) || marks <= 0) {
+          showToast('Marks Required', 'Enter marks greater than 0.', 'error');
+          gfQuestionMarks.focus();
+          return;
+        }
+
+        const usesOptions = format === 'MCQ' || format === 'Checkboxes';
+        let cleanedOptions = [];
+        if (usesOptions) {
+          cleanedOptions = currentMcqOptions
+            .map((o) => ({ text: o.text.trim(), isCorrect: Boolean(o.isCorrect) }))
+            .filter((o) => o.text.length > 0);
+          if (cleanedOptions.length < 2) {
+            showToast('Options Required', 'Provide at least 2 options.', 'error');
+            return;
+          }
+        }
+
+        const payload = {
+          id: editingQuestionIndex >= 0 && currentPaperQuestions[editingQuestionIndex] ? currentPaperQuestions[editingQuestionIndex].id : 'q-' + Date.now(),
+          format,
+          marks,
+          required,
+          prompt,
+          imageData: currentQuestionImageBase64,
+          options: cleanedOptions,
+          expectedAnswer: usesOptions ? '' : gfExpectedAnswer.value.trim(),
+        };
+
+        if (editingQuestionIndex >= 0) {
+          currentPaperQuestions[editingQuestionIndex] = payload;
+          showToast('Question Updated', 'Changes saved to question.', 'edit');
+        } else {
+          currentPaperQuestions.push(payload);
+          showToast('Question Added', 'Question added to test.', 'success');
+        }
+
+        resetQuestionComposer();
+        renderFramedQuestionsStream();
+      });
+
+      function renderSavedTestsList() {
+        syncDashboardCounts();
+        savedTestsList.innerHTML = '';
+        if (savedTests.length === 0) {
+          emptySavedTests.classList.remove('hidden');
+          return;
+        }
+        emptySavedTests.classList.add('hidden');
+
+        savedTests.forEach((test) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-white border border-amber-400/85 shadow-xs flex flex-col justify-between gap-3';
+          const fileTag = test.uploadedPaper
+            ? `<span class="px-2 py-0.5 rounded bg-[#FEF3C7] border border-amber-400 text-[#12286C] text-[10px] font-extrabold">File: ${escapeHtml(test.uploadedPaper.name)}</span>`
+            : '';
+
+          card.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-[#12286C] text-[#F8BE14] text-[10px] font-extrabold uppercase">
+                  ${escapeHtml(formatDeliveryModeLabel(test.deliveryMode))}
+                </span>
+                ${fileTag}
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-display text-sm sm:text-base font-extrabold text-[#12286C]">${escapeHtml(test.title)}</h4>
+                <span class="px-2.5 py-0.5 rounded bg-[#12286C] text-[#F8BE14] text-xs font-extrabold shrink-0">${test.durationMinutes} Mins</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-700">
+                ${escapeHtml(test.year)} • ${escapeHtml(test.semester)} • ${escapeHtml(test.sections)}
+              </p>
+              <p class="text-xs text-slate-600">
+                Date: <strong>${escapeHtml(test.testDate)}</strong> • Questions: <strong>${test.questions.length}</strong> • Marks: <strong>${formatMarks(test.totalMarks)}</strong>
+              </p>
+            </div>
+
+            <div class="pt-2.5 border-t border-amber-200 flex flex-wrap items-center justify-end gap-2">
+              <button type="button" data-load-test="${escapeHtml(test.id)}" class="px-3 py-1.5 rounded-lg bg-[#FEF3C7] border border-amber-400 text-[#12286C] text-xs font-extrabold cursor-pointer">
+                Edit Test
+              </button>
+              <button type="button" data-run-test="${escapeHtml(test.id)}" class="px-3 py-1.5 rounded-lg bg-[#12286C] text-[#F8BE14] text-xs font-extrabold cursor-pointer">
+                Launch Student View
+              </button>
+              <button type="button" data-del-test="${escapeHtml(test.id)}" class="px-3 py-1.5 rounded-lg bg-white border border-amber-400 text-[#12286C] text-xs font-bold cursor-pointer">
+                Delete
+              </button>
+            </div>
+          `;
+          savedTestsList.appendChild(card);
+        });
+
+        savedTestsList.querySelectorAll('[data-load-test]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-load-test');
+            const found = savedTests.find((t) => t.id === id);
+            if (!found) return;
+            activeEditingTestId = found.id;
+            testTitleInput.value = found.title;
+            testDateInput.value = found.testDate || '';
+            testMinutesInput.value = String(found.durationMinutes);
+            testYearSelect.value = found.year || '3rd Year';
+            testSemesterSelect.value = found.semester || 'Semester 5';
+            testSectionsInput.value = found.sections || '';
+            testDeliveryMode.value = found.deliveryMode || 'question-by-question';
+            testFileTotalMarks.value = String(found.totalMarks || 50);
+            assignmentInstructionsInput.value = found.assignmentInstructions || '';
+            uploadedQuestionPaper = found.uploadedPaper ? { ...found.uploadedPaper } : null;
+            renderUploadedPaperState();
+
+            permAutoSubmit.checked = found.permissions.autoSubmit;
+            permBlockTabSwitch.checked = found.permissions.blockTabSwitch;
+            permStaffAuthorized.checked = found.permissions.staffAuthorized;
+            permBlockCopy.checked = found.permissions.blockCopy;
+            permShuffleQuestions.checked = Boolean(found.permissions.shuffleQuestions);
+            tabViolationPolicy.value = found.permissions.violationPolicy || 'immediate-submit';
+            currentPaperQuestions = found.questions.map((q) => ({ ...q }));
+            resetQuestionComposer();
+            renderFramedQuestionsStream();
+            showToast('Test Loaded', `Editing "${found.title}".`, 'edit');
+          });
+        });
+
+        savedTestsList.querySelectorAll('[data-run-test]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-run-test');
+            const found = savedTests.find((t) => t.id === id);
+            if (found) openExamGateWithConfig(found);
+          });
+        });
+
+        savedTestsList.querySelectorAll('[data-del-test]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-test');
+            const found = savedTests.find((t) => t.id === id);
+            requestOneStepDelete(found ? found.title : 'Test', () => {
+              savedTests = savedTests.filter((t) => t.id !== id);
+              if (activeEditingTestId === id) activeEditingTestId = null;
+              saveStore(KEYS.TESTS, savedTests);
+              renderSavedTestsList();
+            });
+          });
+        });
+      }
+
+      document.getElementById('new-blank-test-btn').addEventListener('click', () => {
+        activeEditingTestId = null;
+        testTitleInput.value = '';
+        testMinutesInput.value = '30';
+        testSectionsInput.value = 'Section A, Section B';
+        testDeliveryMode.value = 'question-by-question';
+        assignmentInstructionsInput.value = '';
+        uploadedQuestionPaper = null;
+        bulkPaperUpload.value = '';
+        renderUploadedPaperState();
+        currentPaperQuestions = [];
+        resetQuestionComposer();
+        renderFramedQuestionsStream();
+        showToast('New Test Ready', 'Enter test details, upload a file, or add questions.', 'info');
+      });
+
+      document.getElementById('save-test-paper-btn').addEventListener('click', () => {
+        const title = testTitleInput.value.trim();
+        const testDate = testDateInput.value;
+        const durationMinutes = parseInt(testMinutesInput.value, 10);
+        const year = testYearSelect.value;
+        const semester = testSemesterSelect.value;
+        const sections = testSectionsInput.value.trim();
+        const deliveryMode = testDeliveryMode.value;
+
+        if (!title || !testDate || !sections || Number.isNaN(durationMinutes) || durationMinutes < 1) {
+          showToast('Test Details Required', 'Enter Test Title, Date, Duration, Year, Semester, and Sections.', 'error');
+          return;
+        }
+        if (currentPaperQuestions.length === 0 && !uploadedQuestionPaper) {
+          showToast('Questions or File Required', 'Add at least one question OR upload a PDF/Excel/Image question file.', 'error');
+          return;
+        }
+        if ((deliveryMode === 'downloadable-file' || deliveryMode === 'hybrid-both') && !uploadedQuestionPaper) {
+          showToast('Question File Required', 'Upload a PDF, Excel, or Image question file for the selected Delivery Mode.', 'error');
+          return;
+        }
+
+        const totalMarks = getComputedTotalMarks();
+        const paper = {
+          id: activeEditingTestId || 'test-' + Date.now(),
+          title,
+          testDate,
+          durationMinutes,
+          year,
+          semester,
+          sections,
+          deliveryMode,
+          assignmentInstructions: assignmentInstructionsInput.value.trim(),
+          uploadedPaper: uploadedQuestionPaper ? { ...uploadedQuestionPaper } : null,
+          totalMarks,
+          permissions: {
+            autoSubmit: permAutoSubmit.checked,
+            blockTabSwitch: permBlockTabSwitch.checked,
+            staffAuthorized: permStaffAuthorized.checked,
+            blockCopy: permBlockCopy.checked,
+            shuffleQuestions: permShuffleQuestions.checked,
+            violationPolicy: tabViolationPolicy.value,
+          },
+          questions: currentPaperQuestions.map((q) => ({ ...q })),
+        };
+
+        const existingIdx = savedTests.findIndex((t) => t.id === paper.id);
+        if (existingIdx >= 0) {
+          savedTests[existingIdx] = paper;
+        } else {
+          savedTests.unshift(paper);
+        }
+        activeEditingTestId = paper.id;
+        saveStore(KEYS.TESTS, savedTests);
+        renderSavedTestsList();
+        showToast('Test Published', `"${title}" saved (${formatDeliveryModeLabel(deliveryMode)}).`, 'success');
+      });
+
+      // 8. STUDENT SUBMISSIONS LEDGER
+      const testSubmissionsTbody = document.getElementById('test-submissions-tbody');
+      const emptyTestSubmissions = document.getElementById('empty-test-submissions');
+
+      function renderTestSubmissionsLedger() {
+        syncDashboardCounts();
+        testSubmissionsTbody.innerHTML = '';
+        if (testSubmissions.length === 0) {
+          emptyTestSubmissions.classList.remove('hidden');
+          return;
+        }
+        emptyTestSubmissions.classList.add('hidden');
+
+        testSubmissions.forEach((sub) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-[#FFFBEB]/90';
+          const fileCell = sub.answerFileData
+            ? `<a href="${sub.answerFileData}" download="${escapeHtml(sub.answerFileName || 'AnswerSheet')}" class="px-2.5 py-1 rounded bg-[#FEF3C7] border border-amber-400 text-[#12286C] text-xs font-extrabold inline-block">↓ ${escapeHtml(sub.answerFileName || 'Download')}</a>`
+            : `<span class="text-slate-500 text-xs">${sub.writtenSummary ? 'Text Response' : 'Online Answers'}</span>`;
+
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-display font-extrabold text-[#12286C]">${escapeHtml(sub.reg)}</td>
+            <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtml(sub.name)}</td>
+            <td class="py-3 px-4 font-bold text-[#12286C]">${escapeHtml(sub.testTitle)}</td>
+            <td class="py-3 px-4 text-xs text-slate-700">${escapeHtml(sub.modeLabel)}</td>
+            <td class="py-3 px-4 font-display font-extrabold text-[#12286C]">${escapeHtml(sub.scoreLabel)}</td>
+            <td class="py-3 px-4">${fileCell}</td>
+            <td class="py-3 px-4 text-right">
+              <button type="button" data-del-sub="${escapeHtml(sub.id)}" class="px-3 py-1 rounded bg-white border border-amber-400 text-[#12286C] text-xs font-bold cursor-pointer">
+                Delete
+              </button>
+            </td>
+          `;
+          testSubmissionsTbody.appendChild(tr);
+        });
+
+        testSubmissionsTbody.querySelectorAll('[data-del-sub]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-sub');
+            const found = testSubmissions.find((s) => s.id === id);
+            requestOneStepDelete(found ? `${found.reg} - ${found.testTitle}` : 'Submission', () => {
+              testSubmissions = testSubmissions.filter((s) => s.id !== id);
+              saveStore(KEYS.SUBMISSIONS, testSubmissions);
+              renderTestSubmissionsLedger();
+            });
+          });
+        });
+      }
+
+      // 9. TIMED STUDENT ASSESSMENT RUNNER
+      const examPermissionGate = document.getElementById('exam-permission-gate');
+      const activeExamContainer = document.getElementById('active-exam-container');
+      const examSubmittedCard = document.getElementById('exam-submitted-card');
+      const studentDownloadPaperBox = document.getElementById('student-download-paper-box');
+      const studentAnswerFileUpload = document.getElementById('student-answer-file-upload');
+      const studentAnswerFileStatus = document.getElementById('student-answer-file-status');
+      const studentWrittenSummary = document.getElementById('student-written-summary');
+
+      studentAnswerFileUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          examSession.answerFileData = String(reader.result || '');
+          examSession.answerFileName = file.name;
+          studentAnswerFileStatus.textContent = `Attached: ${file.name}`;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function getCurrentBuilderTestConfig() {
+        return {
+          title: testTitleInput.value.trim() || 'SMVEC ECE Assessment',
+          testDate: testDateInput.value || new Date().toISOString().split('T')[0],
+          durationMinutes: Math.max(1, parseInt(testMinutesInput.value, 10) || 30),
+          year: testYearSelect.value,
+          semester: testSemesterSelect.value,
+          sections: testSectionsInput.value.trim() || 'All Sections',
+          deliveryMode: testDeliveryMode.value,
+          assignmentInstructions: assignmentInstructionsInput.value.trim(),
+          uploadedPaper: uploadedQuestionPaper ? { ...uploadedQuestionPaper } : null,
+          totalMarks: getComputedTotalMarks(),
+          permissions: {
+            autoSubmit: permAutoSubmit.checked,
+            blockTabSwitch: permBlockTabSwitch.checked,
+            staffAuthorized: permStaffAuthorized.checked,
+            blockCopy: permBlockCopy.checked,
+            shuffleQuestions: permShuffleQuestions.checked,
+            violationPolicy: tabViolationPolicy.value,
+          },
+          questions: currentPaperQuestions.map((q) => ({ ...q })),
+        };
+      }
+
+      function openExamGateWithConfig(config) {
+        if ((!config.questions || config.questions.length === 0) && !config.uploadedPaper) {
+          showToast('No Questions or File', 'Add questions or upload a question file before launching.', 'error');
+          return;
+        }
+        examSession.config = config;
+        testBuilderPanel.classList.add('hidden');
+        testExamRunnerPanel.classList.remove('hidden');
+        examPermissionGate.classList.remove('hidden');
+        activeExamContainer.classList.add('hidden');
+        examSubmittedCard.classList.add('hidden');
+
+        document.getElementById('gate-mode-badge').textContent = formatDeliveryModeLabel(config.deliveryMode);
+        document.getElementById('gate-test-title').textContent = config.title;
+        document.getElementById('gate-schedule-meta').textContent = `${config.year} • ${config.semester} • ${config.sections} • Date: ${config.testDate}`;
+        document.getElementById('gate-duration-label').textContent = String(config.durationMinutes);
+        document.getElementById('gate-marks-label').textContent = formatMarks(config.totalMarks);
+
+        document.getElementById('gate-rules-list').innerHTML = `
+          <div class="p-3 rounded-lg bg-[#FFFDF5] border border-amber-300"><strong class="text-[#12286C]">Timer:</strong> ${config.permissions.autoSubmit ? `Auto-submits after ${config.durationMinutes} min(s)` : 'Manual submit'}</div>
+          <div class="p-3 rounded-lg bg-[#FFFDF5] border border-amber-300"><strong class="text-[#12286C]">Tab Switch:</strong> ${config.permissions.blockTabSwitch ? 'Strictly prohibited' : 'Standard'}</div>
+          <div class="p-3 rounded-lg bg-[#FFFDF5] border border-amber-300"><strong class="text-[#12286C]">Assessment Format:</strong> ${escapeHtml(formatDeliveryModeLabel(config.deliveryMode))}</div>
+          <div class="p-3 rounded-lg bg-[#FFFDF5] border border-amber-300"><strong class="text-[#12286C]">Copy/Paste:</strong> ${config.permissions.blockCopy ? 'Disabled' : 'Enabled'}</div>
+        `;
+      }
+
+      document.getElementById('switch-to-exam-preview-btn').addEventListener('click', () => {
+        openExamGateWithConfig(getCurrentBuilderTestConfig());
+      });
+
+      document.getElementById('back-to-builder-from-gate').addEventListener('click', () => {
+        testExamRunnerPanel.classList.add('hidden');
+        testBuilderPanel.classList.remove('hidden');
+      });
+
+      function formatCountdown(secs) {
+        const m = Math.floor(secs / 60);
+        const s = secs % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function areRequiredQuestionsAnswered() {
+        const list = examSession.renderedQuestions || [];
+        for (let idx = 0; idx < list.length; idx++) {
+          const q = list[idx];
+          if (!q.required) continue;
+          if (q.options && q.options.length > 0) {
+            const checked = document.querySelectorAll(`[name="exam-ans-${idx}"]:checked`).length;
+            if (checked === 0) return idx + 1;
+          } else {
+            const inp = document.querySelector(`[data-exam-text="${idx}"]`);
+            if (!inp || !inp.value.trim()) return idx + 1;
+          }
+        }
+        return 0;
+      }
+
+      function finalizeAndCloseExam(reasonTitle, reasonDetail) {
+        if (!examSession.active) return;
+        examSession.active = false;
+        clearInterval(examSession.timerId);
+        examSession.timerId = null;
+
+        let autoScore = 0, gradableMarks = 0;
+        (examSession.renderedQuestions || []).forEach((q, idx) => {
+          if (q.options && q.options.length > 0) {
+            gradableMarks += Number(q.marks) || 0;
+            const selected = Array.from(document.querySelectorAll(`[name="exam-ans-${idx}"]:checked`)).map((el) => parseInt(el.value, 10));
+            const correct = q.options.map((o, i) => (o.isCorrect ? i : -1)).filter((i) => i !== -1);
+            if (selected.length === correct.length && selected.every((v) => correct.includes(v))) {
+              autoScore += Number(q.marks) || 0;
+            }
+          }
+        });
+
+        const scoreLabel = gradableMarks > 0
+          ? `${formatMarks(autoScore)} / ${formatMarks(gradableMarks)} Marks`
+          : `Submitted (${formatMarks(examSession.config.totalMarks)} Marks)`;
+
+        testSubmissions.unshift({
+          id: 'sub-' + Date.now(),
+          reg: examSession.candidateReg,
+          name: examSession.candidateName,
+          testTitle: examSession.config.title,
+          modeLabel: formatDeliveryModeLabel(examSession.config.deliveryMode),
+          scoreLabel,
+          answerFileData: examSession.answerFileData || '',
+          answerFileName: examSession.answerFileName || '',
+          writtenSummary: studentWrittenSummary.value.trim(),
+        });
+        saveStore(KEYS.SUBMISSIONS, testSubmissions);
+        renderTestSubmissionsLedger();
+
+        activeExamContainer.classList.add('hidden');
+        examSubmittedCard.classList.remove('hidden');
+        document.getElementById('submission-reason-title').textContent = reasonTitle;
+        document.getElementById('submission-summary-text').textContent =
+          `${examSession.candidateReg} (${examSession.candidateName}) • ${reasonDetail} • Tab Switches: ${examSession.tabSwitches}`;
+        document.getElementById('submission-score-box').textContent =
+          gradableMarks > 0
+            ? `Objective Score: ${formatMarks(autoScore)} / ${formatMarks(gradableMarks)} Marks`
+            : `Assessment & solution recorded (${formatMarks(examSession.config.totalMarks)} Total Marks).`;
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden || !examSession.active || !examSession.config || !examSession.config.permissions.blockTabSwitch) return;
+        examSession.tabSwitches += 1;
+        document.getElementById('tab-switch-counter').textContent = String(examSession.tabSwitches);
+        const policy = examSession.config.permissions.violationPolicy || 'immediate-submit';
+        if (policy === 'immediate-submit' || examSession.tabSwitches >= 2) {
+          finalizeAndCloseExam('Auto-Submitted (Tab Switch Prohibited)', 'Assessment closed automatically due to tab switching.');
+        } else {
+          showToast('Tab Switch Warning', 'Tab switching is prohibited. Another switch will auto-submit.', 'error');
+        }
+      });
+
+      document.getElementById('start-proctored-exam-btn').addEventListener('click', () => {
+        const cfg = examSession.config;
+        if (!cfg.permissions.staffAuthorized) {
+          showToast('Staff Permission Required', 'Enable "Staff Launch Permission Approved" first.', 'error');
+          return;
+        }
+        const reg = document.getElementById('candidate-reg-input').value.trim().toUpperCase();
+        const name = document.getElementById('candidate-name-input').value.trim();
+        if (!reg || !name) {
+          showToast('Student Info Required', 'Enter Register Number and Student Name.', 'error');
+          return;
+        }
+
+        examSession.active = true;
+        examSession.candidateReg = reg;
+        examSession.candidateName = name;
+        examSession.tabSwitches = 0;
+        examSession.secondsLeft = cfg.durationMinutes * 60;
+        examSession.answerFileData = '';
+        examSession.answerFileName = '';
+        studentAnswerFileUpload.value = '';
+        studentAnswerFileStatus.textContent = 'No solution file attached yet.';
+        studentWrittenSummary.value = '';
+
+        examPermissionGate.classList.add('hidden');
+        examSubmittedCard.classList.add('hidden');
+        activeExamContainer.classList.remove('hidden');
+
+        document.getElementById('live-exam-header-title').textContent = `${cfg.title} (${cfg.year} • ${cfg.semester} • ${cfg.sections})`;
+        document.getElementById('live-candidate-badge').textContent = `${reg} • ${name}`;
+        document.getElementById('tab-switch-counter').textContent = '0';
+        document.getElementById('exam-countdown-display').textContent = formatCountdown(examSession.secondsLeft);
+
+        // Configure downloadable paper box if applicable
+        const showDownloadBox = cfg.uploadedPaper && (cfg.deliveryMode === 'downloadable-file' || cfg.deliveryMode === 'hybrid-both');
+        if (showDownloadBox) {
+          studentDownloadPaperBox.classList.remove('hidden');
+          document.getElementById('student-paper-filename').textContent = cfg.uploadedPaper.name;
+          const dlBtn = document.getElementById('student-paper-download-btn');
+          dlBtn.href = cfg.uploadedPaper.dataUrl;
+          dlBtn.download = cfg.uploadedPaper.name;
+          document.getElementById('student-paper-instructions').textContent =
+            cfg.assignmentInstructions || 'Download the question paper file above, complete your answers, and upload your solution file or type your response below before submitting.';
+
+          const imgBox = document.getElementById('student-paper-image-preview');
+          const imgTag = document.getElementById('student-paper-img-tag');
+          if (String(cfg.uploadedPaper.mime || '').startsWith('image/')) {
+            imgTag.src = cfg.uploadedPaper.dataUrl;
+            imgBox.classList.remove('hidden');
+          } else {
+            imgTag.src = '';
+            imgBox.classList.add('hidden');
+          }
+        } else {
+          studentDownloadPaperBox.classList.add('hidden');
+        }
+
+        // Configure interactive question-by-question list if applicable
+        const qList = document.getElementById('live-exam-questions-list');
+        qList.innerHTML = '';
+        const showInteractiveQuestions = cfg.deliveryMode !== 'downloadable-file' && cfg.questions && cfg.questions.length > 0;
+
+        if (showInteractiveQuestions) {
+          const ordered = cfg.questions.map((q) => ({ ...q }));
+          if (cfg.permissions.shuffleQuestions) {
+            for (let i = ordered.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [ordered[i], ordered[j]] = [ordered[j], ordered[i]];
+            }
+          }
+          examSession.renderedQuestions = ordered;
+
+          ordered.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'q-card rounded-xl p-5 space-y-3';
+
+            let inputHtml = '';
+            if (q.options && q.options.length > 0) {
+              const type = q.format === 'Checkboxes' ? 'checkbox' : 'radio';
+              inputHtml = `<div class="space-y-2">${q.options.map((opt, oIdx) => `
+                <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-[#FFFDF5] border border-amber-300/80 cursor-pointer text-xs sm:text-sm">
+                  <input type="${type}" name="exam-ans-${idx}" value="${oIdx}" class="accent-[#12286C] w-4 h-4" />
+                  <span class="font-medium text-slate-800">${escapeHtml(opt.text)}</span>
+                </label>
+              `).join('')}</div>`;
+            } else if (q.format === 'Coding Type' || q.format === 'Sentence Type') {
+              inputHtml = `<textarea data-exam-text="${idx}" rows="${q.format === 'Coding Type' ? 5 : 3}" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-mono text-slate-800"></textarea>`;
+            } else {
+              inputHtml = `<input type="text" data-exam-text="${idx}" class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-medium text-slate-800" />`;
+            }
+
+            const imgHtml = q.imageData
+              ? `<div class="p-2 rounded-lg bg-[#FFFDF5] border border-amber-300 inline-block"><img src="${q.imageData}" alt="Question Image" class="max-h-52 rounded object-contain" /></div>`
+              : '';
+
+            card.innerHTML = `
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-xs font-extrabold text-[#12286C]">Q${idx + 1} • ${escapeHtml(q.format)} • ${q.required ? 'Required' : 'Optional'}</span>
+                  <p class="text-sm sm:text-base font-bold text-slate-800 mt-1 whitespace-pre-line">${escapeHtml(q.prompt)}</p>
+                </div>
+                <span class="w-24 h-9 rounded-lg bg-[#12286C] text-[#F8BE14] font-display text-xs font-extrabold flex items-center justify-center shrink-0">
+                  ${formatMarks(q.marks)} Marks
+                </span>
+              </div>
+              ${imgHtml}
+              ${inputHtml}
+            `;
+            qList.appendChild(card);
+          });
+        } else {
+          examSession.renderedQuestions = [];
+        }
+
+        qList.oncopy = cfg.permissions.blockCopy ? (e) => e.preventDefault() : null;
+        qList.onpaste = cfg.permissions.blockCopy ? (e) => e.preventDefault() : null;
+
+        clearInterval(examSession.timerId);
+        examSession.timerId = setInterval(() => {
+          examSession.secondsLeft -= 1;
+          document.getElementById('exam-countdown-display').textContent = formatCountdown(Math.max(0, examSession.secondsLeft));
+          if (examSession.secondsLeft <= 0 && cfg.permissions.autoSubmit) {
+            finalizeAndCloseExam('Time Expired • Auto-Submitted', `Assessment closed automatically after ${cfg.durationMinutes} minute(s).`);
+          }
+        }, 1000);
+      });
+
+      document.getElementById('manual-submit-exam-btn').addEventListener('click', () => {
+        const cfg = examSession.config;
+        if (cfg.deliveryMode === 'downloadable-file' && !examSession.answerFileData && !studentWrittenSummary.value.trim()) {
+          showToast('Solution Required', 'Upload your completed answer file or enter written answers before submitting.', 'error');
+          return;
+        }
+        const missingQ = areRequiredQuestionsAnswered();
+        if (missingQ > 0) {
+          showToast('Required Question Unanswered', `Question ${missingQ} is marked Required and cannot be skipped.`, 'error');
+          return;
+        }
+        finalizeAndCloseExam('Assessment Submitted', 'Submitted before time expired.');
+      });
+
+      document.getElementById('exit-submitted-exam-btn').addEventListener('click', () => {
+        testExamRunnerPanel.classList.add('hidden');
+        testBuilderPanel.classList.remove('hidden');
+      });
+
+      // 10. INTERVIEW QUESTIONS MODULE
+      const standaloneIvForm = document.getElementById('independent-interview-form');
+      const standaloneIvList = document.getElementById('standalone-iv-list');
+      const emptyStandaloneIv = document.getElementById('empty-standalone-iv');
+      const searchIvBank = document.getElementById('search-iv-bank');
+
+      function renderStandaloneInterviews() {
+        syncDashboardCounts();
+        const filter = searchIvBank.value.trim().toLowerCase();
+        const list = independentInterviews.filter(
+          (i) => !filter || i.question.toLowerCase().includes(filter) || i.category.toLowerCase().includes(filter) || i.howToAnswer.toLowerCase().includes(filter)
+        );
+        standaloneIvList.innerHTML = '';
+        if (list.length === 0) {
+          emptyStandaloneIv.classList.remove('hidden');
+          return;
+        }
+        emptyStandaloneIv.classList.add('hidden');
+
+        list.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-white border border-amber-400/85 shadow-xs flex flex-col sm:flex-row sm:items-start justify-between gap-3';
+          card.innerHTML = `
+            <div class="space-y-1.5 flex-1">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-[#FEF3C7] border border-amber-400 text-[#12286C] text-[11px] font-extrabold">${escapeHtml(item.category)}</span>
+              <h4 class="font-display text-sm sm:text-base font-extrabold text-[#12286C]">${idx + 1}. ${escapeHtml(item.question)}</h4>
+              <p class="text-xs sm:text-sm text-slate-700 whitespace-pre-line"><strong class="text-[#12286C]">How to Answer:</strong> ${escapeHtml(item.howToAnswer)}</p>
+            </div>
+            <button type="button" data-del-iv="${escapeHtml(item.id)}" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-[#12286C] border border-amber-400 text-xs font-bold shrink-0 cursor-pointer">
+              Delete
+            </button>
+          `;
+          standaloneIvList.appendChild(card);
+        });
+
+        standaloneIvList.querySelectorAll('[data-del-iv]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-iv');
+            const found = independentInterviews.find((x) => x.id === id);
+            requestOneStepDelete(found ? found.question : 'Interview Question', () => {
+              independentInterviews = independentInterviews.filter((x) => x.id !== id);
+              saveStore(KEYS.INTERVIEWS, independentInterviews);
+              renderStandaloneInterviews();
+            });
+          });
+        });
+      }
+
+      standaloneIvForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const category = document.getElementById('iv-topic-input').value.trim();
+        const question = document.getElementById('iv-standalone-q').value.trim();
+        const howToAnswer = document.getElementById('iv-standalone-answer').value.trim();
+        if (!category || !question || !howToAnswer) {
+          showToast('Fields Required', 'Enter Category, Interview Question, and How to Answer.', 'error');
+          return;
+        }
+        independentInterviews.unshift({ id: 'iv-' + Date.now(), category, question, howToAnswer });
+        saveStore(KEYS.INTERVIEWS, independentInterviews);
+        standaloneIvForm.reset();
+        renderStandaloneInterviews();
+        showToast('Saved', `Added question under "${category}".`, 'success');
+      });
+      searchIvBank.addEventListener('input', renderStandaloneInterviews);
+
+      // 11. COMPANY DETAILS MODULE
+      const standaloneCompForm = document.getElementById('independent-company-form');
+      const standaloneCompList = document.getElementById('standalone-comp-list');
+      const emptyStandaloneComp = document.getElementById('empty-standalone-comp');
+
+      function updateCompanyAnalytics() {
+        const hwEl = document.getElementById('comp-hw-count');
+        const swEl = document.getElementById('comp-sw-count');
+        const avgEl = document.getElementById('comp-avg-cgpa');
+        const zeroEl = document.getElementById('comp-zero-arrear-count');
+
+        const hwCount = independentCompanies.filter((c) => /hardware/i.test(String(c.companyType || ''))).length;
+        const swCount = independentCompanies.filter((c) => /software/i.test(String(c.companyType || ''))).length;
+        hwEl.textContent = String(hwCount);
+        swEl.textContent = String(swCount);
+
+        if (independentCompanies.length === 0) {
+          avgEl.textContent = '0.00';
+          zeroEl.textContent = '0';
+          return;
+        }
+        const sumCgpa = independentCompanies.reduce((acc, c) => acc + (Number(c.minCgpa) || 0), 0);
+        const zeroArrear = independentCompanies.filter((c) => /0|no|zero/i.test(String(c.arrears || ''))).length;
+        avgEl.textContent = (sumCgpa / independentCompanies.length).toFixed(2);
+        zeroEl.textContent = String(zeroArrear);
+      }
+
+      function renderStandaloneCompanies() {
+        syncDashboardCounts();
+        updateCompanyAnalytics();
+        standaloneCompList.innerHTML = '';
+        if (independentCompanies.length === 0) {
+          emptyStandaloneComp.classList.remove('hidden');
+          return;
+        }
+        emptyStandaloneComp.classList.add('hidden');
+
+        independentCompanies.forEach((c) => {
+          const card = document.createElement('div');
+          card.className = 'company-inserted-card rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4';
+          card.innerHTML = `
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3 border-b border-amber-200 pb-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="inline-block px-2 py-0.5 rounded bg-[#12286C] text-[#F8BE14] text-[10px] font-extrabold uppercase">
+                      ${escapeHtml(c.companyType || 'Hardware Based')}
+                    </span>
+                    <span class="inline-block px-2 py-0.5 rounded bg-[#FEF3C7] border border-amber-400 text-[#12286C] text-[10px] font-extrabold uppercase">
+                      ${escapeHtml(c.sector || 'Industry')}
+                    </span>
+                  </div>
+                  <h4 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">${escapeHtml(c.name)}</h4>
+                  <div class="text-xs font-bold text-slate-700 mt-0.5">${escapeHtml(c.role)} • Drive Date: ${escapeHtml(c.date)}</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Location: <strong>${escapeHtml(c.location || 'TBD')}</strong></div>
+                </div>
+                <span class="px-3 py-1.5 rounded-lg bg-[#12286C] text-[#F8BE14] font-display text-xs sm:text-sm font-extrabold shrink-0">
+                  ${escapeHtml(c.ctc)}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-3 rounded-lg bg-[#FFFBEB] border border-amber-300/90 text-xs">
+                <div><span class="text-slate-500 block text-[10px] font-bold uppercase">Min CGPA</span><strong class="text-[#12286C] text-sm">${Number(c.minCgpa).toFixed(2)}</strong></div>
+                <div><span class="text-slate-500 block text-[10px] font-bold uppercase">Batches</span><strong class="text-[#12286C]">${escapeHtml(c.batches)}</strong></div>
+                <div><span class="text-slate-500 block text-[10px] font-bold uppercase">Arrears Rule</span><strong class="text-[#12286C]">${escapeHtml(c.arrears)}</strong></div>
+              </div>
+
+              <div class="space-y-1.5 text-xs text-slate-700">
+                <div><strong class="text-[#12286C]">Selection Rounds:</strong> ${escapeHtml(c.rounds || 'Standard Drive Rounds')}</div>
+                <div><strong class="text-[#12286C]">Service / Bond:</strong> ${escapeHtml(c.bond || 'Not Specified')}</div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed pt-1 whitespace-pre-line">${escapeHtml(c.desc)}</p>
+            </div>
+
+            <div class="pt-3 border-t border-amber-200 flex justify-end">
+              <button type="button" data-del-comp="${escapeHtml(c.id)}" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-[#12286C] border border-amber-400 text-xs font-bold cursor-pointer">
+                Delete
+              </button>
+            </div>
+          `;
+          standaloneCompList.appendChild(card);
+        });
+
+        standaloneCompList.querySelectorAll('[data-del-comp]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-comp');
+            const found = independentCompanies.find((x) => x.id === id);
+            requestOneStepDelete(found ? found.name : 'Company Profile', () => {
+              independentCompanies = independentCompanies.filter((x) => x.id !== id);
+              saveStore(KEYS.COMPANIES, independentCompanies);
+              renderStandaloneCompanies();
+            });
+          });
+        });
+      }
+
+      standaloneCompForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('comp-name').value.trim();
+        const companyType = document.getElementById('comp-type').value;
+        const sector = document.getElementById('comp-sector').value.trim();
+        const role = document.getElementById('comp-role').value.trim();
+        const ctc = document.getElementById('comp-ctc').value.trim();
+        const date = document.getElementById('comp-date').value;
+        const location = document.getElementById('comp-location').value.trim();
+        const minCgpa = parseFloat(document.getElementById('comp-min-cgpa').value);
+        const batches = document.getElementById('comp-batches').value.trim();
+        const arrears = document.getElementById('comp-arrears').value.trim();
+        const rounds = document.getElementById('comp-rounds').value.trim();
+        const bond = document.getElementById('comp-bond').value.trim();
+        const desc = document.getElementById('comp-desc').value.trim();
+
+        if (!name || !companyType || !sector || !role || !ctc || !date || !location || Number.isNaN(minCgpa) || !batches || !arrears || !rounds || !desc) {
+          showToast('Fields Required', 'Fill all required company, type, eligibility, and selection round fields.', 'error');
+          return;
+        }
+        independentCompanies.unshift({
+          id: 'comp-' + Date.now(),
+          name,
+          companyType,
+          sector,
+          role,
+          ctc,
+          date,
+          location,
+          minCgpa,
+          batches,
+          arrears,
+          rounds,
+          bond,
+          desc,
+        });
+        saveStore(KEYS.COMPANIES, independentCompanies);
+        standaloneCompForm.reset();
+        renderStandaloneCompanies();
+        showToast('Company Added', `${name} (${companyType}) added.`, 'success');
+      });
+
+      // 12. PLACEMENT OFFERS MODULE
+      const standaloneOfferForm = document.getElementById('independent-offer-form');
+      const standaloneOffersTbody = document.getElementById('standalone-offers-tbody');
+      const emptyStandaloneOffers = document.getElementById('empty-standalone-offers');
+
+      function renderStandaloneOffers() {
+        syncDashboardCounts();
+        standaloneOffersTbody.innerHTML = '';
+        if (independentOffers.length === 0) {
+          emptyStandaloneOffers.classList.remove('hidden');
+          return;
+        }
+        emptyStandaloneOffers.classList.add('hidden');
+
+        independentOffers.forEach((off) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-[#FFFBEB]/90';
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-display font-extrabold text-[#12286C]">${escapeHtml(off.reg)}</td>
+            <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtml(off.student)}</td>
+            <td class="py-3 px-4 font-medium text-slate-700">${escapeHtml(off.batch)}</td>
+            <td class="py-3 px-4 font-bold text-[#12286C]">${escapeHtml(off.company)}</td>
+            <td class="py-3 px-4 text-slate-700">${escapeHtml(off.type)}</td>
+            <td class="py-3 px-4 font-display font-extrabold text-[#12286C]">${escapeHtml(off.pkg)}</td>
+            <td class="py-3 px-4 text-slate-700">${escapeHtml(off.status || 'Issued')}</td>
+            <td class="py-3 px-4 text-right">
+              <button type="button" data-del-off="${escapeHtml(off.id)}" class="px-3 py-1 rounded bg-white border border-amber-400 text-[#12286C] text-xs font-bold cursor-pointer">
+                Delete
+              </button>
+            </td>
+          `;
+          standaloneOffersTbody.appendChild(tr);
+        });
+
+        standaloneOffersTbody.querySelectorAll('[data-del-off]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-off');
+            const found = independentOffers.find((x) => x.id === id);
+            requestOneStepDelete(found ? `${found.student} (${found.company})` : 'Offer Record', () => {
+              independentOffers = independentOffers.filter((x) => x.id !== id);
+              saveStore(KEYS.OFFERS, independentOffers);
+              renderStandaloneOffers();
+            });
+          });
+        });
+      }
+
+      standaloneOfferForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const reg = document.getElementById('off-reg').value.trim().toUpperCase();
+        const student = document.getElementById('off-student').value.trim();
+        const company = document.getElementById('off-company').value.trim();
+        const pkg = document.getElementById('off-package').value.trim();
+        const type = document.getElementById('off-type').value.trim();
+        const batch = document.getElementById('off-batch').value.trim();
+        const status = document.getElementById('off-status').value.trim();
+        if (!reg || !student || !company || !pkg || !type || !batch) {
+          showToast('Fields Required', 'Enter Register No., Student Name, Company, Batch, Offer Type, and Package.', 'error');
+          return;
+        }
+        independentOffers.unshift({ id: 'off-' + Date.now(), reg, student, company, pkg, type, batch, status });
+        saveStore(KEYS.OFFERS, independentOffers);
+        standaloneOfferForm.reset();
+        renderStandaloneOffers();
+        showToast('Offer Added', `Recorded ${company} offer for ${reg}.`, 'success');
+      });
+
+      // INIT
+      syncQuestionComposerFormat();
+      renderUploadedPaperState();
+      renderFramedQuestionsStream();
+      renderSavedTestsList();
+      renderTestSubmissionsLedger();
+      renderBulletins();
+      renderStandaloneInterviews();
+      renderStandaloneCompanies();
+      renderStandaloneOffers();
+      syncDashboardCounts();
+    });
+  </script>
+</body>
+</html>
