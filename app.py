@@ -114,11 +114,12 @@ def login_api():
 @app.route("/api/logout", methods=["POST"])
 def logout_api():
     # Remove user data from the session
-    logged_out_user = session.pop("user", None)
-    print("USER LOGGED OUT:", logged_out_user["userId"] if logged_out_user else "Guest")
+    # logged_out_user = session.pop("user", None)
+    # print("USER LOGGED OUT:", logged_out_user["userId"] if logged_out_user else "Guest")
 
-    # Tell JavaScript to navigate back to the home login URL
-    return jsonify({"success": True, "redirectUrl": url_for("login_page")})
+    # # Tell JavaScript to navigate back to the home login URL
+    # return jsonify({"success": True, "redirectUrl": url_for("login_page")})
+    return render_template("LOGIN.html")
 
 
 # Route 5: Role-Specific Dashboard URL (e.g., /dashboard/student)
