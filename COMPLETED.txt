@@ -1,2 +1,3 @@
 Login profile
 CGPA and SGPA Entry
+STAFF_1(STUDENT DETAILS)
