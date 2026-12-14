@@ -36,6 +36,23 @@
   </script>
 
   <style>
+    /* Loading Spinner inside Submit Button */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #F8BE14;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
     /* Cursor specular sheen coordinates */
     :root {
       --sheen-x: 50%;
@@ -290,6 +307,8 @@
           <!-- Error / Status Alert Box -->
           <div id="alertBox" class="hidden mb-4 p-3 rounded-xl text-xs font-medium border"></div>
 
+          <div id="recoveryMessage" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800"></div>
+          <br id="bbr" class="hidden">
           <!-- Login Form -->
           <form id="loginForm" class="space-y-4" novalidate>
             <!-- User ID Input -->
@@ -323,20 +342,25 @@
                   required
                 />
                 <button type="button" id="togglePasswordBtn" class="absolute inset-y-0 right-0 pr-3.5 text-xs font-bold text-slate-500 hover:text-[#09193A] cursor-pointer">
-                  Show
+                  <svg id="eyeOpen" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg id="eyeClosed" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+                  </svg>
                 </button>
               </div>
             </div>
 
-            <!-- Submit Button -->
-            <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#162E7A] to-[#09193A] hover:from-[#1E3A8A] hover:to-[#0D2159] text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+            <!-- Submit Button with Loading Spinner -->
+            <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#162E7A] to-[#09193A] hover:from-[#1E3A8A] hover:to-[#0D2159] text-white font-display font-bold text-sm shadow-lg inline-flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
               <span id="loginBtnLabel">Sign In to Student Portal</span>
-              <span class="text-[#F8BE14]">→</span>
+              <span id="loginSpinner" class="spinner hidden"></span>
+              <span id="loginBtnArrow" class="text-[#F8BE14]">→</span>
             </button>
           </form>
         </div>
 
-        
         <!-- =====================================================
              SECTION 3: LOGGED-IN DASHBOARD VIEW
              ===================================================== -->
@@ -411,19 +435,20 @@
        ========================================================= -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      
       // 1. Role-specific input labels and button text
       const roleSettings = {
-        student:   { label: 'Register Number / Roll No.', placeholder: 'e.g., 23EC045 or student@smvec.ac.in', btn: 'Sign In to Student Portal' },
-        faculty:   { label: 'Faculty ID / Official Email', placeholder: 'e.g., FAC-ECE-108 or faculty@smvec.ac.in', btn: 'Sign In to Faculty Portal' },
-        placement: { label: 'Coordinator ID / Email', placeholder: 'e.g., PLC-ECE-02 or placement@smvec.ac.in', btn: 'Sign In to Placement Portal' },
-        hod:       { label: 'HOD Official ID / Email', placeholder: 'e.g., HOD-ECE or hod.ece@smvec.ac.in', btn: 'Sign In to HOD Portal' },
-        admin:     { label: 'Administrator ID / Email', placeholder: 'e.g., ADMIN-ECE or admin@smvec.ac.in', btn: 'Sign In to Admin Portal' }
+        Student:              { label: 'Register Number / Roll No.', placeholder: 'e.g., 23EC045 or student@smvec.ac.in', btn: 'Sign In to Student Portal' },
+        Faculty:              { label: 'Faculty ID / Official Email', placeholder: 'e.g., FAC-ECE-108 or faculty@smvec.ac.in', btn: 'Sign In to Faculty Portal' },
+        Placement_Cordinator: { label: 'Coordinator ID / Email', placeholder: 'e.g., PLC-ECE-02 or placement@smvec.ac.in', btn: 'Sign In to Placement Portal' },
+        HOD:                  { label: 'HOD Official ID / Email', placeholder: 'e.g., HOD-ECE or hod.ece@smvec.ac.in', btn: 'Sign In to HOD Portal' },
+        Admin:                { label: 'Administrator ID / Email', placeholder: 'e.g., ADMIN-ECE or admin@smvec.ac.in', btn: 'Sign In to Admin Portal' }
       };
 
-      // Track the currently selected role tab
-      let activeRole = 'student';
+      // Track the currently selected role tab (matches keys in roleSettings)
+      let activeRole = 'Student';
 
-      // Grab HTML elements using clean, readable IDs
+      // Grab HTML elements
       const loginCard = document.getElementById('loginCard');
       const cursorGlow = document.getElementById('cursorGlow');
       const parallaxLayers = document.querySelectorAll('.parallax-layer');
@@ -432,12 +457,18 @@
       const userIdInput = document.getElementById('userIdInput');
       const passwordInput = document.getElementById('passwordInput');
       const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const eyeOpen = document.getElementById('eyeOpen');
+      const eyeClosed = document.getElementById('eyeClosed');
       const alertBox = document.getElementById('alertBox');
+
+      // Submit button & spinner elements
+      const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+      const loginSpinner = document.getElementById('loginSpinner');
       const loginBtnLabel = document.getElementById('loginBtnLabel');
+      const loginBtnArrow = document.getElementById('loginBtnArrow');
 
       // Views
       const loginView = document.getElementById('loginView');
-      const recoveryView = document.getElementById('recoveryView');
       const dashboardView = document.getElementById('dashboardView');
 
       // 2. Subtle, executive 3D mouse-tilt on desktop
@@ -607,7 +638,6 @@
         ctx.clearRect(0, 0, width, height);
 
         if (width >= 768) {
-          // Left Sunlit Golden-Cream Space: Royal-Navy & Amber 3D Crystal Prism
           drawPolyhedron(
             prismShape,
             {
@@ -627,7 +657,6 @@
             timestamp
           );
 
-          // Lower-Right Deep Royal-Navy Wedge: Golden-Amber & Ice-Blue 3D Crystal Prism
           drawPolyhedron(
             prismShape,
             {
@@ -647,7 +676,6 @@
             timestamp
           );
 
-          // Upper-Right Accent Octahedron near Diagonal Beam
           drawPolyhedron(
             octaShape,
             {
@@ -701,9 +729,10 @@
 
       // 6. Toggle password visibility (Show / Hide)
       togglePasswordBtn.addEventListener('click', () => {
-        const isHidden = passwordInput.type === 'password';
-        passwordInput.type = isHidden ? 'text' : 'password';
-        togglePasswordBtn.textContent = isHidden ? 'Hide' : 'Show';
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        eyeOpen.classList.toggle('hidden', isPassword);
+        eyeClosed.classList.toggle('hidden', !isPassword);
       });
 
       // 7. Handle Login Form submission -> Send data to Flask /api/login
@@ -714,10 +743,19 @@
         const userId = userIdInput.value.trim();
         const password = passwordInput.value.trim();
 
-        // Update button text while waiting for Flask response
-        loginBtnLabel.textContent = 'Authenticating...';
+        let pattern = /^\d{2}uec\d{3}$/;
+        var checkFlag = 0;
+        console.log(checkFlag);
+        if(!pattern.test(userId) && activeRole=="Student"){
+          checkFlag=1;
+        }
+        
 
-        try {
+
+       
+
+        if(!checkFlag){
+          try {
           const response = await fetch('/api/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -725,7 +763,6 @@
           });
 
           const result = await response.json();
-          loginBtnLabel.textContent = roleSettings[activeRole].btn;
 
           // If Flask returns a validation error, display it
           if (!response.ok || !result.success) {
@@ -742,53 +779,54 @@
           loginView.classList.add('hidden');
           dashboardView.classList.remove('hidden');
         } catch (error) {
-          loginBtnLabel.textContent = roleSettings[activeRole].btn;
           showAlert('Cannot connect to Flask server. Make sure app.py is running.');
+        } finally {
+          // Always restore button state once the request finishes
         }
+
+          loginSubmitBtn.disabled = false;
+          loginSpinner.classList.add('hidden');
+          loginBtnArrow.classList.remove('hidden');
+          loginBtnLabel.textContent = roleSettings[activeRole].btn;
+
+           // Show spinner, update text, hide arrow, and disable button
+        loginSubmitBtn.disabled = true;
+        loginSpinner.classList.remove('hidden');
+        loginBtnArrow.classList.add('hidden');
+        loginBtnLabel.textContent = 'Authenticating ';
+        }
+        else{
+            recoveryMessage.className = 'mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700';
+            recoveryMessage.textContent = 'Please Enter a Valid Register Number Eg: 24UEC199.';
+            recoveryMessage.classList.remove('hidden');
+            bbr.classList.remove('hidden');
+            return;
+        }
+        
       });
 
       // 8. Handle Sign Out -> Clear Flask session via /api/logout
-      document.getElementById('logoutBtn').addEventListener('click', async () => {
+      document.getElementById('logoutBtn')?.addEventListener('click', async () => {
         await fetch('/api/logout', { method: 'POST' });
-        window.history.pushState({}, '', '/');
+        // window.history.pushState({}, '', '/');
 
         // Reset password and return to Login View
         passwordInput.value = '';
+        userIdInput.value='';
         dashboardView.classList.add('hidden');
         loginView.classList.remove('hidden');
+        loginSubmitBtn.disabled = false;
+        loginSpinner.classList.add('hidden');
+        loginBtnArrow.classList.remove('hidden');
+        loginBtnLabel.textContent = roleSettings[activeRole].btn;
+        recoveryMessage.classList.add('hidden');
+        bbr.classList.add('hidden');
+
       });
 
-      document.getElementById('openRecoveryBtn').addEventListener('click', async () => {
+      // 9. Handle Forgot Password navigation
+      document.getElementById('openRecoveryBtn')?.addEventListener('click', () => {
         window.location.href = '/api/recover';
-      });
-
-      // 9. Switch between Login View and Forgot Password View
-      // document.getElementById('openRecoveryBtn').addEventListener('click', () => {
-      //   loginView.classList.add('hidden');
-      //   recoveryView.classList.remove('hidden');
-      //   document.getElementById('recoveryMessage').classList.add('hidden');
-      // });
-
-      document.getElementById('backToLoginBtn').addEventListener('click', () => {
-        recoveryView.classList.add('hidden');
-        loginView.classList.remove('hidden');
-      });
-
-      // 10. Handle Password Recovery Form -> Send data to Flask /api/recover
-      document.getElementById('recoveryForm').addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const recoveryId = document.getElementById('recoveryInput').value.trim();
-        const recoveryMessage = document.getElementById('recoveryMessage');
-
-        const response = await fetch('/api/recover', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ role: activeRole, recoveryId: recoveryId })
-        });
-
-        const result = await response.json();
-        recoveryMessage.textContent = result.message;
-        recoveryMessage.classList.remove('hidden');
       });
     });
   </script>
