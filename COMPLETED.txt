@@ -1,6 +1,4 @@
-Login profile
-<<<<<<< HEAD
-=======
+Login profile (updated with the offline working for local host)
 CGPA and SGPA Entry
 STAFF_1(STUDENT DETAILS)
->>>>>>> e2eb4a327361511b9de90339057a988088599b91
+
