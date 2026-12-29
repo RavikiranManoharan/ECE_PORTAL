@@ -6,10 +6,31 @@
   <title>SMVEC ECE | Student Career Development Portal — Login</title>
 
   <style>
+<<<<<<< HEAD
     /* =========================================================
        100% OFFLINE LOCAL FONT STACKS & CSS RESET
        (Replaces Google Fonts & Tailwind CSS CDN)
        ========================================================= */
+=======
+    /* Loading Spinner inside Submit Button */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #F8BE14;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Cursor specular sheen coordinates */
+>>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
     :root {
       --sheen-x: 50%;
       --sheen-y: 50%;
@@ -517,6 +538,8 @@
           <!-- Error / Status Alert Box -->
           <div id="alertBox" class="hidden mb-4 p-3 rounded-xl text-xs font-medium border"></div>
 
+          <div id="recoveryMessage" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800"></div>
+          <br id="bbr" class="hidden">
           <!-- Login Form -->
           <form id="loginForm" class="space-y-4" novalidate>
             <!-- User ID Input -->
@@ -549,6 +572,7 @@
                   class="input-field w-full pl-4 pr-12 py-3 rounded-xl bg-white border border-slate-200 text-sm font-medium focus:outline-none transition"
                   required
                 />
+<<<<<<< HEAD
                 <button type="button" id="togglePasswordBtn" aria-label="Show password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-[#09193A] cursor-pointer">
                   <!-- Eye Open SVG (shown when password is hidden) -->
                   <svg id="eyeOpenIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -561,20 +585,32 @@
                     <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
                     <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
                     <line x1="1" y1="1" x2="23" y2="23" />
+=======
+                <button type="button" id="togglePasswordBtn" class="absolute inset-y-0 right-0 pr-3.5 text-xs font-bold text-slate-500 hover:text-[#09193A] cursor-pointer">
+                  <svg id="eyeOpen" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg id="eyeClosed" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+>>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
                   </svg>
                 </button>
               </div>
             </div>
 
-            <!-- Submit Button -->
-            <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#162E7A] to-[#09193A] hover:from-[#1E3A8A] hover:to-[#0D2159] text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+            <!-- Submit Button with Loading Spinner -->
+            <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#162E7A] to-[#09193A] hover:from-[#1E3A8A] hover:to-[#0D2159] text-white font-display font-bold text-sm shadow-lg inline-flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
               <span id="loginBtnLabel">Sign In to Student Portal</span>
-              <span class="text-[#F8BE14]">→</span>
+              <span id="loginSpinner" class="spinner hidden"></span>
+              <span id="loginBtnArrow" class="text-[#F8BE14]">→</span>
             </button>
           </form>
         </div>
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
         <!-- =====================================================
              SECTION 3: LOGGED-IN DASHBOARD VIEW
              ===================================================== -->
@@ -649,7 +685,12 @@
        ========================================================= -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+<<<<<<< HEAD
       // 1. Role-specific input labels and button text (keys match data-role values)
+=======
+      
+      // 1. Role-specific input labels and button text
+>>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
       const roleSettings = {
         Student:              { label: 'Register Number / Roll No.', placeholder: 'e.g., 23EC045 or student@smvec.ac.in', btn: 'Sign In to Student Portal' },
         Faculty:              { label: 'Faculty ID / Official Email', placeholder: 'e.g., FAC-ECE-108 or faculty@smvec.ac.in', btn: 'Sign In to Faculty Portal' },
@@ -658,10 +699,14 @@
         Admin:                { label: 'Administrator ID / Email', placeholder: 'e.g., ADMIN-ECE or admin@smvec.ac.in', btn: 'Sign In to Admin Portal' }
       };
 
+<<<<<<< HEAD
       // Track the currently selected role tab
+=======
+      // Track the currently selected role tab (matches keys in roleSettings)
+>>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
       let activeRole = 'Student';
 
-      // Grab HTML elements using clean, readable IDs
+      // Grab HTML elements
       const loginCard = document.getElementById('loginCard');
       const cursorGlow = document.getElementById('cursorGlow');
       const parallaxLayers = document.querySelectorAll('.parallax-layer');
@@ -670,14 +715,23 @@
       const userIdInput = document.getElementById('userIdInput');
       const passwordInput = document.getElementById('passwordInput');
       const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+<<<<<<< HEAD
       const eyeOpenIcon = document.getElementById('eyeOpenIcon');
       const eyeClosedIcon = document.getElementById('eyeClosedIcon');
+=======
+      const eyeOpen = document.getElementById('eyeOpen');
+      const eyeClosed = document.getElementById('eyeClosed');
+>>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
       const alertBox = document.getElementById('alertBox');
+
+      // Submit button & spinner elements
+      const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+      const loginSpinner = document.getElementById('loginSpinner');
       const loginBtnLabel = document.getElementById('loginBtnLabel');
+      const loginBtnArrow = document.getElementById('loginBtnArrow');
 
       // Views
       const loginView = document.getElementById('loginView');
-      const recoveryView = document.getElementById('recoveryView');
       const dashboardView = document.getElementById('dashboardView');
 
       // 2. Keep login card still (no cursor tilt or hover motion)
@@ -918,11 +972,18 @@
 
       // 6. Toggle password visibility (Eye / Striked Eye)
       togglePasswordBtn.addEventListener('click', () => {
+<<<<<<< HEAD
         const isHidden = passwordInput.type === 'password';
         passwordInput.type = isHidden ? 'text' : 'password';
         eyeOpenIcon.classList.toggle('hidden', isHidden);
         eyeClosedIcon.classList.toggle('hidden', !isHidden);
         togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+=======
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        eyeOpen.classList.toggle('hidden', isPassword);
+        eyeClosed.classList.toggle('hidden', !isPassword);
+>>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
       });
 
       // 7. Handle Login Form submission -> Send data to Flask /api/login
@@ -933,9 +994,23 @@
         const userId = userIdInput.value.trim();
         const password = passwordInput.value.trim();
 
+<<<<<<< HEAD
         loginBtnLabel.textContent = 'Authenticating...';
+=======
+        let pattern = /^\d{2}uec\d{3}$/;
+        var checkFlag = 0;
+        console.log(checkFlag);
+        if(!pattern.test(userId) && activeRole=="Student"){
+          checkFlag=1;
+        }
+        
+>>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
 
-        try {
+
+       
+
+        if(!checkFlag){
+          try {
           const response = await fetch('/api/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -943,7 +1018,6 @@
           });
 
           const result = await response.json();
-          loginBtnLabel.textContent = roleSettings[activeRole].btn;
 
           if (!response.ok || !result.success) {
             showAlert(result.message || 'Login failed.');
@@ -957,28 +1031,62 @@
           loginView.classList.add('hidden');
           dashboardView.classList.remove('hidden');
         } catch (error) {
-          loginBtnLabel.textContent = roleSettings[activeRole].btn;
           showAlert('Cannot connect to Flask server. Make sure app.py is running.');
+        } finally {
+          // Always restore button state once the request finishes
         }
+
+          loginSubmitBtn.disabled = false;
+          loginSpinner.classList.add('hidden');
+          loginBtnArrow.classList.remove('hidden');
+          loginBtnLabel.textContent = roleSettings[activeRole].btn;
+
+           // Show spinner, update text, hide arrow, and disable button
+        loginSubmitBtn.disabled = true;
+        loginSpinner.classList.remove('hidden');
+        loginBtnArrow.classList.add('hidden');
+        loginBtnLabel.textContent = 'Authenticating ';
+        }
+        else{
+            recoveryMessage.className = 'mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700';
+            recoveryMessage.textContent = 'Please Enter a Valid Register Number Eg: 24UEC199.';
+            recoveryMessage.classList.remove('hidden');
+            bbr.classList.remove('hidden');
+            return;
+        }
+        
       });
 
       // 8. Handle Sign Out -> Clear Flask session via /api/logout
-      document.getElementById('logoutBtn').addEventListener('click', async () => {
+      document.getElementById('logoutBtn')?.addEventListener('click', async () => {
         await fetch('/api/logout', { method: 'POST' });
-        window.history.pushState({}, '', '/');
+        // window.history.pushState({}, '', '/');
 
         passwordInput.value = '';
+<<<<<<< HEAD
         passwordInput.type = 'password';
         eyeOpenIcon.classList.remove('hidden');
         eyeClosedIcon.classList.add('hidden');
         togglePasswordBtn.setAttribute('aria-label', 'Show password');
+=======
+        userIdInput.value='';
+>>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
         dashboardView.classList.add('hidden');
         loginView.classList.remove('hidden');
+        loginSubmitBtn.disabled = false;
+        loginSpinner.classList.add('hidden');
+        loginBtnArrow.classList.remove('hidden');
+        loginBtnLabel.textContent = roleSettings[activeRole].btn;
+        recoveryMessage.classList.add('hidden');
+        bbr.classList.add('hidden');
+
       });
 
-      document.getElementById('openRecoveryBtn').addEventListener('click', async () => {
+      // 9. Handle Forgot Password navigation
+      document.getElementById('openRecoveryBtn')?.addEventListener('click', () => {
         window.location.href = '/api/recover';
       });
+<<<<<<< HEAD
 
       const backToLoginBtn = document.getElementById('backToLoginBtn');
       if (backToLoginBtn) {
@@ -1006,6 +1114,8 @@
           recoveryMessage.classList.remove('hidden');
         });
       }
+=======
+>>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
     });
   </script>
 </body>
