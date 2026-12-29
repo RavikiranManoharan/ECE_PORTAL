@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMVEC ECE | Student Record Lookup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            smvec: {
+              navy: '#0D2159',
+              royal: '#13286B',
+              cobalt: '#1E3A8A',
+              gold: '#F8BE14',
+              amber: '#F59E0B',
+              ivory: '#FFFDF5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFBEB;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    @keyframes signalFlow {
+      0% { stroke-dashoffset: 1100; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes auroraDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0) scale(1.04); }
+    }
+
+    @keyframes auroraDriftReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-16px, 14px, 0) scale(1.03); }
+    }
+
+    .circuit-pulse-slow {
+      stroke-dasharray: 95 1005;
+      animation: signalFlow 16s linear infinite;
+    }
+
+    .circuit-pulse-reverse {
+      stroke-dasharray: 80 1020;
+      animation: signalFlow 20s linear infinite reverse;
+    }
+
+    .aurora-blob-1 {
+      animation: auroraDrift 18s ease-in-out infinite;
+    }
+
+    .aurora-blob-2 {
+      animation: auroraDriftReverse 22s ease-in-out infinite;
+    }
+
+    .portal-card {
+      border: 1.5px solid rgba(248, 190, 20, 0.58);
+      box-shadow:
+        0 20px 50px -14px rgba(13, 33, 89, 0.16),
+        0 0 24px rgba(248, 190, 20, 0.16);
+    }
+
+    .portal-input:focus {
+      border-color: #0D2159;
+      box-shadow: 0 0 0 3px rgba(13, 33, 89, 0.12);
+    }
+
+    .btn-primary-navy {
+      background-color: #09193A;
+      color: #F8BE14;
+    }
+    .btn-primary-navy:hover {
+      background-color: #1E3A8A;
+    }
+
+    .table-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: rgba(254, 243, 199, 0.6);
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: rgba(13, 33, 89, 0.28);
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(13, 33, 89, 0.48);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .circuit-pulse-slow,
+      .circuit-pulse-reverse,
+      .aurora-blob-1,
+      .aurora-blob-2 {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-300 selection:text-[#0D2159] flex flex-col justify-between relative">
+
+  <!-- MATCHING DIAGONAL SPLIT BACKGROUND -->
+  <div id="parallax-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#FFFDF7] via-[#FEF7DC] to-[#FDEAA8]"></div>
+    <div class="aurora-blob-1 absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-amber-300/35 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[35%] left-[8%] w-[420px] h-[420px] rounded-full bg-yellow-200/45 blur-[110px]"></div>
+
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="smvecDiagonalNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#162E7A" />
+          <stop offset="55%" stop-color="#0D2159" />
+          <stop offset="100%" stop-color="#08153B" />
+        </linearGradient>
+        <linearGradient id="diagonalGoldSeam" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="1" />
+          <stop offset="100%" stop-color="#FDE047" stop-opacity="0.75" />
+        </linearGradient>
+      </defs>
+      <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecDiagonalNavy)" />
+      <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248, 190, 20, 0.24)" />
+      <line x1="1110" y1="0" x2="490" y2="900" stroke="url(#diagonalGoldSeam)" stroke-width="3" />
+    </svg>
+
+    <div class="aurora-blob-1 absolute bottom-[-10%] right-[-6%] w-[480px] h-[480px] rounded-full bg-blue-500/20 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[22%] right-[4%] w-[320px] h-[320px] rounded-full bg-amber-400/15 blur-[100px]"></div>
+
+    <canvas id="crystal-3d-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+    <svg data-parallax-depth="0.012" class="parallax-layer w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="navyCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0D2159" stop-opacity="0" />
+          <stop offset="50%" stop-color="#0D2159" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="goldCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F8BE14" stop-opacity="0" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g stroke="rgba(13, 33, 89, 0.11)" stroke-width="1.4" fill="none">
+        <path d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+        <path d="M-20 255 H125 L180 310 H315" />
+        <path d="M90 0 V115 L145 170 H265" />
+      </g>
+      <g stroke="url(#navyCircuitPulse)" stroke-width="2" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-slow" d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+      </g>
+      <g stroke="rgba(248, 190, 20, 0.18)" stroke-width="1.4" fill="none">
+        <path d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+        <path d="M1460 670 H1290 L1235 615 H1100" />
+        <path d="M1260 900 V765 L1205 710 H1080" />
+      </g>
+      <g stroke="url(#goldCircuitPulse)" stroke-width="2.1" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-reverse" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- HEADER -->
+  <header class="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 pb-3">
+    <div class="portal-card rounded-2xl bg-[#FFFDF5]/95 backdrop-blur-xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-xl bg-white border border-amber-200/90 shadow-sm p-1.5 flex items-center justify-center shrink-0">
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SMVEC Official Emblem">
+            <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
+            <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
+            <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
+            <path d="M16 30 C27 34, 37 40, 43 48 C32 45, 22 39, 16 30 Z" fill="#DDA01E"/>
+            <path d="M84 30 C78 39, 68 45, 57 48 C63 40, 73 34, 84 30 Z" fill="#DDA01E"/>
+            <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#2A3990"/>
+            <path d="M50 53 V91 M44 52 V73 M56 52 V73 M11 64 H31 M69 64 H89" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-base sm:text-lg font-extrabold text-[#09193A] tracking-tight">
+            Sri Manakula Vinayagar Engineering College
+          </h1>
+          <p class="text-xs font-bold text-[#0D2159] mt-0.5">
+            Student Record Lookup &amp; Staff Desk
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <button
+          type="button"
+          id="export-excel-btn"
+          class="btn-primary-navy px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+        >
+          <span>↓ Export Excel (.xlsx)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 flex-1 space-y-5">
+
+    <!-- UPLOAD DROPZONE -->
+    <section class="portal-card rounded-[26px] bg-[#FFFDF5]/95 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-amber-200/80">
+        <div>
+          <h2 class="font-display text-base sm:text-lg font-extrabold text-[#09193A]">
+            Upload Student Sheet
+          </h2>
+          <p class="text-xs text-slate-600 mt-0.5">
+            Upload an Excel file (<strong>.xlsx</strong>, <strong>.xls</strong>, or <strong>.csv</strong>) to view primary details and search any student immediately.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <button
+            type="button"
+            id="download-template-btn"
+            class="px-3.5 py-2 rounded-xl bg-[#FEF3C7] hover:bg-amber-200/80 border border-amber-300 text-[#09193A] text-xs font-extrabold transition cursor-pointer"
+          >
+            ↓ Sample Template (.csv)
+          </button>
+          <button
+            type="button"
+            id="clear-records-btn"
+            class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold transition cursor-pointer"
+          >
+            Clear List
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="excel-dropzone"
+        class="rounded-2xl border-2 border-dashed border-amber-300 hover:border-[#09193A] bg-white/85 p-5 sm:p-6 flex flex-col items-center justify-center text-center transition"
+      >
+        <input
+          type="file"
+          id="excel-file-input"
+          accept=".xlsx,.xls,.csv"
+          class="hidden"
+        />
+        <button
+          type="button"
+          id="select-excel-btn"
+          class="btn-primary-navy px-5 py-2.5 rounded-xl font-display font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+        >
+          SELECT EXCEL FILE
+        </button>
+        <p class="text-xs sm:text-sm font-extrabold text-[#09193A] mt-2.5">
+          Drag &amp; drop your Excel sheet here, or click to browse
+        </p>
+        <div id="excel-file-status" class="mt-2 text-xs font-bold text-[#0D2159]">
+          No Excel sheet loaded yet
+        </div>
+      </div>
+
+      <div id="status-banner" class="hidden rounded-xl px-4 py-2.5 text-xs font-bold border"></div>
+    </section>
+
+    <!-- SEARCH & CLICKABLE PRIMARY STUDENT ROSTER -->
+    <section class="portal-card rounded-[26px] bg-[#FFFDF5]/95 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3.5 border-b border-amber-200/80">
+        <div>
+          <h2 class="font-display text-base sm:text-lg font-extrabold text-[#09193A]">
+            Student Directory
+          </h2>
+          <p id="record-count-text" class="text-xs text-slate-600 mt-0.5">
+            0 of 0 student(s) displayed
+          </p>
+        </div>
+
+        <div class="relative w-full md:w-96">
+          <label for="primary-search-input" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#09193A] mb-1">
+            Search Student (Name / Register No. / Roll No. / Email)
+          </label>
+          <input
+            type="text"
+            id="primary-search-input"
+            autocomplete="off"
+            placeholder="Start typing a student name or register no..."
+            class="portal-input w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-semibold text-[#09193A] placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
+          />
+          <div
+            id="search-suggestions"
+            class="hidden absolute left-0 right-0 mt-1.5 max-h-60 overflow-y-auto table-scroll rounded-2xl bg-white border border-amber-300 shadow-xl z-30"
+          ></div>
+        </div>
+      </div>
+
+      <div class="table-scroll overflow-x-auto max-h-[460px] rounded-2xl border border-amber-200 bg-white">
+        <table class="min-w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#09193A] text-[#F8BE14] text-[11px] font-extrabold uppercase tracking-wider sticky top-0 z-10">
+              <th class="px-4 py-3 whitespace-nowrap">S.No</th>
+              <th class="px-4 py-3 whitespace-nowrap">Name</th>
+              <th class="px-4 py-3 whitespace-nowrap">Register Number</th>
+              <th class="px-4 py-3 whitespace-nowrap">Roll No.</th>
+              <th class="px-4 py-3 whitespace-nowrap">Email</th>
+            </tr>
+          </thead>
+          <tbody id="primary-students-tbody" class="divide-y divide-amber-100 text-xs sm:text-sm text-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-600 font-medium">
+    <span>© 2026 Sri Manakula Vinayagar Engineering College • Department of Electronics &amp; Communication Engineering</span>
+    <span class="text-[#09193A] font-bold mt-1 sm:mt-0">Student Record Lookup</span>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEY = 'smvecStudentRecordsState';
+      const SELECTED_KEY = 'smvecSelectedStudentForSection2';
+
+      const excelDropzone = document.getElementById('excel-dropzone');
+      const excelFileInput = document.getElementById('excel-file-input');
+      const selectExcelBtn = document.getElementById('select-excel-btn');
+      const excelFileStatus = document.getElementById('excel-file-status');
+      const downloadTemplateBtn = document.getElementById('download-template-btn');
+      const exportExcelBtn = document.getElementById('export-excel-btn');
+      const clearRecordsBtn = document.getElementById('clear-records-btn');
+      const statusBanner = document.getElementById('status-banner');
+      const primarySearchInput = document.getElementById('primary-search-input');
+      const searchSuggestions = document.getElementById('search-suggestions');
+      const recordCountText = document.getElementById('record-count-text');
+      const tbody = document.getElementById('primary-students-tbody');
+
+      let students = [];
+      let rawHeaders = [];
+      let loadedFileName = '';
+      let selectedIndex = -1;
+      let onStudentSelectCallback = null;
+
+      function showBanner(msg, type = 'success') {
+        statusBanner.textContent = msg;
+        statusBanner.classList.remove(
+          'hidden',
+          'bg-emerald-50', 'border-emerald-200', 'text-emerald-800',
+          'bg-amber-50', 'border-amber-300', 'text-[#09193A]'
+        );
+        if (type === 'success') {
+          statusBanner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+        } else {
+          statusBanner.classList.add('bg-amber-50', 'border-amber-300', 'text-[#09193A]');
+        }
+      }
+
+      function normalizeKey(k) {
+        return String(k || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function findHeaderMatch(headers, candidates) {
+        const normalizedCandidates = candidates.map(normalizeKey);
+        return headers.find((h) => normalizedCandidates.includes(normalizeKey(h))) || null;
+      }
+
+      function buildStudentRecord(row, headers, fallbackIndex) {
+        const sNoKey = findHeaderMatch(headers, ['sno', 'slno', 'serialno', 'serialnumber', 'index', 'id']);
+        const nameKey = findHeaderMatch(headers, ['name', 'studentname', 'fullname', 'candidate']);
+        const regKey = findHeaderMatch(headers, ['registernumber', 'regno', 'regnumber', 'registrationno', 'register']);
+        const rollKey = findHeaderMatch(headers, ['rollno', 'rollnumber', 'roll', 'enrollno', 'enrollmentno']);
+        const emailKey = findHeaderMatch(headers, ['email', 'mail', 'mailid', 'emailid', 'personalemail', 'collegeemail']);
+
+        const rawCopy = { ...row };
+        const sNo = sNoKey && String(row[sNoKey] ?? '').trim() !== '' ? String(row[sNoKey]).trim() : String(fallbackIndex + 1);
+        const name = nameKey ? String(row[nameKey] ?? '').trim().toUpperCase() : '';
+        const registerNumber = regKey ? String(row[regKey] ?? '').trim().toUpperCase() : '';
+        const rollNo = rollKey ? String(row[rollKey] ?? '').trim().toUpperCase() : '';
+        const email = emailKey ? String(row[emailKey] ?? '').trim() : '';
+
+        if (!name && !registerNumber && !rollNo && !email) return null;
+
+        return {
+          sNo,
+          name,
+          registerNumber,
+          rollNo,
+          email,
+          raw: rawCopy
+        };
+      }
+
+      function saveState() {
+        try {
+          const payload = { students, rawHeaders, loadedFileName };
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (_) {}
+      }
+
+      function clearPersistedState() {
+        try {
+          sessionStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(STORAGE_KEY);
+          sessionStorage.removeItem(SELECTED_KEY);
+        } catch (_) {}
+      }
+
+      function getFilteredIndices() {
+        const q = (primarySearchInput.value || '').trim().toLowerCase();
+        return students
+          .map((s, idx) => ({ s, idx }))
+          .filter(({ s }) => {
+            if (!q) return true;
+            return (
+              String(s.sNo || '').toLowerCase().includes(q) ||
+              String(s.name || '').toLowerCase().includes(q) ||
+              String(s.registerNumber || '').toLowerCase().includes(q) ||
+              String(s.rollNo || '').toLowerCase().includes(q) ||
+              String(s.email || '').toLowerCase().includes(q)
+            );
+          });
+      }
+
+      function renderTable() {
+        const filtered = getFilteredIndices();
+        recordCountText.textContent = `${filtered.length} of ${students.length} student(s) displayed`;
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" class="px-4 py-10 text-center text-slate-400 font-medium">
+                No records loaded.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(({ s, idx }) => {
+          const isActive = idx === selectedIndex;
+          return `
+            <tr
+              data-row-idx="${idx}"
+              data-reg-no="${escapeHtml(s.registerNumber || '')}"
+              data-roll-no="${escapeHtml(s.rollNo || '')}"
+              class="cursor-pointer transition ${isActive ? 'bg-[#FEF3C7]/90' : 'hover:bg-[#FEF3C7]/45'}"
+            >
+              <td class="px-4 py-3 font-mono font-bold text-[#0D2159] whitespace-nowrap">${escapeHtml(s.sNo || idx + 1)}</td>
+              <td class="px-4 py-3 font-extrabold text-[#09193A] whitespace-nowrap">
+                <span class="underline decoration-amber-400/80 underline-offset-4">${escapeHtml(s.name || '—')}</span>
+              </td>
+              <td class="px-4 py-3 font-mono font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(s.registerNumber || '—')}</td>
+              <td class="px-4 py-3 font-mono text-slate-700 whitespace-nowrap">${escapeHtml(s.rollNo || '—')}</td>
+              <td class="px-4 py-3 text-slate-700 whitespace-nowrap">${escapeHtml(s.email || '—')}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderSearchSuggestions() {
+        const q = (primarySearchInput.value || '').trim();
+        if (!q || students.length === 0) {
+          searchSuggestions.classList.add('hidden');
+          return;
+        }
+
+        const filtered = getFilteredIndices().slice(0, 12);
+        if (filtered.length === 0) {
+          searchSuggestions.innerHTML = `<div class="px-4 py-2.5 text-xs text-slate-500">No matching students found.</div>`;
+          searchSuggestions.classList.remove('hidden');
+          return;
+        }
+
+        searchSuggestions.innerHTML = filtered.map(({ s, idx }) => `
+          <button
+            type="button"
+            data-suggest-idx="${idx}"
+            class="w-full text-left px-4 py-2.5 hover:bg-[#FEF3C7] border-b last:border-b-0 border-amber-100 flex items-center justify-between gap-3 transition cursor-pointer"
+          >
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-[#09193A] truncate">${escapeHtml(s.name || '—')}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(s.email || '—')}</div>
+            </div>
+            <span class="text-[11px] font-mono font-bold text-[#0D2159] shrink-0">${escapeHtml(s.registerNumber || s.rollNo || '')}</span>
+          </button>
+        `).join('');
+        searchSuggestions.classList.remove('hidden');
+      }
+
+      function selectStudent(idx) {
+        const s = students[idx];
+        if (!s) return;
+        selectedIndex = idx;
+        renderTable();
+
+        const payload = { index: idx, student: s };
+        try {
+          sessionStorage.setItem(SELECTED_KEY, JSON.stringify(payload));
+        } catch (_) {}
+
+        window.dispatchEvent(new CustomEvent('smvec:student-selected', { detail: payload }));
+        if (typeof onStudentSelectCallback === 'function') {
+          onStudentSelectCallback(s, idx);
+        }
+
+        showBanner(
+          `Selected ${s.name || s.registerNumber} (${s.registerNumber || s.rollNo || 'No Reg No'}) — ready for backend handoff to next page.`,
+          'info'
+        );
+      }
+
+      tbody.addEventListener('click', (e) => {
+        const row = e.target.closest('tr[data-row-idx]');
+        if (!row) return;
+        selectStudent(parseInt(row.getAttribute('data-row-idx'), 10));
+      });
+
+      searchSuggestions.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-suggest-idx]');
+        if (!btn) return;
+        const idx = parseInt(btn.getAttribute('data-suggest-idx'), 10);
+        const s = students[idx];
+        if (s) {
+          primarySearchInput.value = s.name || s.registerNumber || '';
+          searchSuggestions.classList.add('hidden');
+          selectStudent(idx);
+        }
+      });
+
+      primarySearchInput.addEventListener('input', () => {
+        renderTable();
+        renderSearchSuggestions();
+      });
+
+      primarySearchInput.addEventListener('focus', renderSearchSuggestions);
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#primary-search-input') && !e.target.closest('#search-suggestions')) {
+          searchSuggestions.classList.add('hidden');
+        }
+      });
+
+      async function processExcelFile(file) {
+        if (!file) return;
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        if (!['xlsx', 'xls', 'csv'].includes(ext)) {
+          showBanner('Please select a valid Excel file (.xlsx, .xls, or .csv).', 'info');
+          return;
+        }
+        if (!window.XLSX || typeof window.XLSX.read !== 'function') {
+          showBanner('Excel parser library failed to load. Check your network connection.', 'info');
+          return;
+        }
+
+        const buffer = await file.arrayBuffer();
+        const workbook = window.XLSX.read(buffer, { type: 'array' });
+        const firstSheet = workbook.SheetNames[0];
+        if (!firstSheet) {
+          showBanner('The uploaded workbook has no sheets.', 'info');
+          return;
+        }
+
+        const sheet = workbook.Sheets[firstSheet];
+        const rows = window.XLSX.utils.sheet_to_json(sheet, { defval: '' });
+        const matrix = window.XLSX.utils.sheet_to_json(sheet, { header: 1 });
+        rawHeaders = Array.isArray(matrix[0])
+          ? matrix[0].map((h) => String(h || '').trim()).filter(Boolean)
+          : [];
+
+        students = rows
+          .map((row, idx) => buildStudentRecord(row, rawHeaders, idx))
+          .filter(Boolean);
+
+        loadedFileName = file.name.replace(/\.(xlsx|xls|csv)$/i, '') + '_Updated.xlsx';
+        selectedIndex = -1;
+
+        saveState();
+        renderTable();
+        excelFileStatus.textContent = `Loaded: ${file.name} (${students.length} row(s))`;
+        showBanner(`Imported ${students.length} student record(s) from "${file.name}".`, 'success');
+      }
+
+      selectExcelBtn.addEventListener('click', () => excelFileInput.click());
+
+      excelFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) await processExcelFile(file);
+        e.target.value = '';
+      });
+
+      excelDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        excelDropzone.classList.add('border-[#09193A]', 'bg-[#FEF3C7]/45');
+      });
+
+      excelDropzone.addEventListener('dragleave', () => {
+        excelDropzone.classList.remove('border-[#09193A]', 'bg-[#FEF3C7]/45');
+      });
+
+      excelDropzone.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        excelDropzone.classList.remove('border-[#09193A]', 'bg-[#FEF3C7]/45');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) await processExcelFile(file);
+      });
+
+      exportExcelBtn.addEventListener('click', () => {
+        if (students.length === 0) {
+          showBanner('No student records to export.', 'info');
+          return;
+        }
+        const exportRows = students.map((s) => s.raw || {});
+        const ws = rawHeaders.length
+          ? window.XLSX.utils.json_to_sheet(exportRows, { header: rawHeaders })
+          : window.XLSX.utils.json_to_sheet(exportRows);
+        if (rawHeaders.length) {
+          ws['!cols'] = rawHeaders.map((h) => ({ wch: Math.max(h.length + 6, 18) }));
+        }
+        const wb = window.XLSX.utils.book_new();
+        window.XLSX.utils.book_append_sheet(wb, ws, 'Students');
+        window.XLSX.writeFile(wb, loadedFileName || 'Students_Export.xlsx');
+        showBanner(`Exported ${students.length} student record(s).`, 'success');
+      });
+
+      clearRecordsBtn.addEventListener('click', () => {
+        students = [];
+        rawHeaders = [];
+        loadedFileName = '';
+        selectedIndex = -1;
+        primarySearchInput.value = '';
+        searchSuggestions.classList.add('hidden');
+        clearPersistedState();
+        renderTable();
+        excelFileStatus.textContent = 'No Excel sheet loaded yet';
+        showBanner('Cleared student records.', 'info');
+      });
+
+      downloadTemplateBtn.addEventListener('click', () => {
+        const csv = [
+          'S.No,Name,Register Number,Roll No.,Email',
+          '1,ANANYA S,24EC001,ECE01,ananya.s@example.com',
+          '2,KARTHIK M,24EC002,ECE02,karthik.m@example.com'
+        ].join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'SMVEC_Students_Template.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      // Backend integration API for Section 2 handoff
+      window.SMVECSection1 = {
+        getStudents: () => students,
+        getSelectedStudent: () => (selectedIndex >= 0 ? students[selectedIndex] : null),
+        onStudentSelect: (cb) => { onStudentSelectCallback = cb; },
+        updateStudentFromBackend: (registerNumber, patch) => {
+          const idx = students.findIndex(
+            (s) => String(s.registerNumber || '').toUpperCase() === String(registerNumber || '').toUpperCase()
+          );
+          if (idx === -1) return false;
+          students[idx] = {
+            ...students[idx],
+            sNo: patch.sNo ?? students[idx].sNo,
+            name: patch.name !== undefined ? String(patch.name).toUpperCase() : students[idx].name,
+            registerNumber: patch.registerNumber !== undefined ? String(patch.registerNumber).toUpperCase() : students[idx].registerNumber,
+            rollNo: patch.rollNo !== undefined ? String(patch.rollNo).toUpperCase() : students[idx].rollNo,
+            email: patch.email ?? students[idx].email,
+            raw: { ...(students[idx].raw || {}), ...(patch.raw || {}) }
+          };
+          saveState();
+          renderTable();
+          return true;
+        }
+      };
+
+      // Starts blank without default or restored records
+      renderTable();
+
+      // SUBTLE 3D PRISM & PARALLAX BACKGROUND
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const parallaxLayers = document.querySelectorAll('.parallax-layer');
+      let targetMouseX = 0, targetMouseY = 0, currentMouseX = 0, currentMouseY = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        if (prefersReducedMotion) return;
+        targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      const canvas = document.getElementById('crystal-3d-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth, height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function buildCrystalPrism() {
+        const vertices = [{ x: 0, y: -1.75, z: 0 }];
+        const sides = 6;
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: -0.95, z: Math.sin(a) });
+        }
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: 0.95, z: Math.sin(a) });
+        }
+        vertices.push({ x: 0, y: 1.75, z: 0 });
+        const edges = [];
+        for (let i = 0; i < sides; i++) {
+          const next = (i + 1) % sides;
+          edges.push([0, 1 + i], [1 + i, 1 + next], [1 + i, 7 + i], [7 + i, 7 + next], [13, 7 + i]);
+        }
+        return { vertices, edges };
+      }
+
+      const prismShape = buildCrystalPrism();
+
+      function rotatePoint3D(v, rx, ry, rz) {
+        const y1 = v.y * Math.cos(rx) - v.z * Math.sin(rx);
+        const z1 = v.y * Math.sin(rx) + v.z * Math.cos(rx);
+        const x2 = v.x * Math.cos(ry) + z1 * Math.sin(ry);
+        const z2 = -v.x * Math.sin(ry) + z1 * Math.cos(ry);
+        return {
+          x: x2 * Math.cos(rz) - y1 * Math.sin(rz),
+          y: x2 * Math.sin(rz) + y1 * Math.cos(rz),
+          z: z2,
+        };
+      }
+
+      function drawPolyhedron(shape, opts, time) {
+        const t = prefersReducedMotion ? 0 : time;
+        const cx = opts.xRatio * width + currentMouseX * opts.parallaxX;
+        const cy = opts.yRatio * height + currentMouseY * opts.parallaxY;
+        const scale = Math.min(width, height) * opts.scaleFactor;
+
+        const rx = opts.baseRx + Math.sin(t * 0.00018 + opts.phase) * 0.12 + currentMouseY * 0.3;
+        const ry = t * opts.spinSpeed + opts.phase + currentMouseX * 0.4;
+        const rz = opts.baseRz + Math.cos(t * 0.00015 + opts.phase) * 0.07;
+
+        const fov = 5.6;
+        const projected = shape.vertices.map((v) => {
+          const r = rotatePoint3D(v, rx, ry, rz);
+          const p = fov / (fov + r.z);
+          return { x: cx + r.x * scale * p, y: cy + r.y * scale * p, z: r.z };
+        });
+
+        shape.edges.forEach(([i, j]) => {
+          const p1 = projected[i];
+          const p2 = projected[j];
+          const isFront = (p1.z + p2.z) * 0.5 < 0.15;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.lineWidth = isFront ? 1.4 : 0.85;
+          ctx.strokeStyle = isFront ? opts.frontStroke : opts.backStroke;
+          ctx.stroke();
+        });
+      }
+
+      function animateBackground(timestamp) {
+        currentMouseX += (targetMouseX - currentMouseX) * 0.045;
+        currentMouseY += (targetMouseY - currentMouseY) * 0.045;
+
+        parallaxLayers.forEach((layer) => {
+          const depth = parseFloat(layer.getAttribute('data-parallax-depth')) || 0.015;
+          layer.style.transform = `translate3d(${(currentMouseX * depth * 600).toFixed(1)}px, ${(currentMouseY * depth * 600).toFixed(1)}px, 0)`;
+        });
+
+        ctx.clearRect(0, 0, width, height);
+        if (width >= 768) {
+          drawPolyhedron(prismShape, {
+            xRatio: 0.07, yRatio: 0.45, scaleFactor: 0.11,
+            baseRx: 0.34, baseRz: -0.26, spinSpeed: 0.00018, phase: 0.5,
+            parallaxX: 20, parallaxY: 16,
+            frontStroke: 'rgba(13, 33, 89, 0.28)', backStroke: 'rgba(13, 33, 89, 0.10)',
+          }, timestamp);
+
+          drawPolyhedron(prismShape, {
+            xRatio: 0.93, yRatio: 0.62, scaleFactor: 0.11,
+            baseRx: 0.36, baseRz: 0.25, spinSpeed: -0.00017, phase: 2.3,
+            parallaxX: -20, parallaxY: -16,
+            frontStroke: 'rgba(248, 190, 20, 0.45)', backStroke: 'rgba(147, 197, 253, 0.18)',
+          }, timestamp);
+        }
+        requestAnimationFrame(animateBackground);
+      }
+      requestAnimationFrame(animateBackground);
+    });
+  </script>
+</body>
+</html>
