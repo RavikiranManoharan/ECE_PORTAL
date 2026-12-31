@@ -480,7 +480,7 @@
         <!-- =====================================================
              SECTION 1: LOGIN VIEW
              ===================================================== -->
-        <div id="loginView" class="relative z-20 px-6 sm:px-9 pt-7 pb-8 {% if user %}hidden{% endif %}">
+        <div id="loginView" class="relative z-20 px-6 sm:px-9 pt-7 pb-8">
 
           <!-- College Emblem SVG -->
           <div class="flex justify-center mb-4">
@@ -587,71 +587,6 @@
               <span id="loginBtnArrow" class="text-[#F8BE14]">→</span>
             </button>
           </form>
-        </div>
-
-        <!-- =====================================================
-             SECTION 2: LOGGED-IN DASHBOARD VIEW
-             ===================================================== -->
-        <div id="dashboardView" class="relative z-20 p-6 sm:p-8 {% if not user %}hidden{% endif %}">
-          <!-- Top User Header & Sign Out Button -->
-          <div class="flex items-center justify-between gap-3 pb-4 border-b border-amber-200">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-[#0D2159] text-[#F8BE14] font-display font-extrabold flex items-center justify-center shadow">
-                EC
-              </div>
-              <div>
-                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                  ● Authenticated Session
-                </span>
-                <h2 id="welcomeUserTitle" class="font-display font-extrabold text-base text-[#0D2159] mt-0.5">
-                  Welcome, {{ user.userId if user else '' }}
-                </h2>
-                <p id="welcomeRoleText" class="text-xs text-slate-500">
-                  {{ user.roleTitle if user else '' }}
-                </p>
-              </div>
-            </div>
-            <button type="button" id="logoutBtn" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#0D2159] text-xs font-bold transition cursor-pointer">
-              Sign Out
-            </button>
-          </div>
-
-          <!-- Module Navigation Links -->
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-4 mb-3">
-            SMVEC ECE Connected Portal Modules
-          </p>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <a href="/module/profile-resume" class="block p-3 rounded-2xl bg-white hover:bg-amber-50 border border-amber-200 transition">
-              <div class="text-xs font-extrabold text-[#0D2159]">Profile &amp; Resume</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Batch, Skills &amp; Portfolio</div>
-            </a>
-            <a href="/module/cgpa-academics" class="block p-3 rounded-2xl bg-[#FEF3C7]/70 hover:bg-[#FEF3C7] border border-amber-300 transition">
-              <div class="text-xs font-extrabold text-[#0D2159]">CGPA &amp; Academics</div>
-              <div class="text-[11px] text-slate-600 mt-0.5">SGPA Trend &amp; Verification</div>
-            </a>
-            <a href="/module/online-assessments" class="block p-3 rounded-2xl bg-white hover:bg-amber-50 border border-amber-200 transition">
-              <div class="text-xs font-extrabold text-[#0D2159]">Online Assessments</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Core ECE &amp; Aptitude</div>
-            </a>
-            <a href="/module/placement-drives" class="block p-3 rounded-2xl bg-[#FEF3C7]/70 hover:bg-[#FEF3C7] border border-amber-300 transition">
-              <div class="text-xs font-extrabold text-[#0D2159]">Placement Drives</div>
-              <div class="text-[11px] text-slate-600 mt-0.5">Eligibility, Offers &amp; LPA</div>
-            </a>
-            <a href="/module/gate-ece-prep" class="block p-3 rounded-2xl bg-white hover:bg-amber-50 border border-amber-200 transition">
-              <div class="text-xs font-extrabold text-[#0D2159]">GATE ECE Prep</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Syllabus &amp; Mock Tests</div>
-            </a>
-            <a href="/module/ece-lms-hub" class="block p-3 rounded-2xl bg-white hover:bg-amber-50 border border-amber-200 transition">
-              <div class="text-xs font-extrabold text-[#0D2159]">ECE LMS Hub</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Materials &amp; Lab Quizzes</div>
-            </a>
-          </div>
-
-          <div class="mt-4 p-3 rounded-xl bg-[#0D2159] text-white flex items-center justify-between text-xs">
-            <span class="text-blue-100">Central Student Database Synced</span>
-            <span class="font-bold text-[#F8BE14]">Active ✓</span>
-          </div>
         </div>
 
       </div>
@@ -959,9 +894,12 @@
         if (activeRole === 'Student' && !studentPattern.test(userId)) {
           recoveryMessage.className = 'mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700';
           recoveryMessage.textContent = 'Please Enter a Valid Register Number Eg: 24UEC199.';
-          recoveryMessage.classList.remove('hidden');
-          bbr.classList.remove('hidden');
+          //recoveryMessage.classList.remove('hidden');
+          //bbr.classList.remove('hidden');
           return;
+        }
+        else if(activeRole === 'Student' && studentPattern.test(userId)){
+          window.location.href = "/loggedIn";
         }
 
         // Show spinner, update text, hide arrow, and disable button

@@ -85,6 +85,11 @@ def mail_recovery():
     return render_template("RECOVER.html")
 
 
+@app.route("/loggedIn", methods=["GET","POST"])
+def LoggedIn():
+    return render_template("LOGGEDIN.html")
+
+
 @app.route("/api/profile", methods=["GET","POST"])
 def student_profile():
     # Render LOGIN.html and pass the currently logged-in user (or None if logged out)

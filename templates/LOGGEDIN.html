@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMVEC — Sri Manakula Vinayagar Engineering College</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #FFFBEB;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Layout Shell */
+    .smvec-portal-body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    /* Shared Animated Background */
+    .shared-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-gradient-base {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #FFFDF7 0%, #FEF7DC 50%, #FDEAA8 100%);
+    }
+
+    .bg-svg-full {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .smvec-parallax-layer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    /* Aurora Blobs */
+    .blob {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+
+    .blob-top-left {
+      top: -7rem;
+      left: -6rem;
+      width: 520px;
+      height: 520px;
+      background-color: rgba(252, 211, 77, 0.4);
+      filter: blur(120px);
+    }
+
+    .blob-mid-left {
+      top: 35%;
+      left: 6%;
+      width: 420px;
+      height: 420px;
+      background-color: rgba(254, 240, 138, 0.5);
+      filter: blur(110px);
+    }
+
+    .blob-bottom-right {
+      bottom: -10%;
+      right: -6%;
+      width: 480px;
+      height: 480px;
+      background-color: rgba(59, 130, 246, 0.25);
+      filter: blur(120px);
+    }
+
+    .blob-top-right {
+      top: 22%;
+      right: 4%;
+      width: 320px;
+      height: 320px;
+      background-color: rgba(251, 191, 36, 0.2);
+      filter: blur(100px);
+    }
+
+    /* Keyframe Animations */
+    @keyframes signalFlow {
+      0% { stroke-dashoffset: 1000; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes auroraDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(22px, -16px, 0) scale(1.05); }
+    }
+
+    @keyframes auroraDriftReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-20px, 16px, 0) scale(1.04); }
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+
+    @keyframes goldPulseBorder {
+      0%, 100% {
+        box-shadow:
+          0 20px 48px -12px rgba(248, 190, 20, 0.42),
+          0 0 28px rgba(245, 158, 11, 0.28),
+          0 14px 30px -12px rgba(9, 25, 58, 0.28);
+      }
+      50% {
+        box-shadow:
+          0 24px 56px -10px rgba(248, 190, 20, 0.62),
+          0 0 38px rgba(245, 158, 11, 0.42),
+          0 16px 34px -10px rgba(9, 25, 58, 0.34);
+      }
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    /* Running Circuit Pulses */
+    .circuit-pulse-navy {
+      stroke: #12286C;
+      stroke-width: 2.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 160 840;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 4px rgba(18, 40, 108, 0.65));
+      animation: signalFlow 6s linear infinite;
+    }
+
+    .circuit-pulse-navy-2 {
+      stroke: #F59E0B;
+      stroke-width: 2.6;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 130 870;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.75));
+      animation: signalFlow 7.5s linear infinite;
+      animation-delay: -2.2s;
+    }
+
+    .circuit-pulse-navy-3 {
+      stroke: #1E40AF;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 140 860;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 4px rgba(30, 64, 175, 0.6));
+      animation: signalFlow 6.8s linear infinite;
+      animation-delay: -4s;
+    }
+
+    .circuit-pulse-gold {
+      stroke: #F8BE14;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 170 830;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 6px rgba(248, 190, 20, 0.95));
+      animation: signalFlow 6.5s linear infinite reverse;
+    }
+
+    .circuit-pulse-gold-2 {
+      stroke: #93C5FD;
+      stroke-width: 2.6;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 140 860;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 5px rgba(147, 197, 253, 0.85));
+      animation: signalFlow 8s linear infinite reverse;
+      animation-delay: -3s;
+    }
+
+    .circuit-pulse-gold-3 {
+      stroke: #FDE047;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 130 870;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 5px rgba(253, 224, 71, 0.9));
+      animation: signalFlow 7s linear infinite reverse;
+      animation-delay: -1.5s;
+    }
+
+    .aurora-blob-1 { animation: auroraDrift 14s ease-in-out infinite !important; }
+    .aurora-blob-2 { animation: auroraDriftReverse 17s ease-in-out infinite !important; }
+
+    /* Main Centered Card */
+    .main-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 36rem;
+    }
+
+    .college-name-card {
+      background: rgba(255, 253, 245, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(248, 190, 20, 0.9);
+      border-radius: 28px;
+      overflow: hidden;
+      animation:
+        cardFloat 6s ease-in-out infinite,
+        goldPulseBorder 4.5s ease-in-out infinite !important;
+    }
+
+    .top-tab-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .top-tab-bar {
+      width: 11rem;
+      height: 0.5rem;
+      border-bottom-left-radius: 9999px;
+      border-bottom-right-radius: 9999px;
+      background: linear-gradient(90deg, #F8BE14 0%, #12286C 50%, #F8BE14 100%);
+    }
+
+    .card-body {
+      padding: 2rem 1.5rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Logo Emblem */
+    .logo-box {
+      position: relative;
+      width: 4rem;
+      height: 4rem;
+      border-radius: 1rem;
+      background-color: #FFFFFF;
+      border: 1px solid #FCD34D;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      padding: 0.625rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-bottom: 1rem;
+    }
+
+    .logo-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* College Title */
+    .college-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #12286C;
+      letter-spacing: -0.025em;
+      line-height: 1.35;
+    }
+
+    /* Gold-Navy Divider */
+    .divider-accent {
+      width: 6rem;
+      height: 0.25rem;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #12286C 0%, #F8BE14 50%, #12286C 100%);
+      margin: 0.75rem 0;
+    }
+
+    /* ECE Department Pill */
+    .dept-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 1rem;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(248, 190, 20, 0.18), rgba(254, 243, 199, 0.85));
+      border: 1px solid rgba(245, 158, 11, 0.55);
+    }
+
+    .dot-navy {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background-color: #12286C;
+    }
+
+    .dot-gold {
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 9999px;
+      background-color: #F59E0B;
+    }
+
+    .dept-text {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.025em;
+      color: #12286C;
+    }
+
+    /* Minimal Logged-In Section */
+    .student-section {
+      width: 100%;
+      margin-top: 1.5rem;
+      padding-top: 1.35rem;
+      border-top: 1.5px solid rgba(248, 190, 20, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.22rem 0.85rem;
+      border-radius: 9999px;
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 9999px;
+      background-color: #10B981;
+      animation: livePulse 2s ease-in-out infinite;
+    }
+
+    .info-rows {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.8rem 1.1rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(18, 40, 108, 0.12);
+      border-left: 4px solid #12286C;
+      text-align: left;
+    }
+
+    .info-row.gold-accent {
+      border-left-color: #F59E0B;
+    }
+
+    .info-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748B;
+      flex-shrink: 0;
+    }
+
+    .info-value {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #12286C;
+      letter-spacing: -0.01em;
+      text-align: right;
+    }
+
+    .logout-btn {
+      margin-top: 0.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 9999px;
+      border: 1.5px solid #12286C;
+      background: linear-gradient(135deg, #162E7A 0%, #12286C 100%);
+      color: #FFFDF7;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px -4px rgba(18, 40, 108, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .logout-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #1E3A8A 0%, #162E7A 100%);
+      box-shadow: 0 10px 20px -6px rgba(18, 40, 108, 0.45);
+    }
+
+    .logout-btn:active {
+      transform: translateY(0);
+    }
+
+    .logout-feedback {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #92400E;
+      min-height: 1.1rem;
+    }
+
+    @media (min-width: 640px) {
+      .smvec-portal-body { padding: 2rem; }
+      .card-body { padding: 2.25rem 2.5rem 2.4rem; }
+      .logo-box { width: 4.75rem; height: 4.75rem; }
+      .college-title { font-size: 1.45rem; }
+      .dept-text { font-size: 0.85rem; }
+      .info-value { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body class="smvec-portal-body">
+
+  <!-- SHARED ANIMATED BACKGROUND -->
+  <div id="smvec-shared-bg" class="shared-bg" aria-hidden="true">
+    <div class="bg-gradient-base"></div>
+
+    <div class="aurora-blob-1 blob blob-top-left"></div>
+    <div class="aurora-blob-2 blob blob-mid-left"></div>
+
+    <svg class="bg-svg-full" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="smvecDiagonalNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#162E7A" />
+          <stop offset="55%" stop-color="#12286C" />
+          <stop offset="100%" stop-color="#08153B" />
+        </linearGradient>
+        <linearGradient id="diagonalGoldSeam" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.7" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="1" />
+          <stop offset="100%" stop-color="#FDE047" stop-opacity="0.8" />
+        </linearGradient>
+      </defs>
+      <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecDiagonalNavy)" />
+      <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248, 190, 20, 0.26)" />
+      <line x1="1110" y1="0" x2="490" y2="900" stroke="url(#diagonalGoldSeam)" stroke-width="3.5" />
+    </svg>
+
+    <div class="aurora-blob-1 blob blob-bottom-right"></div>
+    <div class="aurora-blob-2 blob blob-top-right"></div>
+
+    <canvas id="smvec-prism-canvas" class="bg-canvas"></canvas>
+
+    <svg data-smvec-parallax="0.015" class="smvec-parallax-layer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <!-- Left / Upper Navy Circuit Base Traces & Hollow End Dots -->
+      <g stroke="rgba(18, 40, 108, 0.22)" stroke-width="1.6" fill="none">
+        <path d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+        <path d="M-20 255 H125 L180 310 H315" />
+        <path d="M90 0 V115 L145 170 H265" />
+      </g>
+      <g fill="none" stroke="rgba(18, 40, 108, 0.55)" stroke-width="2">
+        <circle cx="445" cy="225" r="4.5" />
+        <circle cx="315" cy="310" r="4.5" />
+        <circle cx="265" cy="170" r="4.5" />
+      </g>
+      <path pathLength="1000" class="circuit-pulse-navy" d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+      <path pathLength="1000" class="circuit-pulse-navy-2" d="M-20 255 H125 L180 310 H315" />
+      <path pathLength="1000" class="circuit-pulse-navy-3" d="M90 0 V115 L145 170 H265" />
+
+      <!-- Right / Lower Gold Circuit Base Traces & Hollow End Dots -->
+      <g stroke="rgba(248, 190, 20, 0.30)" stroke-width="1.6" fill="none">
+        <path d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+        <path d="M1460 670 H1290 L1235 615 H1100" />
+        <path d="M1260 900 V765 L1205 710 H1080" />
+      </g>
+      <g fill="none" stroke="rgba(248, 190, 20, 0.8)" stroke-width="2">
+        <circle cx="965" cy="605" r="4.5" />
+        <circle cx="1100" cy="615" r="4.5" />
+        <circle cx="1080" cy="710" r="4.5" />
+      </g>
+      <path pathLength="1000" class="circuit-pulse-gold" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+      <path pathLength="1000" class="circuit-pulse-gold-2" d="M1460 670 H1290 L1235 615 H1100" />
+      <path pathLength="1000" class="circuit-pulse-gold-3" d="M1260 900 V765 L1205 710 H1080" />
+    </svg>
+  </div>
+
+  <!-- CENTERED MINIMAL LOGGED-IN CARD -->
+  <main class="main-wrapper">
+    <div class="college-name-card">
+      <div class="top-tab-wrap">
+        <div class="top-tab-bar"></div>
+      </div>
+
+      <div class="card-body">
+        <!-- Logo Emblem -->
+        <div class="logo-box">
+          <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SMVEC Logo">
+            <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
+            <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
+            <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
+            <path d="M16 30 C27 34, 37 40, 43 48 C32 45, 22 39, 16 30 Z" fill="#DDA01E"/>
+            <path d="M84 30 C78 39, 68 45, 57 48 C63 40, 73 34, 84 30 Z" fill="#DDA01E"/>
+            <path d="M39 10 C42 15, 43 20, 42 25 C39 20, 38 15, 39 10 Z" fill="#DDA01E"/>
+            <path d="M61 10 C62 15, 61 20, 58 25 C57 20, 58 15, 61 10 Z" fill="#DDA01E"/>
+            <path d="M22 21 C26 24, 29 28, 30 33 C25 30, 23 26, 22 21 Z" fill="#DDA01E"/>
+            <path d="M78 21 C77 26, 75 30, 70 33 C71 28, 74 24, 78 21 Z" fill="#DDA01E"/>
+            <path d="M12 41 C17 41, 21 43, 24 46 C19 46, 15 45, 12 41 Z" fill="#DDA01E"/>
+            <path d="M88 41 C85 45, 81 46, 76 46 C79 43, 83 41, 88 41 Z" fill="#DDA01E"/>
+            <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#12286C"/>
+            <path d="M50 53 V91" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M40 51 C45 51, 48.5 53.5, 50 57 C51.5 53.5, 55 51, 60 51" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path d="M44 52 V73 M56 52 V73" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path d="M11 64 H31 M69 64 H89" stroke="#FFFFFF" stroke-width="2.5"/>
+            <path d="M24 81 L36 71 M76 81 L64 71" stroke="#FFFFFF" stroke-width="2.5"/>
+          </svg>
+        </div>
+
+        <!-- College Name -->
+        <h1 class="college-title">
+          Sri Manakula Vinayagar Engineering College
+        </h1>
+
+        <!-- Gold-Navy Divider -->
+        <div class="divider-accent"></div>
+
+        <!-- ECE Department Pill -->
+        <div class="dept-pill">
+          <span class="dot-navy"></span>
+          <span class="dept-text">ECE Department</span>
+          <span class="dot-gold"></span>
+        </div>
+
+        <!-- Minimal Logged-In Student Details -->
+        <div class="student-section">
+          <span class="status-badge">
+            <span class="status-dot"></span>
+            Logged In
+          </span>
+
+          <div class="info-rows">
+            <!-- Edit student name here -->
+            <div class="info-row">
+              <span class="info-label">Name</span>
+              <span class="info-value" id="student-name">BALRAM NAIDU</span>
+            </div>
+            <!-- Edit year & section here -->
+            <div class="info-row gold-accent">
+              <span class="info-label">Year / Section</span>
+              <span class="info-value" id="student-year-section">III Year — E</span>
+            </div>
+          </div>
+
+          <button type="button" class="logout-btn" id="logout-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            Logout
+          </button>
+
+          <div class="logout-feedback" id="logout-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- LOGOUT BUTTON FEEDBACK -->
+  <script>
+    (function () {
+      const logoutBtn = document.getElementById('logout-btn');
+      const feedback = document.getElementById('logout-feedback');
+      if (!logoutBtn || !feedback) return;
+
+      logoutBtn.addEventListener('click', () => {
+        // feedback.textContent = 'You have been logged out safely.';
+        // logoutBtn.disabled = true;
+        // logoutBtn.style.opacity = '0.65';
+        // logoutBtn.style.cursor = 'not-allowed';
+        window.location.href = "/";
+      });
+    })();
+  </script>
+
+  <!-- CONTINUOUS 3D PRISM & BACKGROUND ANIMATION SCRIPT -->
+  <script>
+    (function runContinuousSmvecBackground() {
+      const parallaxLayers = document.querySelectorAll('.smvec-parallax-layer');
+      const canvas = document.getElementById('smvec-prism-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+      let currentMouseX = 0;
+      let currentMouseY = 0;
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      function resizeCanvas() {
+        width = Math.max(window.innerWidth, 320);
+        height = Math.max(window.innerHeight, 320);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function buildHexPrism() {
+        const vertices = [{ x: 0, y: -1.75, z: 0 }];
+        const sides = 6;
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: -0.95, z: Math.sin(a) });
+        }
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: 0.95, z: Math.sin(a) });
+        }
+        vertices.push({ x: 0, y: 1.75, z: 0 });
+
+        const edges = [];
+        for (let i = 0; i < sides; i++) {
+          const next = (i + 1) % sides;
+          edges.push(
+            [0, 1 + i],
+            [1 + i, 1 + next],
+            [1 + i, 7 + i],
+            [7 + i, 7 + next],
+            [13, 7 + i]
+          );
+        }
+        return { vertices, edges };
+      }
+
+      const prism = buildHexPrism();
+
+      function rotate3D(v, rx, ry, rz) {
+        const y1 = v.y * Math.cos(rx) - v.z * Math.sin(rx);
+        const z1 = v.y * Math.sin(rx) + v.z * Math.cos(rx);
+        const x2 = v.x * Math.cos(ry) + z1 * Math.sin(ry);
+        const z2 = -v.x * Math.sin(ry) + z1 * Math.cos(ry);
+        return {
+          x: x2 * Math.cos(rz) - y1 * Math.sin(rz),
+          y: x2 * Math.sin(rz) + y1 * Math.cos(rz),
+          z: z2,
+        };
+      }
+
+      function drawPrism(opts, time) {
+        const cx = opts.xRatio * width + currentMouseX * opts.parallaxX;
+        const cy = opts.yRatio * height + currentMouseY * opts.parallaxY;
+        const scale = Math.max(48, Math.min(width, height) * opts.scaleFactor);
+        const rx = opts.baseRx + Math.sin(time * 0.00045 + opts.phase) * 0.22 + currentMouseY * 0.3;
+        const ry = time * opts.spinSpeed + opts.phase + currentMouseX * 0.4;
+        const rz = opts.baseRz + Math.cos(time * 0.00038 + opts.phase) * 0.14;
+
+        const fov = 5.6;
+        const projected = prism.vertices.map((v) => {
+          const r = rotate3D(v, rx, ry, rz);
+          const p = fov / (fov + r.z);
+          return { x: cx + r.x * scale * p, y: cy + r.y * scale * p, z: r.z };
+        });
+
+        prism.edges.forEach(([i, j]) => {
+          const p1 = projected[i];
+          const p2 = projected[j];
+          const isFront = (p1.z + p2.z) * 0.5 < 0.15;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.lineWidth = isFront ? 1.6 : 0.95;
+          ctx.strokeStyle = isFront ? opts.frontStroke : opts.backStroke;
+          ctx.stroke();
+        });
+
+        projected.forEach((pt) => {
+          const isFront = pt.z < 0.15;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, isFront ? 2.8 : 1.9, 0, Math.PI * 2);
+          ctx.fillStyle = isFront ? opts.frontDot : opts.backDot;
+          ctx.fill();
+        });
+      }
+
+      function renderFrame(timestamp) {
+        const t = Number.isFinite(timestamp) ? timestamp : performance.now();
+        currentMouseX += (targetMouseX - currentMouseX) * 0.05;
+        currentMouseY += (targetMouseY - currentMouseY) * 0.05;
+
+        parallaxLayers.forEach((layer) => {
+          const depth = parseFloat(layer.getAttribute('data-smvec-parallax')) || 0.015;
+          layer.style.transform = `translate3d(${(currentMouseX * depth * 550).toFixed(1)}px, ${(currentMouseY * depth * 550).toFixed(1)}px, 0)`;
+        });
+
+        ctx.clearRect(0, 0, width, height);
+
+        drawPrism({
+          xRatio: width < 768 ? 0.14 : 0.08,
+          yRatio: width < 768 ? 0.18 : 0.46,
+          scaleFactor: width < 768 ? 0.085 : 0.115,
+          baseRx: 0.34,
+          baseRz: -0.26,
+          spinSpeed: 0.00045,
+          phase: 0.5,
+          parallaxX: 22,
+          parallaxY: 18,
+          frontStroke: 'rgba(18, 40, 108, 0.34)',
+          backStroke: 'rgba(18, 40, 108, 0.14)',
+          frontDot: 'rgba(18, 40, 108, 0.65)',
+          backDot: 'rgba(245, 158, 11, 0.45)',
+        }, t);
+
+        drawPrism({
+          xRatio: width < 768 ? 0.86 : 0.92,
+          yRatio: width < 768 ? 0.82 : 0.60,
+          scaleFactor: width < 768 ? 0.085 : 0.115,
+          baseRx: 0.36,
+          baseRz: 0.25,
+          spinSpeed: -0.00042,
+          phase: 2.3,
+          parallaxX: -22,
+          parallaxY: -18,
+          frontStroke: 'rgba(248, 190, 20, 0.65)',
+          backStroke: 'rgba(147, 197, 253, 0.26)',
+          frontDot: 'rgba(248, 190, 20, 0.92)',
+          backDot: 'rgba(147, 197, 253, 0.55)',
+        }, t);
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      requestAnimationFrame(renderFrame);
+      setInterval(() => {
+        if (document.hidden) {
+          renderFrame(performance.now());
+        }
+      }, 60);
+    })();
+  </script>
+</body>
+</html>
