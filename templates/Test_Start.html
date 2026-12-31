@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMVEC ECE | Start Assessment</title>
+  <style>
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      --navy-deep: #09193A;
+      --navy: #12286C;
+      --gold: #F8BE14;
+      --amber: #F59E0B;
+      --cream: #FFFBEB;
+      --card-bg: rgba(255, 253, 245, 0.96);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { line-height: 1.5; font-family: var(--font-sans); }
+    body { background: var(--cream); color: #1e293b; min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    button { font-family: inherit; border: 0; background: transparent; cursor: pointer; }
+
+    @keyframes signalFlow { 0% { stroke-dashoffset: 1100; } 100% { stroke-dashoffset: 0; } }
+    @keyframes auroraDrift { 0%, 100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(18px,-14px,0) scale(1.04); } }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+
+    .circuit-pulse-slow { stroke-dasharray: 95 1005; animation: signalFlow 16s linear infinite; }
+    .circuit-pulse-reverse { stroke-dasharray: 80 1020; animation: signalFlow 20s linear infinite reverse; }
+    .aurora-blob { animation: auroraDrift 18s ease-in-out infinite; }
+    .animate-ping { animation: ping 1.2s cubic-bezier(0,0,0.2,1) infinite; }
+
+    .bg-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bg-cream { position: absolute; inset: 0; background: linear-gradient(135deg, #FFFDF7, #FEF7DC, #FDEAA8); }
+    .shell { position: relative; z-index: 10; max-width: 980px; margin: 0 auto; padding: 1.5rem 1rem; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; }
+
+    .smvec-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(248, 190, 20, 0.85);
+      border-radius: 1.25rem;
+      box-shadow: 0 18px 42px -14px rgba(248,190,20,0.34), 0 0 24px rgba(245,158,11,0.22), 0 12px 26px -14px rgba(9,25,58,0.22);
+      overflow: hidden;
+      animation: fadeSlideIn 0.28s ease-out;
+    }
+
+    .card-partition {
+      height: 3px; width: 100%; border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(248,190,20,0.25), #F8BE14, #12286C, #F8BE14, rgba(248,190,20,0.25));
+      box-shadow: 0 0 12px rgba(248,190,20,0.55);
+    }
+
+    .header-row { padding: 1.25rem 1.75rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: 1rem; }
+    .emblem-box { width: 56px; height: 56px; border-radius: 0.9rem; background: #fff; border: 1.5px solid #fde68a; padding: 6px; flex-shrink: 0; }
+    .font-display { font-family: var(--font-display); }
+    .text-navy { color: var(--navy); }
+    .text-gold { color: var(--gold); }
+    .text-muted { color: #475569; }
+
+    .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 0.5rem 0.9rem; border-radius: 0.75rem; background: var(--navy); color: #fff; font-size: 0.75rem; font-weight: 700; }
+    .dot-wrap { position: relative; width: 10px; height: 10px; display: flex; }
+    .dot-ping { position: absolute; inset: 0; border-radius: 9999px; background: var(--gold); opacity: 0.75; }
+    .dot-core { position: relative; width: 10px; height: 10px; border-radius: 9999px; background: var(--gold); }
+
+    .body-pad { padding: 1.75rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .meta-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1.5px solid rgba(252,211,77,0.85); }
+    .badge { display: inline-block; padding: 0.25rem 0.65rem; border-radius: 0.5rem; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; background: var(--navy); color: var(--gold); }
+    .meta-box { padding: 0.6rem 1rem; border-radius: 0.75rem; background: #FEF3C7; border: 1.5px solid #fbbf24; text-align: right; }
+
+    .rules-grid { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+    @media (min-width: 640px) { .rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .rule-item { display: flex; gap: 0.85rem; align-items: flex-start; padding: 1rem; border-radius: 0.9rem; background: #FFFFFF; border: 1.5px solid rgba(245,158,11,0.65); box-shadow: 0 6px 16px -8px rgba(9,25,58,0.12); }
+    .rule-num { width: 28px; height: 28px; border-radius: 0.5rem; background: var(--navy); color: var(--gold); font-family: var(--font-display); font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .rule-title { font-family: var(--font-display); font-size: 0.875rem; font-weight: 800; color: var(--navy); margin-bottom: 2px; }
+    .rule-desc { font-size: 0.78rem; color: #475569; line-height: 1.45; }
+
+    .action-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.5rem; }
+    .btn-gold {
+      background: linear-gradient(135deg, #F8BE14 0%, #F59E0B 100%);
+      color: var(--navy-deep); font-family: var(--font-display); font-weight: 800; font-size: 0.95rem;
+      padding: 0.9rem 2rem; border-radius: 0.85rem;
+      box-shadow: 0 10px 24px -6px rgba(245,158,11,0.5), inset 0 1px 0 rgba(255,255,255,0.55);
+      transition: transform 0.14s ease;
+    }
+    .btn-gold:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-royal {
+      background: linear-gradient(135deg, #162E7A 0%, #12286C 55%, #09193A 100%);
+      color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 0.85rem;
+      padding: 0.75rem 1.4rem; border-radius: 0.75rem;
+    }
+    .btn-outline {
+      background: #fff; color: var(--navy); border: 1.5px solid #fbbf24;
+      font-weight: 700; font-size: 0.85rem; padding: 0.7rem 1.2rem; border-radius: 0.75rem;
+    }
+
+    /* Card View Confirmation Modal */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 99; background: rgba(9,25,58,0.78); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    .hidden { display: none !important; }
+    .modal-card { width: 100%; max-width: 500px; }
+    .confirm-check { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.85rem; border-radius: 0.75rem; background: #FFFBEB; border: 1.5px solid var(--navy); cursor: pointer; }
+    .confirm-check input { width: 18px; height: 18px; accent-color: var(--navy); margin-top: 2px; flex-shrink: 0; }
+    .error-text { font-size: 0.78rem; font-weight: 700; color: #b91c1c; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .circuit-pulse-slow, .circuit-pulse-reverse, .aurora-blob { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Diagonal Circuit + 3D Crystal Prism Background -->
+  <div class="bg-layer">
+    <div class="bg-cream"></div>
+    <div class="aurora-blob" style="position:absolute;top:-7rem;left:-6rem;width:500px;height:500px;border-radius:9999px;background:rgba(252,211,77,0.35);filter:blur(120px);"></div>
+    <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="smvecNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#162E7A"/><stop offset="55%" stop-color="#0D2159"/><stop offset="100%" stop-color="#08153B"/>
+        </linearGradient>
+        <linearGradient id="goldSeam" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65"/><stop offset="50%" stop-color="#F8BE14"/><stop offset="100%" stop-color="#FDE047" stop-opacity="0.75"/>
+        </linearGradient>
+      </defs>
+      <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecNavy)"/>
+      <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248,190,20,0.24)"/>
+      <line x1="1110" y1="0" x2="490" y2="900" stroke="url(#goldSeam)" stroke-width="3"/>
+    </svg>
+    <canvas id="crystal-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+    <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g stroke="rgba(13,33,89,0.12)" stroke-width="1.4" fill="none">
+        <path d="M-20 210 H150 L205 265 H345 L385 225 H445"/>
+        <path d="M90 0 V115 L145 170 H265"/>
+      </g>
+      <g stroke="rgba(248,190,20,0.2)" stroke-width="1.4" fill="none">
+        <path d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965"/>
+        <path d="M1260 900 V765 L1205 710 H1080"/>
+      </g>
+      <path class="circuit-pulse-slow" stroke="#0D2159" stroke-width="2.1" fill="none" stroke-opacity="0.55" d="M-20 210 H150 L205 265 H345 L385 225 H445"/>
+      <path class="circuit-pulse-reverse" stroke="#F8BE14" stroke-width="2.2" fill="none" stroke-opacity="0.85" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965"/>
+      <g fill="#FFFDF5" stroke="#0D2159" stroke-width="1.6" opacity="0.65">
+        <circle cx="345" cy="265" r="4"/><circle cx="445" cy="225" r="3.5"/>
+      </g>
+      <g fill="#0D2159" stroke="#F8BE14" stroke-width="1.6" opacity="0.85">
+        <circle cx="1065" cy="565" r="4"/><circle cx="965" cy="605" r="3.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Main Content -->
+  <main class="shell">
+    <!-- Header -->
+    <header class="smvec-card">
+      <div style="display:flex;justify-content:center;">
+        <div style="width:150px;height:6px;border-radius:0 0 9999px 9999px;background:linear-gradient(90deg,#F8BE14,#12286C,#F8BE14);"></div>
+      </div>
+      <div class="header-row">
+        <div class="brand">
+          <div class="emblem-box">
+            <svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;" aria-label="SMVEC Emblem">
+              <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
+              <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
+              <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
+              <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#12286C"/>
+              <path d="M50 53 V91" stroke="#FFF" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFF" stroke-width="2.6" fill="none"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display text-navy" style="font-size:1.3rem;font-weight:800;">Sri Manakula Vinayagar Engineering College</h1>
+            <p class="text-muted" style="font-size:0.8rem;font-weight:600;"><strong class="text-navy">ECE Department</strong> • Proctored Assessment Gate</p>
+          </div>
+        </div>
+        <div class="status-pill">
+          <span class="dot-wrap"><span class="dot-ping animate-ping"></span><span class="dot-core"></span></span>
+          <span>Live Proctoring Active</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="card-partition"></div>
+
+    <!-- Rules & Start Card -->
+    <section class="smvec-card">
+      <div style="height:6px;background:linear-gradient(90deg,#12286C,#F8BE14,#12286C);"></div>
+      <div class="body-pad">
+        <div class="meta-strip">
+          <div>
+            <span id="test-mode-badge" class="badge">Online Assessment</span>
+            <h2 id="test-title" class="font-display text-navy" style="font-size:1.45rem;font-weight:800;margin-top:0.4rem;">Loading Assigned Test...</h2>
+            <p id="test-cohort" class="text-muted" style="font-size:0.82rem;font-weight:600;">Fetching session details from dashboard...</p>
+          </div>
+          <div class="meta-box">
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:#475569;">Duration • Total Marks</div>
+            <div id="test-meta" class="font-display text-navy" style="font-size:1rem;font-weight:800;">-- Mins • -- Marks</div>
+          </div>
+        </div>
+
+        <!-- 5 Essential Rules & Regulations -->
+        <div>
+          <h3 class="font-display text-navy" style="font-size:0.95rem;font-weight:800;margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.04em;">
+            Rules &amp; Regulations (Must Follow)
+          </h3>
+          <div class="rules-grid">
+            <div class="rule-item">
+              <div class="rule-num">1</div>
+              <div>
+                <div class="rule-title">No Tab Switching or Minimizing</div>
+                <div class="rule-desc">Stay inside the assessment fullscreen window at all times. Switching tabs, minimizing, or losing focus is recorded as malpractice.</div>
+              </div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">2</div>
+              <div>
+                <div class="rule-title">Copy, Paste &amp; Shortcuts Disabled</div>
+                <div class="rule-desc">Copying, cutting, pasting, right-clicking, and opening developer tools or browser shortcuts are strictly blocked.</div>
+              </div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">3</div>
+              <div>
+                <div class="rule-title">3-Strike Proctoring Policy</div>
+                <div class="rule-desc">1st violation = Warning • 2nd violation = Warning + live alert to faculty • 3rd violation = Test auto-submits and closes.</div>
+              </div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">4</div>
+              <div>
+                <div class="rule-title">Timed Auto-Submission</div>
+                <div class="rule-desc">The countdown timer starts immediately after confirmation and automatically submits your test when it hits <strong>00:00:00</strong>.</div>
+              </div>
+            </div>
+            <div class="rule-item" style="grid-column: 1 / -1;">
+              <div class="rule-num">5</div>
+              <div>
+                <div class="rule-title">Live Faculty Monitoring &amp; Compulsory Questions</div>
+                <div class="rule-desc">Your current question number and progress are monitored live by staff. All questions marked <strong>Required</strong> must be answered before manual submission.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <span id="gate-status-msg" class="text-muted" style="font-size:0.8rem;font-weight:600;">Ready when you are. Click Start Assessment to review confirmation.</span>
+          <button type="button" id="open-confirm-btn" class="btn-gold">Start Assessment →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CARD VIEW CONFIRMATION MODAL (Backend Authorization Gate) -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="smvec-card modal-card">
+      <div style="height:6px;background:linear-gradient(90deg,#12286C,#F8BE14,#12286C);"></div>
+      <div class="body-pad">
+        <div>
+          <span class="badge">Final Confirmation</span>
+          <h3 class="font-display text-navy" style="font-size:1.25rem;font-weight:800;margin-top:0.35rem;">Begin Proctored Assessment?</h3>
+          <p class="text-muted" style="font-size:0.82rem;margin-top:4px;">Once confirmed, the timer starts immediately and fullscreen proctoring locks the screen.</p>
+        </div>
+
+        <label class="confirm-check">
+          <input type="checkbox" id="confirm-ack-chk" />
+          <span style="font-size:0.8rem;font-weight:700;color:var(--navy);">I have read all 5 rules and authorize live faculty monitoring of my test session.</span>
+        </label>
+
+        <div id="confirm-error" class="error-text hidden"></div>
+
+        <div style="display:flex;justify-content:flex-end;gap:0.75rem;padding-top:0.5rem;border-top:1px solid #fde68a;">
+          <button type="button" id="cancel-confirm-btn" class="btn-outline">Cancel</button>
+          <button type="button" id="proceed-to-test-btn" class="btn-royal" disabled>Confirm &amp; Enter Test →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+
+      // 3D Crystal Prism Background Animation
+      const canvas = $('crystal-3d-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = window.innerWidth, h = window.innerHeight;
+      let mx = 0, my = 0, cmx = 0, cmy = 0;
+      const resize = () => {
+        w = window.innerWidth; h = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => { mx = (e.clientX / w - 0.5) * 2; my = (e.clientY / h - 0.5) * 2; });
+      resize();
+
+      const verts = [{x:0,y:-1.7,z:0}];
+      for (let i=0;i<6;i++){ const a=(i/6)*Math.PI*2; verts.push({x:Math.cos(a),y:-0.9,z:Math.sin(a)}); }
+      for (let i=0;i<6;i++){ const a=(i/6)*Math.PI*2; verts.push({x:Math.cos(a),y:0.9,z:Math.sin(a)}); }
+      verts.push({x:0,y:1.7,z:0});
+      const edges = [];
+      for (let i=0;i<6;i++){ const n=(i+1)%6; edges.push([0,1+i],[1+i,1+n],[1+i,7+i],[7+i,7+n],[13,7+i]); }
+
+      function rot(v, rx, ry, rz) {
+        const y1=v.y*Math.cos(rx)-v.z*Math.sin(rx), z1=v.y*Math.sin(rx)+v.z*Math.cos(rx);
+        const x2=v.x*Math.cos(ry)+z1*Math.sin(ry), z2=-v.x*Math.sin(ry)+z1*Math.cos(ry);
+        return { x: x2*Math.cos(rz)-y1*Math.sin(rz), y: x2*Math.sin(rz)+y1*Math.cos(rz), z: z2 };
+      }
+      function drawPrism(xr, yr, t, colorFront, colorBack, nodeCol, phase, dir) {
+        const cx = xr*w + cmx*20*dir, cy = yr*h + cmy*15*dir, scale = Math.min(w,h)*0.11;
+        const proj = verts.map(v => {
+          const r = rot(v, 0.34+cmy*0.25, t*0.00018*dir+phase+cmx*0.35, -0.22*dir);
+          const p = 5.6/(5.6+r.z);
+          return { x: cx+r.x*scale*p, y: cy+r.y*scale*p, z: r.z };
+        });
+        edges.forEach(([i,j]) => {
+          ctx.beginPath(); ctx.moveTo(proj[i].x,proj[i].y); ctx.lineTo(proj[j].x,proj[j].y);
+          ctx.lineWidth = (proj[i].z+proj[j].z)*0.5 < 0.15 ? 1.4 : 0.85;
+          ctx.strokeStyle = (proj[i].z+proj[j].z)*0.5 < 0.15 ? colorFront : colorBack;
+          ctx.stroke();
+        });
+        proj.forEach(p => { ctx.beginPath(); ctx.arc(p.x,p.y,2.2,0,Math.PI*2); ctx.fillStyle=nodeCol; ctx.fill(); });
+      }
+      function loop(t) {
+        cmx += (mx - cmx)*0.045; cmy += (my - cmy)*0.045;
+        ctx.clearRect(0,0,w,h);
+        if (w >= 768) {
+          drawPrism(0.08, 0.48, t, 'rgba(13,33,89,0.3)', 'rgba(13,33,89,0.1)', '#F59E0B', 0.5, 1);
+          drawPrism(0.92, 0.54, t, 'rgba(248,190,20,0.48)', 'rgba(147,197,253,0.18)', '#F8BE14', 2.2, -1);
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+
+      // Load test handed off by dashboard / staff portal (localStorage)
+      function loadActiveTest() {
+        try {
+          const tests = JSON.parse(localStorage.getItem('smvec_ece_tests_v5') || '[]');
+          const activeId = sessionStorage.getItem('smvec_active_test_id');
+          if (activeId) {
+            const byId = tests.find((t) => t.id === activeId);
+            if (byId) return byId;
+          }
+          return tests.find((t) => t.permissions && t.permissions.staffAuthorized) || tests[0] || null;
+        } catch { return null; }
+      }
+
+      const activeTest = loadActiveTest();
+      if (activeTest) {
+        $('test-title').textContent = activeTest.title || 'SMVEC ECE Assessment';
+        $('test-cohort').textContent = `${activeTest.year || ''} • ${activeTest.semester || ''} • ${activeTest.sections || 'Assigned Section'}`;
+        $('test-meta').textContent = `${activeTest.durationMinutes || 30} Mins • ${activeTest.totalMarks || 0} Marks`;
+        $('test-mode-badge').textContent =
+          activeTest.deliveryMode === 'downloadable-file' ? 'Downloadable Paper' :
+          activeTest.deliveryMode === 'hybrid-both' ? 'Hybrid Assessment' : 'Question-by-Question';
+      } else {
+        $('test-title').textContent = 'No Active Assessment Found';
+        $('test-cohort').textContent = 'Publish a test from the Staff Portal first.';
+        $('open-confirm-btn').disabled = true;
+        $('gate-status-msg').textContent = 'Waiting for staff to authorize an assessment.';
+      }
+
+      // Confirmation Card Logic
+      $('open-confirm-btn').addEventListener('click', () => {
+        $('confirm-ack-chk').checked = false;
+        $('proceed-to-test-btn').disabled = true;
+        $('confirm-error').classList.add('hidden');
+        $('confirm-modal').classList.remove('hidden');
+      });
+      $('cancel-confirm-btn').addEventListener('click', () => $('confirm-modal').classList.add('hidden'));
+      $('confirm-ack-chk').addEventListener('change', (e) => {
+        $('proceed-to-test-btn').disabled = !e.target.checked;
+      });
+
+      // Backend Authorization Hook (Swap body with fetch('/api/exam/authorize') in production)
+      async function verifyBackendAndAuthorize(testId) {
+        // Simulated async backend confirmation
+        await new Promise((res) => setTimeout(res, 250));
+        return {
+          authorized: true,
+          launchToken: 'tk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10),
+          testId,
+          startedAt: Date.now(),
+        };
+      }
+
+      $('proceed-to-test-btn').addEventListener('click', async () => {
+        const btn = $('proceed-to-test-btn');
+        btn.disabled = true;
+        btn.textContent = 'Authorizing...';
+        try {
+          const auth = await verifyBackendAndAuthorize(activeTest.id);
+          if (!auth || !auth.authorized) {
+            throw new Error('Backend did not authorize this test session.');
+          }
+          sessionStorage.setItem('smvec_launch_token', auth.launchToken);
+          sessionStorage.setItem('smvec_active_test_id', auth.testId);
+          window.location.href = 'test_live.html';
+        } catch (err) {
+          $('confirm-error').textContent = err.message || 'Authorization failed. Try again.';
+          $('confirm-error').classList.remove('hidden');
+          btn.disabled = false;
+          btn.textContent = 'Confirm & Enter Test →';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

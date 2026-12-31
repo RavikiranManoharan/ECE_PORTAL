@@ -79,7 +79,7 @@
       left: -6rem;
       width: 520px;
       height: 520px;
-      background-color: rgba(252, 211, 77, 0.4); /* amber-300/40 */
+      background-color: rgba(252, 211, 77, 0.4);
       filter: blur(120px);
     }
 
@@ -88,7 +88,7 @@
       left: 6%;
       width: 420px;
       height: 420px;
-      background-color: rgba(254, 240, 138, 0.5); /* yellow-200/50 */
+      background-color: rgba(254, 240, 138, 0.5);
       filter: blur(110px);
     }
 
@@ -97,7 +97,7 @@
       right: -6%;
       width: 480px;
       height: 480px;
-      background-color: rgba(59, 130, 246, 0.25); /* blue-500/25 */
+      background-color: rgba(59, 130, 246, 0.25);
       filter: blur(120px);
     }
 
@@ -106,14 +106,18 @@
       right: 4%;
       width: 320px;
       height: 320px;
-      background-color: rgba(251, 191, 36, 0.2); /* amber-400/20 */
+      background-color: rgba(251, 191, 36, 0.2);
       filter: blur(100px);
     }
 
     /* Keyframe Animations */
     @keyframes signalFlow {
-      0% { stroke-dashoffset: 1100; }
-      100% { stroke-dashoffset: 0; }
+      0% {
+        stroke-dashoffset: 1000;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
     }
 
     @keyframes auroraDrift {
@@ -146,14 +150,75 @@
       }
     }
 
-    .circuit-pulse-slow {
-      stroke-dasharray: 95 1005;
-      animation: signalFlow 12s linear infinite !important;
+    /* Running Circuit Pulses (uses pathLength="1000" for consistent speed) */
+    .circuit-pulse-navy {
+      stroke: #12286C;
+      stroke-width: 2.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 160 840;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 4px rgba(18, 40, 108, 0.65));
+      animation: signalFlow 6s linear infinite;
     }
 
-    .circuit-pulse-reverse {
-      stroke-dasharray: 85 1015;
-      animation: signalFlow 15s linear infinite reverse !important;
+    .circuit-pulse-navy-2 {
+      stroke: #F59E0B;
+      stroke-width: 2.6;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 130 870;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.75));
+      animation: signalFlow 7.5s linear infinite;
+      animation-delay: -2.2s;
+    }
+
+    .circuit-pulse-navy-3 {
+      stroke: #1E40AF;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 140 860;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 4px rgba(30, 64, 175, 0.6));
+      animation: signalFlow 6.8s linear infinite;
+      animation-delay: -4s;
+    }
+
+    .circuit-pulse-gold {
+      stroke: #F8BE14;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 170 830;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 6px rgba(248, 190, 20, 0.95));
+      animation: signalFlow 6.5s linear infinite reverse;
+    }
+
+    .circuit-pulse-gold-2 {
+      stroke: #93C5FD;
+      stroke-width: 2.6;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 140 860;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 5px rgba(147, 197, 253, 0.85));
+      animation: signalFlow 8s linear infinite reverse;
+      animation-delay: -3s;
+    }
+
+    .circuit-pulse-gold-3 {
+      stroke: #FDE047;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 130 870;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 5px rgba(253, 224, 71, 0.9));
+      animation: signalFlow 7s linear infinite reverse;
+      animation-delay: -1.5s;
     }
 
     .aurora-blob-1 {
@@ -169,7 +234,7 @@
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 42rem; /* max-w-2xl */
+      max-width: 42rem;
     }
 
     .college-name-card {
@@ -190,8 +255,8 @@
     }
 
     .top-tab-bar {
-      width: 11rem; /* w-44 */
-      height: 0.5rem; /* h-2 */
+      width: 11rem;
+      height: 0.5rem;
       border-bottom-left-radius: 9999px;
       border-bottom-right-radius: 9999px;
       background: linear-gradient(90deg, #F8BE14 0%, #12286C 50%, #F8BE14 100%);
@@ -212,7 +277,7 @@
       height: 4rem;
       border-radius: 1rem;
       background-color: #FFFFFF;
-      border: 1px solid #FCD34D; /* amber-300 */
+      border: 1px solid #FCD34D;
       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
       padding: 0.625rem;
       display: flex;
@@ -230,7 +295,7 @@
     /* College Title */
     .college-title {
       margin: 0;
-      font-size: 1.25rem; /* text-xl */
+      font-size: 1.25rem;
       font-weight: 800;
       color: #12286C;
       letter-spacing: -0.025em;
@@ -239,8 +304,8 @@
 
     /* Gold-Navy Divider */
     .divider-accent {
-      width: 6rem; /* w-24 */
-      height: 0.25rem; /* h-1 */
+      width: 6rem;
+      height: 0.25rem;
       border-radius: 9999px;
       background: linear-gradient(90deg, #12286C 0%, #F8BE14 50%, #12286C 100%);
       margin: 0.75rem 0;
@@ -272,13 +337,12 @@
     }
 
     .dept-text {
-      font-size: 0.75rem; /* text-xs */
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.025em;
       color: #12286C;
     }
 
-    /* Responsive Breakpoints (matching Tailwind sm / md) */
     @media (min-width: 640px) {
       .smvec-portal-body {
         padding: 2rem;
@@ -294,17 +358,17 @@
       }
 
       .college-title {
-        font-size: 1.5rem; /* text-2xl */
+        font-size: 1.5rem;
       }
 
       .dept-text {
-        font-size: 0.875rem; /* text-sm */
+        font-size: 0.875rem;
       }
     }
 
     @media (min-width: 768px) {
       .college-title {
-        font-size: 1.875rem; /* text-3xl */
+        font-size: 1.875rem;
       }
     }
   </style>
@@ -342,48 +406,37 @@
     <canvas id="smvec-prism-canvas" class="bg-canvas"></canvas>
 
     <svg data-smvec-parallax="0.015" class="smvec-parallax-layer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="navyCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#12286C" stop-opacity="0" />
-          <stop offset="50%" stop-color="#12286C" stop-opacity="0.65" />
-          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="goldCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#F8BE14" stop-opacity="0" />
-          <stop offset="50%" stop-color="#F8BE14" stop-opacity="0.95" />
-          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-
-      <!-- Left / Upper Navy Circuit Traces & Hollow End Dots -->
-      <g stroke="rgba(18, 40, 108, 0.18)" stroke-width="1.5" fill="none">
+      <!-- Left / Upper Navy Circuit Base Traces & Hollow End Dots -->
+      <g stroke="rgba(18, 40, 108, 0.22)" stroke-width="1.6" fill="none">
         <path d="M-20 210 H150 L205 265 H345 L385 225 H445" />
         <path d="M-20 255 H125 L180 310 H315" />
         <path d="M90 0 V115 L145 170 H265" />
       </g>
-      <g fill="none" stroke="rgba(18, 40, 108, 0.42)" stroke-width="1.8">
+      <g fill="none" stroke="rgba(18, 40, 108, 0.55)" stroke-width="2">
         <circle cx="445" cy="225" r="4.5" />
         <circle cx="315" cy="310" r="4.5" />
         <circle cx="265" cy="170" r="4.5" />
       </g>
-      <g stroke="url(#navyCircuitPulse)" stroke-width="2.4" fill="none" stroke-linecap="round">
-        <path class="circuit-pulse-slow" d="M-20 210 H150 L205 265 H345 L385 225 H445" />
-      </g>
+      <!-- Left / Upper Running Pulses -->
+      <path pathLength="1000" class="circuit-pulse-navy" d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+      <path pathLength="1000" class="circuit-pulse-navy-2" d="M-20 255 H125 L180 310 H315" />
+      <path pathLength="1000" class="circuit-pulse-navy-3" d="M90 0 V115 L145 170 H265" />
 
-      <!-- Right / Lower Gold Circuit Traces & Hollow End Dots -->
-      <g stroke="rgba(248, 190, 20, 0.26)" stroke-width="1.5" fill="none">
+      <!-- Right / Lower Gold Circuit Base Traces & Hollow End Dots -->
+      <g stroke="rgba(248, 190, 20, 0.30)" stroke-width="1.6" fill="none">
         <path d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
         <path d="M1460 670 H1290 L1235 615 H1100" />
         <path d="M1260 900 V765 L1205 710 H1080" />
       </g>
-      <g fill="none" stroke="rgba(248, 190, 20, 0.72)" stroke-width="1.8">
+      <g fill="none" stroke="rgba(248, 190, 20, 0.8)" stroke-width="2">
         <circle cx="965" cy="605" r="4.5" />
         <circle cx="1100" cy="615" r="4.5" />
         <circle cx="1080" cy="710" r="4.5" />
       </g>
-      <g stroke="url(#goldCircuitPulse)" stroke-width="2.5" fill="none" stroke-linecap="round">
-        <path class="circuit-pulse-reverse" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
-      </g>
+      <!-- Right / Lower Running Pulses -->
+      <path pathLength="1000" class="circuit-pulse-gold" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+      <path pathLength="1000" class="circuit-pulse-gold-2" d="M1460 670 H1290 L1235 615 H1100" />
+      <path pathLength="1000" class="circuit-pulse-gold-3" d="M1260 900 V765 L1205 710 H1080" />
     </svg>
   </div>
 

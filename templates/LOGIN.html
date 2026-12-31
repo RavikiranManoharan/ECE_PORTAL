@@ -6,12 +6,6 @@
   <title>SMVEC ECE | Student Career Development Portal — Login</title>
 
   <style>
-<<<<<<< HEAD
-    /* =========================================================
-       100% OFFLINE LOCAL FONT STACKS & CSS RESET
-       (Replaces Google Fonts & Tailwind CSS CDN)
-       ========================================================= */
-=======
     /* Loading Spinner inside Submit Button */
     .spinner {
       width: 16px;
@@ -30,7 +24,6 @@
     }
 
     /* Cursor specular sheen coordinates */
->>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
     :root {
       --sheen-x: 50%;
       --sheen-y: 50%;
@@ -350,7 +343,7 @@
       transition-duration: 150ms;
     }
 
-    /* Hover States */
+    /* Hover & Disabled States */
     .hover\:text-\[\#09193A\]:hover { color: #09193A; }
     .hover\:text-\[\#B45309\]:hover { color: #B45309; }
     .hover\:bg-amber-50:hover { background-color: #fffbeb; }
@@ -359,6 +352,8 @@
     .hover\:from-\[\#1E3A8A\]:hover {
       background-image: linear-gradient(to right, #1E3A8A, #0D2159);
     }
+    .disabled\:opacity-75:disabled { opacity: 0.75; }
+    .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
 
     /* Responsive Breakpoint (sm: 640px) */
     @media (min-width: 640px) {
@@ -386,14 +381,14 @@
        WITH SOFT AURORA BLOBS, 3D ISOMETRIC PRISMS & ECE PCB CIRCUIT RIBBONS
        ========================================================= -->
   <div id="parallax-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <!-- Base Warm Golden-Cream Canvas (62% Upper-Left / Main Area) -->
+    <!-- Base Warm Golden-Cream Canvas -->
     <div class="absolute inset-0 bg-gradient-to-br from-[#FFFDF7] via-[#FEF7DC] to-[#FDEAA8]"></div>
 
     <!-- Soft Aurora Blobs (Golden Cream Region) -->
     <div class="aurora-blob-1 absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-amber-300/35 blur-[120px]"></div>
     <div class="aurora-blob-2 absolute top-[35%] left-[8%] w-[420px] h-[420px] rounded-full bg-yellow-200/45 blur-[110px]"></div>
 
-    <!-- Asymmetric Diagonal Partition Wedge (~38% Lower-Right Deep Royal Navy) & Glowing Amber Seam -->
+    <!-- Asymmetric Diagonal Partition Wedge & Glowing Amber Seam -->
     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="smvecDiagonalNavy" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -408,13 +403,8 @@
         </linearGradient>
       </defs>
 
-      <!-- Asymmetric Diagonal Polygon (Starts ~76% along top edge, sweeps to ~34% along bottom edge) -->
       <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecDiagonalNavy)" />
-
-      <!-- Soft Translucent Gold-Tinted Accent Ribbon Parallel to the Diagonal -->
       <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248, 190, 20, 0.24)" />
-
-      <!-- Crisp Golden-Amber Diagonal Divider Line -->
       <line x1="1110" y1="0" x2="490" y2="900" stroke="url(#diagonalGoldSeam)" stroke-width="3" />
     </svg>
 
@@ -422,10 +412,10 @@
     <div class="aurora-blob-1 absolute bottom-[-10%] right-[-6%] w-[480px] h-[480px] rounded-full bg-blue-500/20 blur-[120px]"></div>
     <div class="aurora-blob-2 absolute top-[22%] right-[4%] w-[320px] h-[320px] rounded-full bg-amber-400/15 blur-[100px]"></div>
 
-    <!-- Interactive 3D Isometric Crystal Prisms Canvas (Flanking Left & Right Open Spaces) -->
+    <!-- Interactive 3D Isometric Crystal Prisms Canvas -->
     <canvas id="crystal-3d-canvas" class="absolute inset-0 w-full h-full"></canvas>
 
-    <!-- ECE PCB Circuit Ribbons (Subtle Left Golden-Area Traces & Right Navy-Area Traces) -->
+    <!-- ECE PCB Circuit Ribbons -->
     <svg data-parallax-depth="0.012" class="parallax-layer w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
         <linearGradient id="navyCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -488,7 +478,7 @@
         </div>
 
         <!-- =====================================================
-             SECTION 1: LOGIN VIEW (Hidden if user is already logged in)
+             SECTION 1: LOGIN VIEW
              ===================================================== -->
         <div id="loginView" class="relative z-20 px-6 sm:px-9 pt-7 pb-8 {% if user %}hidden{% endif %}">
 
@@ -539,7 +529,8 @@
           <div id="alertBox" class="hidden mb-4 p-3 rounded-xl text-xs font-medium border"></div>
 
           <div id="recoveryMessage" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800"></div>
-          <br id="bbr" class="hidden">
+          <br id="bbr" class="hidden" />
+
           <!-- Login Form -->
           <form id="loginForm" class="space-y-4" novalidate>
             <!-- User ID Input -->
@@ -550,7 +541,7 @@
               <input
                 id="userIdInput"
                 type="text"
-                placeholder="e.g., 23EC045 or student@smvec.ac.in"
+                placeholder="e.g., 24UEC199"
                 class="input-field w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm font-medium focus:outline-none transition"
                 required
               />
@@ -572,7 +563,6 @@
                   class="input-field w-full pl-4 pr-12 py-3 rounded-xl bg-white border border-slate-200 text-sm font-medium focus:outline-none transition"
                   required
                 />
-<<<<<<< HEAD
                 <button type="button" id="togglePasswordBtn" aria-label="Show password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-[#09193A] cursor-pointer">
                   <!-- Eye Open SVG (shown when password is hidden) -->
                   <svg id="eyeOpenIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -585,14 +575,6 @@
                     <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
                     <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
                     <line x1="1" y1="1" x2="23" y2="23" />
-=======
-                <button type="button" id="togglePasswordBtn" class="absolute inset-y-0 right-0 pr-3.5 text-xs font-bold text-slate-500 hover:text-[#09193A] cursor-pointer">
-                  <svg id="eyeOpen" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-                  </svg>
-                  <svg id="eyeClosed" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
->>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
                   </svg>
                 </button>
               </div>
@@ -607,12 +589,8 @@
           </form>
         </div>
 
-<<<<<<< HEAD
-
-=======
->>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
         <!-- =====================================================
-             SECTION 3: LOGGED-IN DASHBOARD VIEW
+             SECTION 2: LOGGED-IN DASHBOARD VIEW
              ===================================================== -->
         <div id="dashboardView" class="relative z-20 p-6 sm:p-8 {% if not user %}hidden{% endif %}">
           <!-- Top User Header & Sign Out Button -->
@@ -681,29 +659,18 @@
   </main>
 
   <!-- =========================================================
-       CLEAN, SIMPLE JAVASCRIPT FOR UI, 3D ANIMATION & FLASK API
+       JAVASCRIPT FOR UI, 3D ANIMATION & FLASK API
        ========================================================= -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-<<<<<<< HEAD
-      // 1. Role-specific input labels and button text (keys match data-role values)
-=======
-      
-      // 1. Role-specific input labels and button text
->>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
       const roleSettings = {
-        Student:              { label: 'Register Number / Roll No.', placeholder: 'e.g., 23EC045 or student@smvec.ac.in', btn: 'Sign In to Student Portal' },
+        Student:              { label: 'Register Number / Roll No.', placeholder: 'e.g., 24UEC199', btn: 'Sign In to Student Portal' },
         Faculty:              { label: 'Faculty ID / Official Email', placeholder: 'e.g., FAC-ECE-108 or faculty@smvec.ac.in', btn: 'Sign In to Faculty Portal' },
         Placement_Cordinator: { label: 'Coordinator ID / Email', placeholder: 'e.g., PLC-ECE-02 or placement@smvec.ac.in', btn: 'Sign In to Placement Portal' },
         HOD:                  { label: 'HOD Official ID / Email', placeholder: 'e.g., HOD-ECE or hod.ece@smvec.ac.in', btn: 'Sign In to HOD Portal' },
         Admin:                { label: 'Administrator ID / Email', placeholder: 'e.g., ADMIN-ECE or admin@smvec.ac.in', btn: 'Sign In to Admin Portal' }
       };
 
-<<<<<<< HEAD
-      // Track the currently selected role tab
-=======
-      // Track the currently selected role tab (matches keys in roleSettings)
->>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
       let activeRole = 'Student';
 
       // Grab HTML elements
@@ -715,14 +682,11 @@
       const userIdInput = document.getElementById('userIdInput');
       const passwordInput = document.getElementById('passwordInput');
       const togglePasswordBtn = document.getElementById('togglePasswordBtn');
-<<<<<<< HEAD
       const eyeOpenIcon = document.getElementById('eyeOpenIcon');
       const eyeClosedIcon = document.getElementById('eyeClosedIcon');
-=======
-      const eyeOpen = document.getElementById('eyeOpen');
-      const eyeClosed = document.getElementById('eyeClosed');
->>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
       const alertBox = document.getElementById('alertBox');
+      const recoveryMessage = document.getElementById('recoveryMessage');
+      const bbr = document.getElementById('bbr');
 
       // Submit button & spinner elements
       const loginSubmitBtn = document.getElementById('loginSubmitBtn');
@@ -734,12 +698,12 @@
       const loginView = document.getElementById('loginView');
       const dashboardView = document.getElementById('dashboardView');
 
-      // 2. Keep login card still (no cursor tilt or hover motion)
+      // Keep login card still
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       loginCard.classList.add('portal-card-reset');
       loginCard.style.transform = 'none';
 
-      // 3. Slow 3D Isometric Crystal Prisms & Parallax in Open Diagonal Spaces
+      // 3D Isometric Crystal Prisms & Parallax
       let targetMouseX = 0;
       let targetMouseY = 0;
       let currentMouseX = 0;
@@ -945,7 +909,7 @@
       }
       requestAnimationFrame(animateBackground);
 
-      // 4. Helper function to display error or success messages
+      // Helper function to display error or success messages
       function showAlert(message, isError = true) {
         alertBox.textContent = message;
         alertBox.className = isError
@@ -953,7 +917,7 @@
           : 'mb-4 p-3 rounded-xl text-xs font-medium border bg-emerald-50 border-emerald-200 text-emerald-800';
       }
 
-      // 5. Switch portal role tabs
+      // Switch portal role tabs
       roleButtons.forEach((button) => {
         button.addEventListener('click', () => {
           activeRole = button.dataset.role;
@@ -967,50 +931,46 @@
           userIdInput.placeholder = roleSettings[activeRole].placeholder;
           loginBtnLabel.textContent = roleSettings[activeRole].btn;
           alertBox.classList.add('hidden');
+          recoveryMessage.classList.add('hidden');
+          bbr.classList.add('hidden');
         });
       });
 
-      // 6. Toggle password visibility (Eye / Striked Eye)
+      // Toggle password visibility (Eye / Striked Eye)
       togglePasswordBtn.addEventListener('click', () => {
-<<<<<<< HEAD
         const isHidden = passwordInput.type === 'password';
         passwordInput.type = isHidden ? 'text' : 'password';
         eyeOpenIcon.classList.toggle('hidden', isHidden);
         eyeClosedIcon.classList.toggle('hidden', !isHidden);
         togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
-=======
-        const isPassword = passwordInput.type === 'password';
-        passwordInput.type = isPassword ? 'text' : 'password';
-        eyeOpen.classList.toggle('hidden', isPassword);
-        eyeClosed.classList.toggle('hidden', !isPassword);
->>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
       });
 
-      // 7. Handle Login Form submission -> Send data to Flask /api/login
+      // Handle Login Form submission -> Send data to Flask /api/login
       document.getElementById('loginForm').addEventListener('submit', async (event) => {
         event.preventDefault();
         alertBox.classList.add('hidden');
+        recoveryMessage.classList.add('hidden');
+        bbr.classList.add('hidden');
 
         const userId = userIdInput.value.trim();
         const password = passwordInput.value.trim();
 
-<<<<<<< HEAD
-        loginBtnLabel.textContent = 'Authenticating...';
-=======
-        let pattern = /^\d{2}uec\d{3}$/;
-        var checkFlag = 0;
-        console.log(checkFlag);
-        if(!pattern.test(userId) && activeRole=="Student"){
-          checkFlag=1;
+        const studentPattern = /^\d{2}uec\d{3}$/i;
+        if (activeRole === 'Student' && !studentPattern.test(userId)) {
+          recoveryMessage.className = 'mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700';
+          recoveryMessage.textContent = 'Please Enter a Valid Register Number Eg: 24UEC199.';
+          recoveryMessage.classList.remove('hidden');
+          bbr.classList.remove('hidden');
+          return;
         }
-        
->>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
 
+        // Show spinner, update text, hide arrow, and disable button
+        loginSubmitBtn.disabled = true;
+        loginSpinner.classList.remove('hidden');
+        loginBtnArrow.classList.add('hidden');
+        loginBtnLabel.textContent = 'Authenticating...';
 
-       
-
-        if(!checkFlag){
-          try {
+        try {
           const response = await fetch('/api/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1034,43 +994,28 @@
           showAlert('Cannot connect to Flask server. Make sure app.py is running.');
         } finally {
           // Always restore button state once the request finishes
-        }
-
           loginSubmitBtn.disabled = false;
           loginSpinner.classList.add('hidden');
           loginBtnArrow.classList.remove('hidden');
           loginBtnLabel.textContent = roleSettings[activeRole].btn;
-
-           // Show spinner, update text, hide arrow, and disable button
-        loginSubmitBtn.disabled = true;
-        loginSpinner.classList.remove('hidden');
-        loginBtnArrow.classList.add('hidden');
-        loginBtnLabel.textContent = 'Authenticating ';
         }
-        else{
-            recoveryMessage.className = 'mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700';
-            recoveryMessage.textContent = 'Please Enter a Valid Register Number Eg: 24UEC199.';
-            recoveryMessage.classList.remove('hidden');
-            bbr.classList.remove('hidden');
-            return;
-        }
-        
       });
 
-      // 8. Handle Sign Out -> Clear Flask session via /api/logout
+      // Handle Sign Out -> Clear Flask session via /api/logout
       document.getElementById('logoutBtn')?.addEventListener('click', async () => {
-        await fetch('/api/logout', { method: 'POST' });
-        // window.history.pushState({}, '', '/');
+        try {
+          await fetch('/api/logout', { method: 'POST' });
+        } catch (error) {
+          // Ignore network error on logout reset
+        }
 
         passwordInput.value = '';
-<<<<<<< HEAD
         passwordInput.type = 'password';
         eyeOpenIcon.classList.remove('hidden');
         eyeClosedIcon.classList.add('hidden');
         togglePasswordBtn.setAttribute('aria-label', 'Show password');
-=======
-        userIdInput.value='';
->>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
+        userIdInput.value = '';
+
         dashboardView.classList.add('hidden');
         loginView.classList.remove('hidden');
         loginSubmitBtn.disabled = false;
@@ -1079,43 +1024,13 @@
         loginBtnLabel.textContent = roleSettings[activeRole].btn;
         recoveryMessage.classList.add('hidden');
         bbr.classList.add('hidden');
-
+        alertBox.classList.add('hidden');
       });
 
-      // 9. Handle Forgot Password navigation
+      // Handle Forgot Password navigation
       document.getElementById('openRecoveryBtn')?.addEventListener('click', () => {
         window.location.href = '/api/recover';
       });
-<<<<<<< HEAD
-
-      const backToLoginBtn = document.getElementById('backToLoginBtn');
-      if (backToLoginBtn) {
-        backToLoginBtn.addEventListener('click', () => {
-          if (recoveryView) recoveryView.classList.add('hidden');
-          loginView.classList.remove('hidden');
-        });
-      }
-
-      const recoveryForm = document.getElementById('recoveryForm');
-      if (recoveryForm) {
-        recoveryForm.addEventListener('submit', async (event) => {
-          event.preventDefault();
-          const recoveryId = document.getElementById('recoveryInput').value.trim();
-          const recoveryMessage = document.getElementById('recoveryMessage');
-
-          const response = await fetch('/api/recover', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ role: activeRole, recoveryId: recoveryId })
-          });
-
-          const result = await response.json();
-          recoveryMessage.textContent = result.message;
-          recoveryMessage.classList.remove('hidden');
-        });
-      }
-=======
->>>>>>> c5f0b7b7de4d50a6a66431da0dcc38ff51a8f594
     });
   </script>
 </body>

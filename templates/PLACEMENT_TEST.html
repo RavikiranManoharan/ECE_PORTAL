@@ -4,41 +4,67 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SMVEC ECE | Placement &amp; Assessment Suite</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- SheetJS for real .xlsx / .xls / .csv parsing in browser -->
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            smvec: {
-              navy: '#09193A',
-              royal: '#12286C',
-              cobalt: '#1E3A8A',
-              gold: '#F8BE14',
-              amber: '#F59E0B',
-              ivory: '#FFFDF5',
-            }
-          }
-        }
-      }
-    }
-  </script>
+
   <style>
-    body {
-      background-color: #FFFBEB;
-      overflow-x: hidden;
-      min-height: 100vh;
+    /* =========================================================
+       100% OFFLINE LOCAL FONT STACKS & CSS RESET
+       (Replaces Google Fonts, Tailwind CSS CDN & SheetJS CDN)
+       ========================================================= */
+    :root {
+      --sheen-x: 50%;
+      --sheen-y: 50%;
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
     }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      font-family: var(--font-sans);
+    }
+
+    body {
+      background-color: #FFFBEB;
+      color: #1e293b;
+      overflow-x: hidden;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: #fcd34d;
+      color: #09193A;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 100%;
+      line-height: inherit;
+      color: inherit;
+      border: 0;
+      background: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    svg, img {
+      display: block;
+    }
+
+    /* =========================================================
+       CUSTOM ANIMATIONS & MATCHED PORTAL CARD STYLES
+       ========================================================= */
     @keyframes signalFlow {
       0% { stroke-dashoffset: 1100; }
       100% { stroke-dashoffset: 0; }
@@ -64,6 +90,17 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    @keyframes ping {
+      75%, 100% {
+        transform: scale(2);
+        opacity: 0;
+      }
+    }
+
+    .animate-ping {
+      animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
     .circuit-pulse-slow {
       stroke-dasharray: 95 1005;
       animation: signalFlow 16s linear infinite;
@@ -80,6 +117,7 @@
     .smvec-card {
       background: rgba(255, 253, 245, 0.97);
       backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1.5px solid rgba(248, 190, 20, 0.8);
       box-shadow:
         0 18px 42px -14px rgba(248, 190, 20, 0.34),
@@ -174,6 +212,338 @@
       animation: fadeSlideIn 0.24s ease-out;
     }
 
+    /* =========================================================
+       EMBEDDED UTILITY CLASSES (1:1 OFFLINE MATCH FOR TAILWIND)
+       ========================================================= */
+    .font-display { font-family: var(--font-display); }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .items-stretch { align-items: stretch; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .self-start { align-self: flex-start; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+
+    .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+
+    .relative { position: relative; }
+    .fixed { position: fixed; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .z-0 { z-index: 0; }
+    .z-10 { z-index: 10; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .object-contain { object-fit: contain; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-pre-line { white-space: pre-line; }
+
+    /* Background positioning & blur helpers */
+    .-top-28 { top: -7rem; }
+    .-left-24 { left: -6rem; }
+    .top-\[35\%\] { top: 35%; }
+    .left-\[8\%\] { left: 8%; }
+    .bottom-\[-10\%\] { bottom: -10%; }
+    .right-\[-6\%\] { right: -6%; }
+    .top-\[22\%\] { top: 22%; }
+    .right-\[4\%\] { right: 4%; }
+    .blur-\[100px\] { filter: blur(100px); }
+    .blur-\[110px\] { filter: blur(110px); }
+    .blur-\[120px\] { filter: blur(120px); }
+    .backdrop-blur-xs { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .opacity-75 { opacity: 0.75; }
+
+    /* Sizing */
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .w-2\.5 { width: 0.625rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .w-4 { width: 1rem; }
+    .h-4 { height: 1rem; }
+    .w-7 { width: 1.75rem; }
+    .h-7 { height: 1.75rem; }
+    .w-14 { width: 3.5rem; }
+    .h-14 { height: 3.5rem; }
+    .w-24 { width: 6rem; }
+    .h-9 { height: 2.25rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .w-40 { width: 10rem; }
+    .w-\[320px\] { width: 320px; }
+    .h-\[320px\] { height: 320px; }
+    .w-\[420px\] { width: 420px; }
+    .h-\[420px\] { height: 420px; }
+    .w-\[480px\] { width: 480px; }
+    .h-\[480px\] { height: 480px; }
+    .w-\[520px\] { width: 520px; }
+    .h-\[520px\] { height: 520px; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[115px\] { min-width: 115px; }
+    .min-w-\[700px\] { min-width: 700px; }
+    .min-w-\[720px\] { min-width: 720px; }
+    .min-h-\[115px\] { min-height: 115px; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-h-36 { max-height: 9rem; }
+    .max-h-44 { max-height: 11rem; }
+    .max-h-52 { max-height: 13rem; }
+    .max-h-96 { max-height: 24rem; }
+
+    /* Spacing */
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-4 { padding-bottom: 1rem; }
+
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+
+    /* Borders & Radius */
+    .border { border-width: 1px; border-style: solid; border-color: #e2e8f0; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-dashed { border-style: dashed; }
+    .border-collapse { border-collapse: collapse; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-amber-200\/90 { border-color: rgba(253, 230, 138, 0.9); }
+    .border-amber-300 { border-color: #fcd34d; }
+    .border-amber-300\/80 { border-color: rgba(252, 211, 77, 0.8); }
+    .border-amber-300\/90 { border-color: rgba(252, 211, 77, 0.9); }
+    .border-amber-400 { border-color: #fbbf24; }
+    .border-amber-400\/80 { border-color: rgba(251, 191, 36, 0.8); }
+    .border-amber-400\/85 { border-color: rgba(251, 191, 36, 0.85); }
+    .border-amber-400\/90 { border-color: rgba(251, 191, 36, 0.9); }
+    .border-\[\#12286C\] { border-color: #12286C; }
+    .border-\[\#F8BE14\] { border-color: #F8BE14; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; border-top-style: solid; }
+    .divide-amber-200\/70 > :not([hidden]) ~ :not([hidden]) { border-top-color: rgba(253, 230, 138, 0.7); }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-\[26px\] { border-radius: 26px; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-b-full { border-bottom-left-radius: 9999px; border-bottom-right-radius: 9999px; }
+
+    /* Backgrounds & Gradients */
+    .bg-white { background-color: #ffffff; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-\[\#FFFDF5\] { background-color: #FFFDF5; }
+    .bg-\[\#FFFBEB\] { background-color: #FFFBEB; }
+    .bg-\[\#FFFBEB\]\/90 { background-color: rgba(255, 251, 235, 0.9); }
+    .bg-\[\#FEF3C7\] { background-color: #FEF3C7; }
+    .bg-\[\#FEF3C7\]\/80 { background-color: rgba(254, 243, 199, 0.8); }
+    .bg-\[\#F8BE14\] { background-color: #F8BE14; }
+    .bg-\[\#12286C\] { background-color: #12286C; }
+    .bg-\[\#09193A\]\/60 { background-color: rgba(9, 25, 58, 0.6); }
+    .bg-amber-300\/35 { background-color: rgba(252, 211, 77, 0.35); }
+    .bg-amber-400\/15 { background-color: rgba(251, 191, 36, 0.15); }
+    .bg-yellow-200\/45 { background-color: rgba(254, 240, 138, 0.45); }
+    .bg-blue-500\/20 { background-color: rgba(59, 130, 246, 0.2); }
+
+    .bg-gradient-to-br {
+      background-image: linear-gradient(to bottom right, #FFFDF7, #FEF7DC, #FDEAA8);
+    }
+    .bg-gradient-to-r.from-\[\#F8BE14\] {
+      background-image: linear-gradient(to right, #F8BE14, #0D2159, #F8BE14);
+    }
+    .bg-gradient-to-r.from-\[\#12286C\] {
+      background-image: linear-gradient(to right, #12286C, #F8BE14, #12286C);
+    }
+
+    /* Typography */
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-\[10px\] { font-size: 10px; line-height: 1.4; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.4; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .underline { text-decoration-line: underline; }
+
+    /* Text Colors */
+    .text-white { color: #ffffff; }
+    .text-blue-100 { color: #dbeafe; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-amber-500 { color: #f59e0b; }
+    .text-\[\#09193A\] { color: #09193A; }
+    .text-\[\#12286C\] { color: #12286C; }
+    .text-\[\#F8BE14\] { color: #F8BE14; }
+
+    .accent-\[\#12286C\] { accent-color: #12286C; }
+
+    /* File Input Button Styling */
+    input[type="file"]::file-selector-button {
+      margin-right: 0.75rem;
+      padding: 0.5rem 0.875rem;
+      border-radius: 0.5rem;
+      border: 0;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: #12286C;
+      color: #F8BE14;
+      cursor: pointer;
+    }
+
+    /* Shadows & Transitions */
+    .shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04); }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
+    .transition {
+      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+
+    /* Hover States */
+    .hover\:bg-amber-50:hover { background-color: #fffbeb; }
+    .hover\:bg-amber-100\/80:hover { background-color: rgba(254, 243, 199, 0.8); }
+    .hover\:bg-amber-200:hover { background-color: #fde68a; }
+    .hover\:bg-\[\#FFFBEB\]\/90:hover { background-color: rgba(255, 251, 235, 0.9); }
+    .hover\:bg-\[\#1E3A8A\]:hover { background-color: #1E3A8A; }
+    .hover\:border-\[\#12286C\]:hover { border-color: #12286C; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:flex-col { flex-direction: column; }
+      .sm\:items-start { align-items: flex-start; }
+      .sm\:items-center { align-items: center; }
+      .sm\:items-end { align-items: flex-end; }
+      .sm\:self-auto { align-self: auto; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:col-span-1 { grid-column: span 1 / span 1; }
+      .sm\:w-16 { width: 4rem; }
+      .sm\:h-16 { height: 4rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:p-7 { padding: 1.75rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .md\:col-span-3 { grid-column: span 3 / span 3; }
+      .md\:col-span-6 { grid-column: span 6 / span 6; }
+      .md\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:items-center { align-items: center; }
+      .lg\:justify-between { justify-content: space-between; }
+      .lg\:justify-end { justify-content: flex-end; }
+      .lg\:self-center { align-self: center; }
+      .lg\:w-auto { width: auto; }
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .circuit-pulse-slow,
       .circuit-pulse-reverse,
@@ -186,17 +556,25 @@
 </head>
 <body class="text-slate-800 antialiased selection:bg-amber-300 selection:text-[#09193A] relative">
 
-  <!-- BACKGROUND -->
+  <!-- =========================================================
+       ASYMMETRIC DIAGONAL SPLIT BACKGROUND (~62% GOLDEN CREAM / ~38% ROYAL NAVY)
+       WITH SOFT AURORA BLOBS, 3D ISOMETRIC PRISMS & ECE PCB CIRCUIT RIBBONS
+       (Matched directly with the Login Portal Reference UI)
+       ========================================================= -->
   <div id="parallax-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <!-- Base Warm Golden-Cream Canvas (62% Upper-Left / Main Area) -->
     <div class="absolute inset-0 bg-gradient-to-br from-[#FFFDF7] via-[#FEF7DC] to-[#FDEAA8]"></div>
-    <div class="aurora-blob-1 absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-amber-300/35 blur-[120px]"></div>
-    <div class="aurora-blob-2 absolute top-[35%] left-[6%] w-[420px] h-[420px] rounded-full bg-yellow-200/45 blur-[110px]"></div>
 
+    <!-- Soft Aurora Blobs (Golden Cream Region) -->
+    <div class="aurora-blob-1 absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-amber-300/35 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[35%] left-[8%] w-[420px] h-[420px] rounded-full bg-yellow-200/45 blur-[110px]"></div>
+
+    <!-- Asymmetric Diagonal Partition Wedge (~38% Lower-Right Deep Royal Navy) & Glowing Amber Seam -->
     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="smvecDiagonalNavy" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#162E7A" />
-          <stop offset="55%" stop-color="#12286C" />
+          <stop offset="55%" stop-color="#0D2159" />
           <stop offset="100%" stop-color="#08153B" />
         </linearGradient>
         <linearGradient id="diagonalGoldSeam" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -205,21 +583,30 @@
           <stop offset="100%" stop-color="#FDE047" stop-opacity="0.75" />
         </linearGradient>
       </defs>
+
+      <!-- Asymmetric Diagonal Polygon (Starts ~76% along top edge, sweeps to ~34% along bottom edge) -->
       <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecDiagonalNavy)" />
+
+      <!-- Soft Translucent Gold-Tinted Accent Ribbon Parallel to the Diagonal -->
       <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248, 190, 20, 0.24)" />
+
+      <!-- Crisp Golden-Amber Diagonal Divider Line -->
       <line x1="1110" y1="0" x2="490" y2="900" stroke="url(#diagonalGoldSeam)" stroke-width="3" />
     </svg>
 
+    <!-- Soft Aurora Glow Inside the Royal Navy Diagonal Wedge -->
     <div class="aurora-blob-1 absolute bottom-[-10%] right-[-6%] w-[480px] h-[480px] rounded-full bg-blue-500/20 blur-[120px]"></div>
     <div class="aurora-blob-2 absolute top-[22%] right-[4%] w-[320px] h-[320px] rounded-full bg-amber-400/15 blur-[100px]"></div>
 
+    <!-- Interactive 3D Isometric Crystal Prisms Canvas (Flanking Left & Right Open Spaces) -->
     <canvas id="crystal-3d-canvas" class="absolute inset-0 w-full h-full"></canvas>
 
+    <!-- ECE PCB Circuit Ribbons (Subtle Left Golden-Area Traces & Right Navy-Area Traces) -->
     <svg data-parallax-depth="0.012" class="parallax-layer w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
         <linearGradient id="navyCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#12286C" stop-opacity="0" />
-          <stop offset="50%" stop-color="#12286C" stop-opacity="0.55" />
+          <stop offset="0%" stop-color="#0D2159" stop-opacity="0" />
+          <stop offset="50%" stop-color="#0D2159" stop-opacity="0.55" />
           <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
         </linearGradient>
         <linearGradient id="goldCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -228,7 +615,9 @@
           <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
         </linearGradient>
       </defs>
-      <g stroke="rgba(18, 40, 108, 0.11)" stroke-width="1.4" fill="none">
+
+      <!-- Upper-Left Sunlit Cream Side: Delicate ECE PCB Traces -->
+      <g stroke="rgba(13, 33, 89, 0.11)" stroke-width="1.4" fill="none">
         <path d="M-20 210 H150 L205 265 H345 L385 225 H445" />
         <path d="M-20 255 H125 L180 310 H315" />
         <path d="M90 0 V115 L145 170 H265" />
@@ -236,6 +625,13 @@
       <g stroke="url(#navyCircuitPulse)" stroke-width="2" fill="none" stroke-linecap="round">
         <path class="circuit-pulse-slow" d="M-20 210 H150 L205 265 H345 L385 225 H445" />
       </g>
+      <g fill="#FFFDF5" stroke="#0D2159" stroke-width="1.6" opacity="0.65">
+        <circle cx="345" cy="265" r="4" />
+        <circle cx="445" cy="225" r="3.5" />
+        <circle cx="265" cy="170" r="3.5" />
+      </g>
+
+      <!-- Lower-Right Royal Navy Wedge: Delicate Golden ECE PCB Traces -->
       <g stroke="rgba(248, 190, 20, 0.18)" stroke-width="1.4" fill="none">
         <path d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
         <path d="M1460 670 H1290 L1235 615 H1100" />
@@ -243,6 +639,11 @@
       </g>
       <g stroke="url(#goldCircuitPulse)" stroke-width="2.1" fill="none" stroke-linecap="round">
         <path class="circuit-pulse-reverse" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+      </g>
+      <g fill="#0D2159" stroke="#F8BE14" stroke-width="1.6" opacity="0.85">
+        <circle cx="1065" cy="565" r="4" />
+        <circle cx="965" cy="605" r="3.5" />
+        <circle cx="1080" cy="710" r="3.5" />
       </g>
     </svg>
   </div>
@@ -325,19 +726,19 @@
 
       <nav aria-label="Portal Modules" class="px-4 sm:px-8 py-3 bg-[#FFFBEB]/90 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
         <button type="button" data-nav-target="dashboard" class="nav-pill-btn px-3 py-2 rounded-lg text-xs font-display font-extrabold text-center transition cursor-pointer bg-[#12286C] text-[#F8BE14]">
-          1. Executive Dashboard
+1. Executive Dashboard
         </button>
         <button type="button" data-nav-target="test-portal" class="nav-pill-btn px-3 py-2 rounded-lg text-xs font-display font-extrabold text-center transition cursor-pointer bg-white hover:bg-amber-100/80 text-[#12286C] border border-amber-400/85">
-          2. Test Portal
+2. Test Portal
         </button>
         <button type="button" data-nav-target="interview-prep" class="nav-pill-btn px-3 py-2 rounded-lg text-xs font-display font-extrabold text-center transition cursor-pointer bg-white hover:bg-amber-100/80 text-[#12286C] border border-amber-400/85">
-          3. Interview Questions
+3. Interview Questions
         </button>
         <button type="button" data-nav-target="company-drives" class="nav-pill-btn px-3 py-2 rounded-lg text-xs font-display font-extrabold text-center transition cursor-pointer bg-white hover:bg-amber-100/80 text-[#12286C] border border-amber-400/85">
-          4. Company Details
+4. Company Details
         </button>
         <button type="button" data-nav-target="offers-ledger" class="nav-pill-btn col-span-2 sm:col-span-1 px-3 py-2 rounded-lg text-xs font-display font-extrabold text-center transition cursor-pointer bg-white hover:bg-amber-100/80 text-[#12286C] border border-amber-400/85">
-          5. Placement Offers
+5. Placement Offers
         </button>
       </nav>
     </header>
@@ -359,7 +760,7 @@
     </div>
 
     <!-- =========================================================
-         1. EXECUTIVE DASHBOARD
+1. EXECUTIVE DASHBOARD
          ========================================================= -->
     <section id="view-dashboard" class="module-view is-active space-y-6">
       <div class="smvec-card rounded-xl overflow-hidden">
@@ -411,7 +812,7 @@
           </div>
 
           <div class="md:col-span-3">
-            <button type="submit" onclick="bulletin()" id="bulletinForm" class="btn-royal-shimmer w-full px-4 py-2.5 rounded-lg text-white font-display font-bold text-xs sm:text-sm cursor-pointer">
+            <button type="submit" class="btn-royal-shimmer w-full px-4 py-2.5 rounded-lg text-white font-display font-bold text-xs sm:text-sm cursor-pointer">
               + Post Bulletin
             </button>
           </div>
@@ -433,7 +834,7 @@
               <span id="dash-tests-count" class="px-2.5 py-0.5 rounded bg-[#12286C] text-[#F8BE14] text-xs font-extrabold">0 Tests</span>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Frame questions manually, bulk-import from Excel sheets, or upload PDF/Excel/Image question papers so students can either download the file or attend question-by-question.
+              Frame questions manually, bulk-import from Excel/CSV sheets, or upload PDF/Excel/Image question papers so students can either download the file or attend question-by-question.
             </p>
           </div>
           <div class="pt-3 border-t border-amber-300/80 flex items-center justify-between">
@@ -501,7 +902,7 @@
     </section>
 
     <!-- =========================================================
-         2. TEST PORTAL (MANUAL + BULK EXCEL/PDF/IMAGE UPLOAD + MODES)
+2. TEST PORTAL (MANUAL + BULK EXCEL/PDF/IMAGE UPLOAD + MODES)
          ========================================================= -->
     <section id="view-test-portal" class="module-view space-y-6">
       <div id="test-builder-panel" class="space-y-6">
@@ -649,7 +1050,7 @@
                   Upload Question File (PDF, Excel Sheet, or Image)
                 </h3>
                 <p class="text-xs text-slate-600 mt-0.5">
-                  Save faculty time: upload an Excel sheet (<strong>.xlsx / .xls / .csv</strong>) to auto-import questions, or attach a <strong>PDF / Excel / Image</strong> paper for students to download and complete.
+                  Save faculty time: upload an Excel/CSV sheet (<strong>.csv / .xlsx / .xls</strong>) to auto-import questions, or attach a <strong>PDF / Excel / Image</strong> paper for students to download and complete.
                 </p>
               </div>
               <button type="button" id="download-excel-template-btn" class="px-3.5 py-2 rounded-lg bg-[#FEF3C7] hover:bg-amber-200 border border-amber-400 text-[#12286C] text-xs font-extrabold cursor-pointer">
@@ -668,7 +1069,7 @@
                     Upload Excel (.xlsx, .xls, .csv), PDF (.pdf), or Image (.png, .jpg, .webp)
                   </span>
                   <span class="text-[11px] text-slate-500 mt-1">
-                    Excel files automatically extract questions into the test bank AND remain downloadable if enabled
+                    CSV files parse 100% offline automatically into the test bank; PDF/Excel/Image files remain downloadable
                   </span>
                   <input type="file" id="bulk-paper-upload" accept=".pdf,.xlsx,.xls,.csv,image/png,image/jpeg,image/webp" class="hidden" />
                 </label>
@@ -702,7 +1103,7 @@
                   <textarea id="assignment-instructions-input" rows="4" placeholder="e.g., Download the attached PDF/Excel question sheet, solve all problems clearly, and upload your completed PDF/Excel/Image solution before the timer ends." class="portal-input w-full px-3 py-2 rounded-lg bg-white text-xs sm:text-sm font-medium text-slate-800"></textarea>
                 </div>
                 <div class="text-[11px] text-slate-600 bg-white p-2.5 rounded-lg border border-amber-300">
-                  <strong class="text-[#12286C]">Excel Columns Supported:</strong> Type, Question, Option A, Option B, Option C, Option D, Correct Answer, Marks, Required
+                  <strong class="text-[#12286C]">Excel/CSV Columns Supported:</strong> Type, Question, Option A, Option B, Option C, Option D, Correct Answer, Marks, Required
                 </div>
               </div>
             </div>
@@ -1008,7 +1409,7 @@
     </section>
 
     <!-- =========================================================
-         3. INTERVIEW QUESTIONS (DYNAMIC FACULTY-WRITTEN CATEGORY)
+3. INTERVIEW QUESTIONS (DYNAMIC FACULTY-WRITTEN CATEGORY)
          ========================================================= -->
     <section id="view-interview-prep" class="module-view space-y-6">
       <div class="smvec-card rounded-xl p-5 sm:p-8 space-y-5">
@@ -1077,7 +1478,7 @@
     </section>
 
     <!-- =========================================================
-         4. COMPANY DETAILS (HARDWARE / SOFTWARE DROPDOWN + ANALYSIS)
+4. COMPANY DETAILS (HARDWARE / SOFTWARE DROPDOWN + ANALYSIS)
          ========================================================= -->
     <section id="view-company-drives" class="module-view space-y-6">
       <div class="smvec-card rounded-xl p-5 sm:p-8 space-y-5">
@@ -1193,7 +1594,7 @@
     </section>
 
     <!-- =========================================================
-         5. PLACEMENT OFFERS
+5. PLACEMENT OFFERS
          ========================================================= -->
     <section id="view-offers-ledger" class="module-view space-y-6">
       <div class="smvec-card rounded-xl p-5 sm:p-8 space-y-5">
@@ -1283,10 +1684,10 @@
 
   </div>
 
-  <!-- JAVASCRIPT -->
+  <!-- JAVASCRIPT (100% OFFLINE — NO BACKEND OR CDN REQUIRED) -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. 3D PRISMS & PARALLAX
+      // 1. 3D ISOMETRIC CRYSTAL PRISMS, OCTAHEDRON & PARALLAX (MATCHED TO LOGIN UI)
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const parallaxLayers = document.querySelectorAll('.parallax-layer');
       const canvas = document.getElementById('crystal-3d-canvas');
@@ -1333,39 +1734,64 @@
         return { vertices, edges };
       }
 
+      function buildOctahedron() {
+        const vertices = [
+          { x: 0, y: -1.35, z: 0 },
+          { x: 1.15, y: 0, z: 0 },
+          { x: 0, y: 0, z: 1.15 },
+          { x: -1.15, y: 0, z: 0 },
+          { x: 0, y: 0, z: -1.15 },
+          { x: 0, y: 1.35, z: 0 },
+        ];
+        const edges = [
+          [0, 1], [0, 2], [0, 3], [0, 4],
+          [5, 1], [5, 2], [5, 3], [5, 4],
+          [1, 2], [2, 3], [3, 4], [4, 1],
+        ];
+        return { vertices, edges };
+      }
+
       const prismShape = buildCrystalPrism();
+      const octaShape = buildOctahedron();
 
       function rotatePoint3D(v, rx, ry, rz) {
         const y1 = v.y * Math.cos(rx) - v.z * Math.sin(rx);
         const z1 = v.y * Math.sin(rx) + v.z * Math.cos(rx);
-        const x2 = v.x * Math.cos(ry) + z1 * Math.sin(ry);
-        const z2 = -v.x * Math.sin(ry) + z1 * Math.cos(ry);
+        const x1 = v.x;
+
+        const x2 = x1 * Math.cos(ry) + z1 * Math.sin(ry);
+        const z2 = -x1 * Math.sin(ry) + z1 * Math.cos(ry);
+        const y2 = y1;
+
         return {
-          x: x2 * Math.cos(rz) - y1 * Math.sin(rz),
-          y: x2 * Math.sin(rz) + y1 * Math.cos(rz),
+          x: x2 * Math.cos(rz) - y2 * Math.sin(rz),
+          y: x2 * Math.sin(rz) + y2 * Math.cos(rz),
           z: z2,
         };
       }
 
-      function drawPrism(opts, time) {
+      function drawPolyhedron(shape, opts, time) {
         const t = prefersReducedMotion ? 0 : time;
         const cx = opts.xRatio * width + currentMouseX * opts.parallaxX;
         const cy = opts.yRatio * height + currentMouseY * opts.parallaxY;
         const scale = Math.min(width, height) * opts.scaleFactor;
-        const rx = opts.baseRx + Math.sin(t * 0.00018 + opts.phase) * 0.12 + currentMouseY * 0.25;
-        const ry = t * opts.spinSpeed + opts.phase + currentMouseX * 0.35;
+
+        const rx = opts.baseRx + Math.sin(t * 0.00018 + opts.phase) * 0.12 + currentMouseY * 0.3;
+        const ry = t * opts.spinSpeed + opts.phase + currentMouseX * 0.4;
         const rz = opts.baseRz + Math.cos(t * 0.00015 + opts.phase) * 0.07;
 
         const fov = 5.6;
-        const projected = prismShape.vertices.map((v) => {
+        const projected = shape.vertices.map((v) => {
           const r = rotatePoint3D(v, rx, ry, rz);
           const p = fov / (fov + r.z);
           return { x: cx + r.x * scale * p, y: cy + r.y * scale * p, z: r.z };
         });
 
-        prismShape.edges.forEach(([i, j]) => {
-          const p1 = projected[i], p2 = projected[j];
+        shape.edges.forEach(([i, j]) => {
+          const p1 = projected[i];
+          const p2 = projected[j];
           const isFront = (p1.z + p2.z) * 0.5 < 0.15;
+
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
           ctx.lineTo(p2.x, p2.y);
@@ -1373,20 +1799,87 @@
           ctx.strokeStyle = isFront ? opts.frontStroke : opts.backStroke;
           ctx.stroke();
         });
+
+        projected.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = opts.nodeColor;
+          ctx.fill();
+        });
       }
 
       function animateBackground(timestamp) {
         currentMouseX += (targetMouseX - currentMouseX) * 0.045;
         currentMouseY += (targetMouseY - currentMouseY) * 0.045;
+
         parallaxLayers.forEach((layer) => {
-          const depth = parseFloat(layer.getAttribute('data-parallax-depth')) || 0.012;
-          layer.style.transform = `translate3d(${(currentMouseX * depth * 550).toFixed(1)}px, ${(currentMouseY * depth * 550).toFixed(1)}px, 0)`;
+          const depth = parseFloat(layer.getAttribute('data-parallax-depth')) || 0.015;
+          const moveX = currentMouseX * depth * 600;
+          const moveY = currentMouseY * depth * 600;
+          layer.style.transform = `translate3d(${moveX.toFixed(1)}px, ${moveY.toFixed(1)}px, 0)`;
         });
+
         ctx.clearRect(0, 0, width, height);
+
         if (width >= 768) {
-          drawPrism({ xRatio: 0.07, yRatio: 0.45, scaleFactor: 0.11, baseRx: 0.34, baseRz: -0.26, spinSpeed: 0.00018, phase: 0.5, parallaxX: 20, parallaxY: 16, frontStroke: 'rgba(18, 40, 108, 0.28)', backStroke: 'rgba(18, 40, 108, 0.1)' }, timestamp);
-          drawPrism({ xRatio: 0.93, yRatio: 0.62, scaleFactor: 0.11, baseRx: 0.36, baseRz: 0.25, spinSpeed: -0.00017, phase: 2.3, parallaxX: -20, parallaxY: -16, frontStroke: 'rgba(248, 190, 20, 0.5)', backStroke: 'rgba(147, 197, 253, 0.2)' }, timestamp);
+          drawPolyhedron(
+            prismShape,
+            {
+              xRatio: 0.07,
+              yRatio: 0.48,
+              scaleFactor: 0.125,
+              baseRx: 0.34,
+              baseRz: -0.26,
+              spinSpeed: 0.00018,
+              phase: 0.5,
+              parallaxX: 24,
+              parallaxY: 18,
+              frontStroke: 'rgba(13, 33, 89, 0.34)',
+              backStroke: 'rgba(13, 33, 89, 0.12)',
+              nodeColor: '#F59E0B',
+            },
+            timestamp
+          );
+
+          drawPolyhedron(
+            prismShape,
+            {
+              xRatio: 0.93,
+              yRatio: 0.56,
+              scaleFactor: 0.125,
+              baseRx: 0.36,
+              baseRz: 0.25,
+              spinSpeed: -0.00017,
+              phase: 2.3,
+              parallaxX: -24,
+              parallaxY: -18,
+              frontStroke: 'rgba(248, 190, 20, 0.52)',
+              backStroke: 'rgba(147, 197, 253, 0.2)',
+              nodeColor: '#F8BE14',
+            },
+            timestamp
+          );
+
+          drawPolyhedron(
+            octaShape,
+            {
+              xRatio: 0.87,
+              yRatio: 0.22,
+              scaleFactor: 0.075,
+              baseRx: 0.25,
+              baseRz: -0.2,
+              spinSpeed: 0.00016,
+              phase: 4.1,
+              parallaxX: 16,
+              parallaxY: 14,
+              frontStroke: 'rgba(191, 219, 254, 0.45)',
+              backStroke: 'rgba(248, 190, 20, 0.18)',
+              nodeColor: '#F8BE14',
+            },
+            timestamp
+          );
         }
+
         requestAnimationFrame(animateBackground);
       }
       requestAnimationFrame(animateBackground);
@@ -1480,6 +1973,61 @@
         if (mode === 'downloadable-file') return 'Downloadable File + Upload';
         if (mode === 'hybrid-both') return 'Hybrid (File + Questions)';
         return 'Question-by-Question';
+      }
+
+      // Offline CSV Parser (used when SheetJS CDN is removed)
+      function parseCsvOffline(text) {
+        const lines = [];
+        let row = [];
+        let cell = '';
+        let inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              cell += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              cell += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(cell);
+              cell = '';
+            } else if (ch === '\r' && next === '\n') {
+              row.push(cell);
+              lines.push(row);
+              row = [];
+              cell = '';
+              i++;
+            } else if (ch === '\n' || ch === '\r') {
+              row.push(cell);
+              lines.push(row);
+              row = [];
+              cell = '';
+            } else {
+              cell += ch;
+            }
+          }
+        }
+        if (cell.length > 0 || row.length > 0) {
+          row.push(cell);
+          lines.push(row);
+        }
+        if (lines.length < 2) return [];
+        const headers = lines[0].map((h) => h.trim());
+        return lines.slice(1)
+          .filter((r) => r.some((c) => c.trim().length > 0))
+          .map((r) => {
+            const obj = {};
+            headers.forEach((h, idx) => { obj[h] = r[idx] !== undefined ? r[idx] : ''; });
+            return obj;
+          });
       }
 
       // 5. NAVIGATION
@@ -1590,7 +2138,7 @@
         showToast('Bulletin Posted', 'Announcement published on the Executive Dashboard.', 'success');
       });
 
-      // 7. TEST PORTAL + BULK EXCEL / PDF / IMAGE PAPER UPLOAD
+      // 7. TEST PORTAL + BULK EXCEL / CSV / PDF / IMAGE PAPER UPLOAD
       const testBuilderPanel = document.getElementById('test-builder-panel');
       const testExamRunnerPanel = document.getElementById('test-exam-runner-panel');
       const testTitleInput = document.getElementById('test-title-input');
@@ -1802,8 +2350,26 @@
           };
           renderUploadedPaperState();
 
-          // If Excel/CSV, also parse rows into questions automatically
-          if (['xlsx', 'xls', 'csv'].includes(ext) && typeof XLSX !== 'undefined') {
+          // Offline CSV parsing support (works with zero external libraries)
+          if (ext === 'csv') {
+            const textReader = new FileReader();
+            textReader.onload = (evt) => {
+              try {
+                const rows = parseCsvOffline(String(evt.target.result || ''));
+                const extracted = parseExcelRowsToQuestions(rows);
+                if (extracted.length > 0) {
+                  currentPaperQuestions.push(...extracted);
+                  renderFramedQuestionsStream();
+                  showToast('CSV Questions Imported', `Extracted ${extracted.length} question(s) offline from "${file.name}".`, 'success');
+                } else {
+                  showToast('CSV Attached', `"${file.name}" attached for download (no standard question columns found).`, 'info');
+                }
+              } catch {
+                showToast('File Attached', `"${file.name}" attached as downloadable question sheet.`, 'info');
+              }
+            };
+            textReader.readAsText(file);
+          } else if (['xlsx', 'xls'].includes(ext) && typeof XLSX !== 'undefined') {
             const binaryReader = new FileReader();
             binaryReader.onload = (evt) => {
               try {
@@ -1825,7 +2391,6 @@
             };
             binaryReader.readAsArrayBuffer(file);
           } else {
-            // Switch automatically to downloadable-file mode if no individual questions exist yet
             if (currentPaperQuestions.length === 0 && testDeliveryMode.value === 'question-by-question') {
               testDeliveryMode.value = 'downloadable-file';
             }
@@ -2556,7 +3121,6 @@
         document.getElementById('tab-switch-counter').textContent = '0';
         document.getElementById('exam-countdown-display').textContent = formatCountdown(examSession.secondsLeft);
 
-        // Configure downloadable paper box if applicable
         const showDownloadBox = cfg.uploadedPaper && (cfg.deliveryMode === 'downloadable-file' || cfg.deliveryMode === 'hybrid-both');
         if (showDownloadBox) {
           studentDownloadPaperBox.classList.remove('hidden');
@@ -2580,7 +3144,6 @@
           studentDownloadPaperBox.classList.add('hidden');
         }
 
-        // Configure interactive question-by-question list if applicable
         const qList = document.getElementById('live-exam-questions-list');
         qList.innerHTML = '';
         const showInteractiveQuestions = cfg.deliveryMode !== 'downloadable-file' && cfg.questions && cfg.questions.length > 0;
@@ -2952,77 +3515,6 @@
       renderStandaloneOffers();
       syncDashboardCounts();
     });
-
-    //Responsive part tied with api
-
-      //   document.getElementById('bulletinForm').addEventListener('submit', async (e) => {
-      // e.preventDefault();
-      // const tag = document.getElementById('bulletin-tag-input').value.trim() || 'Notice';
-      // const text = document.getElementById('bulletin-text-input').value.trim();
-      // if (!text) {
-      //   showToast('Announcement Required', 'Enter bulletin text before posting.', 'error');
-      //   return;
-      // }
-
-      // const payload = { id: 'bul-' + Date.now(), tag, text };
-      // console.log(payload);
-
-      // // Send to Flask API to print in Python terminal
-      // await sendToFlaskApi('/api/bulletins', payload);
-
-      // bulletins.unshift(payload);
-      // saveStore(KEYS.BULLETINS, bulletins);
-      // bulletinForm.reset();
-      // renderBulletins();
-      // showToast('Bulletin Posted', 'Announcement published on the Executive Dashboard.', 'success');
-      // });
-
-      
-        document.addEventListener('DOMContentLoaded', () => {
-  // ... existing code (bulletins, showToast, renderBulletins, etc.) ...
-
-  // Expose bulletin() globally while keeping access to showToast & bulletins
-  window.bulletin = async function () {
-    const tag = document.getElementById('bulletin-tag-input').value.trim() || 'Notice';
-    const text = document.getElementById('bulletin-text-input').value.trim();
-
-    if (!text) {
-      showToast('Announcement Required', 'Enter bulletin text before posting.', 'error');
-      return;
-    }
-
-    const payload = { id: 'bul-' + Date.now(), tag, text };
-    console.log(payload);
-
-    try {
-      const response = await fetch('/api/bulletins', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
-
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        showToast('Server Error', result.message || 'Failed to send bulletin to Flask.', 'error');
-        return;
-      }
-
-      bulletins.unshift(payload);
-      saveStore(KEYS.BULLETINS, bulletins);
-      bulletinForm.reset();
-      renderBulletins();
-      showToast('Bulletin Posted', 'Announcement published on the Executive Dashboard.', 'success');
-    } catch (error) {
-      console.error('Fetch Error:', error);
-      showToast('Connection Error', 'Cannot connect to Flask server.', 'error');
-    }
-  };
-});
-
-
   </script>
 </body>
 </html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMVEC ECE | Live Assessment</title>
+  <style>
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      --navy-deep: #09193A;
+      --navy: #12286C;
+      --gold: #F8BE14;
+      --amber: #F59E0B;
+      --cream: #FFFBEB;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { line-height: 1.5; font-family: var(--font-sans); }
+    body { background: var(--cream); color: #1e293b; min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    button, input, textarea { font-family: inherit; border: 0; background: transparent; }
+    button { cursor: pointer; }
+    .no-select { -webkit-user-select: none; user-select: none; }
+
+    @keyframes signalFlow { 0% { stroke-dashoffset: 1100; } 100% { stroke-dashoffset: 0; } }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulseUrgent { 0%,100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); } 50% { box-shadow: 0 0 18px 4px rgba(220,38,38,0.35); } }
+
+    .circuit-pulse-slow { stroke-dasharray: 95 1005; animation: signalFlow 16s linear infinite; }
+    .circuit-pulse-reverse { stroke-dasharray: 80 1020; animation: signalFlow 20s linear infinite reverse; }
+    .timer-urgent { background: linear-gradient(135deg,#991B1B,#DC2626) !important; animation: pulseUrgent 1.4s ease-in-out infinite; }
+
+    .bg-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bg-cream { position: absolute; inset: 0; background: linear-gradient(135deg, #FFFDF7, #FEF7DC, #FDEAA8); }
+    .shell { position: relative; z-index: 10; max-width: 1200px; margin: 0 auto; padding: 1rem; }
+
+    .smvec-card {
+      background: rgba(255,253,245,0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(248,190,20,0.85); border-radius: 1rem;
+      box-shadow: 0 14px 32px -12px rgba(248,190,20,0.3), 0 10px 22px -14px rgba(9,25,58,0.22);
+    }
+    .q-card {
+      background: #fff; border: 1.5px solid rgba(245,158,11,0.78); border-left: 6px solid var(--navy);
+      border-radius: 1rem; padding: 1.5rem; box-shadow: 0 10px 24px -10px rgba(9,25,58,0.14);
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .text-navy { color: var(--navy); }
+    .text-gold { color: var(--gold); }
+    .text-muted { color: #475569; }
+    .hidden { display: none !important; }
+
+    .topbar { position: sticky; top: 0.5rem; z-index: 30; padding: 0.9rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; border: 2px solid var(--navy); }
+    .pill { padding: 0.35rem 0.75rem; border-radius: 0.55rem; font-size: 0.78rem; font-weight: 800; }
+    .timer-box { background: var(--navy); color: #fff; padding: 0.35rem 1rem; border-radius: 0.7rem; text-align: center; min-width: 122px; }
+
+    .layout { display: grid; grid-template-columns: 1fr; gap: 1.15rem; align-items: start; }
+    @media (min-width: 1024px) { .layout { grid-template-columns: 1fr 280px; } .palette-aside { position: sticky; top: 5.5rem; } }
+
+    .palette-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+    .pal-btn { position: relative; height: 40px; border-radius: 0.5rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 800; border: 1.5px solid #cbd5e1; background: #fff; color: var(--navy); }
+    .pal-btn.is-answered { background: #FEF3C7; border-color: var(--amber); }
+    .pal-btn.is-current { background: var(--navy); border-color: var(--gold); color: var(--gold); }
+    .pal-btn.is-missing { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+    .req-dot { position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 9999px; background: #DC2626; }
+
+    .opt-card { display: flex; align-items: center; gap: 0.75rem; min-height: 48px; padding: 0.75rem 1rem; border-radius: 0.7rem; background: #FFFDF5; border: 1.5px solid rgba(245,158,11,0.65); cursor: pointer; }
+    .opt-card:hover, .opt-card.selected { background: #FEF3C7; border-color: var(--navy); }
+    .portal-input { width: 100%; border: 1.5px solid rgba(245,158,11,0.7); background: #fff; border-radius: 0.7rem; padding: 0.75rem 0.9rem; font-size: 0.9rem; }
+    .portal-input:focus { border-color: var(--navy); outline: none; box-shadow: 0 0 0 3px rgba(18,40,108,0.14); }
+
+    .nav-bar { padding: 0.9rem 1.1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; margin-top: 1rem; }
+    .btn-royal { background: linear-gradient(135deg,#162E7A,#12286C,#09193A); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 0.8rem; padding: 0.65rem 1.2rem; border-radius: 0.65rem; }
+    .btn-gold { background: linear-gradient(135deg,#F8BE14,#F59E0B); color: var(--navy-deep); font-family: var(--font-display); font-weight: 800; font-size: 0.8rem; padding: 0.65rem 1.2rem; border-radius: 0.65rem; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid #fbbf24; font-weight: 700; font-size: 0.8rem; padding: 0.6rem 1rem; border-radius: 0.65rem; }
+    .btn-outline:disabled, .btn-royal:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 999; background: rgba(9,25,58,0.88); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    .error-banner { margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 0.7rem; background: #FEE2E2; border: 1.5px solid #DC2626; color: #991B1B; font-size: 0.8rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <!-- Animated Circuit Background -->
+  <div class="bg-layer">
+    <div class="bg-cream"></div>
+    <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="nGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#162E7A"/><stop offset="100%" stop-color="#08153B"/>
+        </linearGradient>
+      </defs>
+      <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#nGrad)"/>
+      <line x1="1110" y1="0" x2="490" y2="900" stroke="#F8BE14" stroke-width="3"/>
+    </svg>
+    <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <path stroke="rgba(13,33,89,0.12)" stroke-width="1.4" fill="none" d="M-20 210 H150 L205 265 H345 L385 225 H445"/>
+      <path stroke="rgba(248,190,20,0.2)" stroke-width="1.4" fill="none" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965"/>
+      <path class="circuit-pulse-slow" stroke="#0D2159" stroke-width="2" fill="none" stroke-opacity="0.45" d="M-20 210 H150 L205 265 H345 L385 225 H445"/>
+      <path class="circuit-pulse-reverse" stroke="#F8BE14" stroke-width="2" fill="none" stroke-opacity="0.75" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965"/>
+    </svg>
+  </div>
+
+  <main class="shell">
+    <!-- Active Exam -->
+    <div id="exam-wrap">
+      <div class="smvec-card topbar">
+        <div>
+          <div id="exam-title" class="font-display text-navy" style="font-size:1rem;font-weight:800;"></div>
+          <div id="exam-subtitle" class="text-muted" style="font-size:0.75rem;font-weight:600;"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;">
+          <span class="pill" style="background:#FEF3C7;border:1.5px solid #f59e0b;color:var(--navy);">Answered: <span id="ans-count">0</span> / <span id="tot-count">0</span></span>
+          <span id="strike-pill" class="pill" style="background:#fff;border:1.5px solid #cbd5e1;color:var(--navy);">Strikes: <span id="strike-count">0</span> / 3</span>
+          <div id="timer-box" class="timer-box">
+            <div style="font-size:9px;text-transform:uppercase;opacity:0.8;font-weight:700;">Time Left</div>
+            <div id="timer-display" class="font-mono text-gold" style="font-size:1.1rem;font-weight:800;">00:00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div>
+          <div id="question-stage" class="q-card"></div>
+          <div class="smvec-card nav-bar">
+            <div style="display:flex;gap:0.5rem;">
+              <button type="button" id="prev-btn" class="btn-outline">← Previous</button>
+              <button type="button" id="clear-btn" class="btn-outline">Clear</button>
+            </div>
+            <div style="display:flex;gap:0.5rem;">
+              <button type="button" id="next-btn" class="btn-royal">Next Question →</button>
+              <button type="button" id="submit-btn" class="btn-gold">Submit Assessment</button>
+            </div>
+          </div>
+          <div id="validation-msg" class="error-banner hidden"></div>
+        </div>
+
+        <aside class="smvec-card palette-aside" style="padding:1.15rem;">
+          <h3 class="font-display text-navy" style="font-size:0.88rem;font-weight:800;margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid #fde68a;">Question Navigator</h3>
+          <div id="palette-grid" class="palette-grid"></div>
+          <div class="text-muted" style="font-size:0.74rem;display:flex;flex-direction:column;gap:5px;border-top:1px solid #fde68a;padding-top:0.65rem;">
+            <div>■ <strong style="color:var(--navy);">Navy</strong> = Current Question</div>
+            <div>■ <strong style="color:#d97706;">Gold</strong> = Answered</div>
+            <div>● <strong style="color:#DC2626;">Red Dot</strong> = Required</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Submission Confirmation -->
+    <section id="submitted-wrap" class="hidden smvec-card" style="max-width:640px;margin:2rem auto;overflow:hidden;">
+      <div id="sub-bar" style="height:8px;background:linear-gradient(90deg,#12286C,#F8BE14,#12286C);"></div>
+      <div style="padding:1.75rem;display:flex;flex-direction:column;gap:0.9rem;">
+        <h2 id="sub-title" class="font-display text-navy" style="font-size:1.35rem;font-weight:800;">Assessment Submitted</h2>
+        <p id="sub-detail" class="text-muted" style="font-size:0.9rem;"></p>
+        <div id="sub-stats" style="padding:0.9rem;border-radius:0.75rem;background:#FEF3C7;border:1.5px solid #fbbf24;font-size:0.82rem;font-weight:700;color:var(--navy);"></div>
+        <p style="font-size:0.78rem;color:#475569;">Proctoring lock released. You may safely minimize or close this window.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Violation Modal -->
+  <div id="viol-modal" class="modal-backdrop hidden">
+    <div class="smvec-card" style="max-width:460px;width:100%;padding:1.5rem;border:2px solid #DC2626;">
+      <h3 id="viol-title" class="font-display" style="color:#991B1B;font-size:1.15rem;font-weight:800;margin-bottom:0.35rem;">Malpractice Warning</h3>
+      <p id="viol-msg" class="text-muted" style="font-size:0.86rem;line-height:1.5;margin-bottom:1.15rem;"></p>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" id="ack-viol-btn" class="btn-royal">Acknowledge &amp; Resume</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+
+      // Guard: Require valid launch token from test_start.html
+      const token = sessionStorage.getItem('smvec_launch_token');
+      const testId = sessionStorage.getItem('smvec_active_test_id');
+      if (!token) {
+        window.location.replace('test_start.html');
+        return;
+      }
+
+      const tests = JSON.parse(localStorage.getItem('smvec_ece_tests_v5') || '[]');
+      const test = tests.find((t) => t.id === testId) || tests[0];
+      if (!test) {
+        window.location.replace('test_start.html');
+        return;
+      }
+
+      const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('smvec_ece_live_monitor') : null;
+      const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+      const state = {
+        questions: (test.questions || []).map((q) => ({
+          id: q.id, format: q.format, marks: Number(q.marks) || 0, required: Boolean(q.required),
+          prompt: q.prompt, imageData: q.imageData || '',
+          options: Array.isArray(q.options) ? q.options.map((o) => ({ text: o.text })) : [],
+        })),
+        answers: {},
+        current: 0,
+        secondsLeft: Math.max(1, parseInt(test.durationMinutes, 10) || 30) * 60,
+        strikes: 0,
+        active: true,
+        modalOpen: false,
+        lastBlurAt: 0,
+      };
+
+      if (test.permissions && test.permissions.shuffleQuestions) {
+        for (let i = state.questions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [state.questions[i], state.questions[j]] = [state.questions[j], state.questions[i]];
+        }
+      }
+
+      const enterFS = () => {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      };
+      enterFS();
+
+      if (test.permissions && test.permissions.blockCopy) {
+        $('exam-wrap').classList.add('no-select');
+      }
+
+      $('exam-title').textContent = test.title;
+      $('exam-subtitle').textContent = `${test.year || ''} • ${test.semester || ''} • ${test.sections || ''}`;
+      $('tot-count').textContent = String(state.questions.length);
+
+      const isAnswered = (idx) => {
+        const q = state.questions[idx]; if (!q) return false;
+        const a = state.answers[q.id];
+        if (q.format === 'Checkboxes') return Array.isArray(a) && a.length > 0;
+        if (q.format === 'MCQ') return a !== undefined && a !== null;
+        return typeof a === 'string' && a.trim().length > 0;
+      };
+      const countAnswered = () => state.questions.reduce((acc, _, i) => acc + (isAnswered(i) ? 1 : 0), 0);
+      const formatHMS = (s) => [Math.floor(s/3600), Math.floor((s%3600)/60), s%60].map(v => String(Math.max(0,v)).padStart(2,'0')).join(':');
+
+      function emit(eventType, extra = {}) {
+        const pkt = {
+          eventType, testId: test.id,
+          progress: { currentQuestionNumber: state.current + 1, answeredCount: countAnswered(), totalQuestions: state.questions.length },
+          proctoring: { strikes: state.strikes, timeLeftSeconds: state.secondsLeft, ...extra },
+          timestamp: new Date().toISOString(),
+        };
+        if (channel) try { channel.postMessage(pkt); } catch {}
+      }
+
+      function renderPalette(missing = new Set()) {
+        const grid = $('palette-grid');
+        grid.innerHTML = '';
+        state.questions.forEach((q, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'pal-btn';
+          if (idx === state.current) b.classList.add('is-current');
+          else if (missing.has(idx)) b.classList.add('is-missing');
+          else if (isAnswered(idx)) b.classList.add('is-answered');
+          b.textContent = String(idx + 1);
+          if (q.required && !isAnswered(idx)) {
+            const d = document.createElement('span'); d.className = 'req-dot'; b.appendChild(d);
+          }
+          b.addEventListener('click', () => { state.current = idx; renderQuestion(); renderPalette(); emit('QUESTION_CHANGED'); });
+          grid.appendChild(b);
+        });
+        $('ans-count').textContent = String(countAnswered());
+      }
+
+      function renderQuestion() {
+        const q = state.questions[state.current];
+        if (!q) return;
+        $('validation-msg').classList.add('hidden');
+        const ans = state.answers[q.id];
+        const reqBadge = q.required
+          ? `<span class="pill" style="background:#FEE2E2;color:#991B1B;border:1px solid #DC2626;font-size:0.68rem;">REQUIRED</span>`
+          : `<span class="pill" style="background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;font-size:0.68rem;">OPTIONAL</span>`;
+        const img = q.imageData ? `<img src="${q.imageData}" alt="Question Diagram" style="max-height:240px;margin:0.85rem 0;border-radius:0.5rem;border:1px solid #fcd34d;" />` : '';
+
+        let inp = '';
+        if (q.format === 'MCQ') {
+          inp = `<div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:1rem;">` +
+            q.options.map((o, i) => `<label class="opt-card ${ans===i?'selected':''}"><input type="radio" name="qo" value="${i}" ${ans===i?'checked':''} style="width:18px;height:18px;accent-color:var(--navy);" /><span style="font-size:0.9rem;font-weight:600;">${esc(o.text)}</span></label>`).join('') + `</div>`;
+        } else if (q.format === 'Checkboxes') {
+          const arr = Array.isArray(ans) ? ans : [];
+          inp = `<div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:1rem;">` +
+            q.options.map((o, i) => `<label class="opt-card ${arr.includes(i)?'selected':''}"><input type="checkbox" name="qc" value="${i}" ${arr.includes(i)?'checked':''} style="width:18px;height:18px;accent-color:var(--navy);" /><span style="font-size:0.9rem;font-weight:600;">${esc(o.text)}</span></label>`).join('') + `</div>`;
+        } else if (q.format === 'Coding Type' || q.format === 'Sentence Type') {
+          inp = `<textarea id="qt" rows="${q.format==='Coding Type'?7:4}" class="portal-input ${q.format==='Coding Type'?'font-mono':''}" style="margin-top:1rem;" placeholder="Enter your answer...">${esc(typeof ans==='string'?ans:'')}</textarea>`;
+        } else {
+          inp = `<input id="qt" type="text" class="portal-input" style="margin-top:1rem;" value="${esc(typeof ans==='string'?ans:'')}" placeholder="Enter your answer..." />`;
+        }
+
+        $('question-stage').innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;padding-bottom:0.75rem;margin-bottom:0.75rem;border-bottom:1px solid #fde68a;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">
+              <span class="font-display text-navy" style="font-weight:800;font-size:0.9rem;">Question ${state.current+1} of ${state.questions.length}</span>
+              <span class="pill" style="background:#FEF3C7;border:1px solid #fbbf24;color:var(--navy);font-size:0.68rem;">${esc(q.format)}</span>
+              ${reqBadge}
+            </div>
+            <span class="pill" style="background:var(--navy);color:var(--gold);">${q.marks} Marks</span>
+          </div>
+          <p style="font-size:1rem;font-weight:700;color:#0f172a;white-space:pre-line;">${esc(q.prompt)}</p>
+          ${img}${inp}
+        `;
+
+        $('question-stage').querySelectorAll('input[name="qo"]').forEach((el) => {
+          el.addEventListener('change', () => { state.answers[q.id] = parseInt(el.value, 10); renderQuestion(); renderPalette(); emit('ANSWER_SAVED'); });
+        });
+        $('question-stage').querySelectorAll('input[name="qc"]').forEach((el) => {
+          el.addEventListener('change', () => {
+            state.answers[q.id] = Array.from($('question-stage').querySelectorAll('input[name="qc"]:checked')).map(c => parseInt(c.value, 10));
+            renderQuestion(); renderPalette(); emit('ANSWER_SAVED');
+          });
+        });
+        const qt = $('qt');
+        if (qt) {
+          qt.addEventListener('input', () => { state.answers[q.id] = qt.value; renderPalette(); });
+          qt.addEventListener('blur', () => emit('ANSWER_SAVED'));
+        }
+        $('prev-btn').disabled = state.current === 0;
+        $('next-btn').disabled = state.current >= state.questions.length - 1;
+      }
+
+      $('prev-btn').addEventListener('click', () => { if (state.current > 0) { state.current--; renderQuestion(); renderPalette(); emit('QUESTION_CHANGED'); } });
+      $('next-btn').addEventListener('click', () => { if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); renderPalette(); emit('QUESTION_CHANGED'); } });
+      $('clear-btn').addEventListener('click', () => { delete state.answers[state.questions[state.current].id]; renderQuestion(); renderPalette(); emit('ANSWER_SAVED'); });
+
+      // 3-Strike Proctoring
+      function triggerViolation(reason) {
+        if (!state.active || state.modalOpen) return;
+        const now = Date.now();
+        if (now - state.lastBlurAt < 1200) return;
+        state.lastBlurAt = now;
+
+        state.strikes += 1;
+        $('strike-count').textContent = String(state.strikes);
+        $('strike-pill').style.cssText = 'background:#FEE2E2;border:1.5px solid #DC2626;color:#991B1B;';
+
+        if (state.strikes === 1) {
+          emit('STRIKE_1_WARNING', { reason });
+          state.modalOpen = true;
+          $('viol-title').textContent = 'Warning 1 of 3';
+          $('viol-msg').textContent = `Malpractice detected: ${reason}. Stay inside the exam screen. Timer is running.`;
+          $('viol-modal').classList.remove('hidden');
+        } else if (state.strikes === 2) {
+          emit('STRIKE_2_STAFF_ALERT', { reason });
+          state.modalOpen = true;
+          $('viol-title').textContent = 'FINAL Warning 2 of 3 — Staff Alerted';
+          $('viol-msg').textContent = `Malpractice detected: ${reason}. Faculty monitor has been notified. One more violation will auto-submit your test.`;
+          $('viol-modal').classList.remove('hidden');
+        } else {
+          emit('STRIKE_3_FORCE_SUBMIT', { reason });
+          finalize('Terminated: Malpractice (3/3 Strikes)', `Closed automatically after violation: ${reason}.`, true);
+        }
+      }
+
+      $('ack-viol-btn').addEventListener('click', () => { state.modalOpen = false; $('viol-modal').classList.add('hidden'); enterFS(); });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) triggerViolation('Tab switch / minimized'); });
+      window.addEventListener('blur', () => triggerViolation('Window focus lost'));
+      document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) triggerViolation('Exited fullscreen'); });
+      window.addEventListener('beforeunload', (e) => { if (state.active) { e.preventDefault(); e.returnValue = ''; } });
+
+      ['copy','cut','paste','contextmenu','dragstart'].forEach((ev) => {
+        document.addEventListener(ev, (e) => { if (state.active) e.preventDefault(); });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!state.active) return;
+        const k = e.key.toLowerCase();
+        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(k)) || (e.ctrlKey && ['u','t','n','w','s','p'].includes(k))) {
+          e.preventDefault();
+          triggerViolation(`Blocked shortcut (${e.key})`);
+        }
+      });
+
+      function finalize(title, detail, terminated) {
+        if (!state.active) return;
+        state.active = false;
+        clearInterval(timerId); clearInterval(hbId);
+        sessionStorage.removeItem('smvec_launch_token');
+        $('viol-modal').classList.add('hidden');
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+
+        emit('TEST_SUBMITTED', { reason: title });
+        $('exam-wrap').classList.add('hidden');
+        $('submitted-wrap').classList.remove('hidden');
+        if (terminated) $('sub-bar').style.background = 'linear-gradient(90deg,#991B1B,#DC2626,#991B1B)';
+        $('sub-title').textContent = title;
+        $('sub-detail').textContent = detail;
+        $('sub-stats').textContent = `Attempted: ${countAnswered()} / ${state.questions.length}  •  Violations: ${state.strikes} / 3`;
+      }
+
+      $('submit-btn').addEventListener('click', () => {
+        const missing = new Set();
+        state.questions.forEach((q, i) => { if (q.required && !isAnswered(i)) missing.add(i); });
+        if (missing.size > 0) {
+          state.current = Array.from(missing)[0];
+          renderQuestion(); renderPalette(missing);
+          $('validation-msg').textContent = `Answer all compulsory questions before submitting: ${Array.from(missing).map(i => 'Q'+(i+1)).join(', ')}`;
+          $('validation-msg').classList.remove('hidden');
+          return;
+        }
+        finalize('Assessment Submitted', 'Your responses have been recorded successfully.', false);
+      });
+
+      // Timers
+      $('timer-display').textContent = formatHMS(state.secondsLeft);
+      const timerId = setInterval(() => {
+        state.secondsLeft -= 1;
+        $('timer-display').textContent = formatHMS(state.secondsLeft);
+        if (state.secondsLeft <= 300) $('timer-box').classList.add('timer-urgent');
+        if (state.secondsLeft <= 0) finalize('Time Expired (00:00:00)', 'Auto-submitted when time ended.', false);
+      }, 1000);
+      const hbId = setInterval(() => { if (state.active) emit('HEARTBEAT'); }, 5000);
+
+      emit('TEST_STARTED');
+      renderPalette();
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>
