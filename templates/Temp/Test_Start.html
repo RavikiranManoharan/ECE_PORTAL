@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMVEC ECE | Start Assessment</title>
+  <style>
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      --navy-deep: #09193A;
+      --navy: #12286C;
+      --gold: #F8BE14;
+      --amber: #F59E0B;
+      --cream: #FFFBEB;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--cream);
+      color: #1e293b;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+    button { font-family: inherit; border: 0; background: transparent; cursor: pointer; }
+
+    @keyframes signalFlow { 0% { stroke-dashoffset: 1100; } 100% { stroke-dashoffset: 0; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .circuit-pulse { stroke-dasharray: 95 1005; animation: signalFlow 16s linear infinite; }
+    .circuit-pulse-rev { stroke-dasharray: 80 1020; animation: signalFlow 20s linear infinite reverse; }
+
+    .bg-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bg-cream { position: absolute; inset: 0; background: linear-gradient(135deg, #FFFDF7, #FEF7DC, #FDEAA8); }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 253, 245, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(248, 190, 20, 0.85);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 24px 60px -14px rgba(248, 190, 20, 0.35), 0 18px 36px -14px rgba(9, 25, 58, 0.25);
+      animation: fadeUp 0.25s ease-out;
+    }
+
+    .top-bar { height: 6px; background: linear-gradient(90deg, #12286C, #F8BE14, #12286C); }
+    .pad { padding: 2rem; display: flex; flex-direction: column; gap: 1.4rem; }
+
+    .brand { display: flex; align-items: center; gap: 0.85rem; }
+    .emblem {
+      width: 48px; height: 48px; border-radius: 0.85rem; background: #fff;
+      border: 1.5px solid #fde68a; padding: 5px; flex-shrink: 0;
+    }
+    .college { font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
+    .dept { font-size: 0.72rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .test-box { padding-bottom: 1.15rem; border-bottom: 1.5px solid rgba(252, 211, 77, 0.8); }
+    .badge {
+      display: inline-block; padding: 0.22rem 0.65rem; border-radius: 9999px;
+      background: var(--navy); color: var(--gold);
+      font-family: var(--font-display); font-size: 0.68rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;
+    }
+    .test-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; color: var(--navy); line-height: 1.25; }
+    .test-meta { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .meta-pill {
+      padding: 0.3rem 0.7rem; border-radius: 0.5rem;
+      background: #FEF3C7; border: 1px solid #fbbf24;
+      font-size: 0.76rem; font-weight: 800; color: var(--navy);
+    }
+
+    .rules-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .rules-list li {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.86rem; font-weight: 600; color: #334155;
+      padding: 0.65rem 0.85rem; border-radius: 0.75rem;
+      background: #fff; border: 1px solid rgba(245, 158, 11, 0.5);
+    }
+    .rule-num {
+      width: 24px; height: 24px; border-radius: 0.45rem;
+      background: var(--navy); color: var(--gold);
+      font-family: var(--font-display); font-size: 0.75rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .btn-start {
+      width: 100%; padding: 0.95rem 1.5rem; border-radius: 0.9rem;
+      background: linear-gradient(135deg, #F8BE14 0%, #F59E0B 100%);
+      color: var(--navy-deep); font-family: var(--font-display);
+      font-size: 1rem; font-weight: 800;
+      box-shadow: 0 12px 26px -6px rgba(245, 158, 11, 0.55);
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .btn-start:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-start:disabled { opacity: 0.5; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="bg-layer">
+    <div class="bg-cream"></div>
+    <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="smvecNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#162E7A"/><stop offset="55%" stop-color="#0D2159"/><stop offset="100%" stop-color="#08153B"/>
+        </linearGradient>
+      </defs>
+      <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecNavy)"/>
+      <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248,190,20,0.24)"/>
+      <line x1="1110" y1="0" x2="490" y2="900" stroke="#F8BE14" stroke-width="3"/>
+    </svg>
+    <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <path stroke="rgba(13,33,89,0.12)" stroke-width="1.4" fill="none" d="M-20 210 H150 L205 265 H345 L385 225 H445"/>
+      <path stroke="rgba(248,190,20,0.22)" stroke-width="1.4" fill="none" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965"/>
+      <path class="circuit-pulse" stroke="#0D2159" stroke-width="2" fill="none" stroke-opacity="0.5" d="M-20 210 H150 L205 265 H345 L385 225 H445"/>
+      <path class="circuit-pulse-rev" stroke="#F8BE14" stroke-width="2.2" fill="none" stroke-opacity="0.8" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965"/>
+    </svg>
+  </div>
+
+  <main class="card">
+    <div class="top-bar"></div>
+    <div class="pad">
+      <div class="brand">
+        <div class="emblem">
+          <svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;">
+            <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
+            <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
+            <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
+            <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#12286C"/>
+            <path d="M50 53 V91" stroke="#FFF" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFF" stroke-width="2.6" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="college">Sri Manakula Vinayagar Engineering College</div>
+          <div class="dept">ECE Department • Online Assessment</div>
+        </div>
+      </div>
+
+      <div class="test-box">
+        <span class="badge">Assigned Test</span>
+        <h1 id="test-title" class="test-title">Loading Test...</h1>
+        <div class="test-meta">
+          <span id="meta-time" class="meta-pill">-- Mins</span>
+          <span id="meta-marks" class="meta-pill">-- Marks</span>
+          <span id="meta-questions" class="meta-pill">-- Questions</span>
+        </div>
+      </div>
+
+      <ul class="rules-list">
+        <li><span class="rule-num">1</span> Do not switch tabs or exit fullscreen mode.</li>
+        <li><span class="rule-num">2</span> Copy, paste, and right-click are disabled.</li>
+        <li><span class="rule-num">3</span> 3rd malpractice warning auto-submits the test.</li>
+        <li><span class="rule-num">4</span> Test submits automatically when time reaches 00:00:00.</li>
+      </ul>
+
+      <button type="button" id="start-btn" class="btn-start">Start Test →</button>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+
+      function getActiveTest() {
+        try {
+          const tests = JSON.parse(localStorage.getItem('smvec_ece_tests_v5') || '[]');
+          const activeId = sessionStorage.getItem('smvec_active_test_id');
+          if (activeId) {
+            const byId = tests.find((t) => t.id === activeId);
+            if (byId) return byId;
+          }
+          return tests.find((t) => t.permissions && t.permissions.staffAuthorized) || tests[0] || null;
+        } catch {
+          return null;
+        }
+      }
+
+      const test = getActiveTest();
+      if (!test) {
+        $('test-title').textContent = 'No Test Assigned';
+        $('start-btn').disabled = true;
+        return;
+      }
+
+      $('test-title').textContent = test.title || 'ECE Online Assessment';
+      $('meta-time').textContent = `${test.durationMinutes || 30} Mins`;
+      $('meta-marks').textContent = `${test.totalMarks || 0} Marks`;
+      $('meta-questions').textContent = `${Array.isArray(test.questions) ? test.questions.length : 0} Questions`;
+
+      $('start-btn').addEventListener('click', () => {
+        sessionStorage.setItem('smvec_active_test_id', test.id);
+        window.location.href = 'test_live.html';
+      });
+    })();
+  </script>
+</body>
+</html>

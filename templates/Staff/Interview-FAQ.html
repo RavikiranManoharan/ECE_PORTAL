@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMVEC ECE | Interview Questions</title>
+
+  <style>
+    /* =========================================================
+       100% OFFLINE LOCAL FONT STACKS & CSS RESET
+       ========================================================= */
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      --sidebar-width: 268px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      font-family: var(--font-sans);
+    }
+
+    body {
+      background-color: #FFFBEB;
+      color: #1e293b;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: #fcd34d;
+      color: #09193A;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 100%;
+      line-height: inherit;
+      color: inherit;
+      border: 0;
+      background: transparent;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    svg, img { display: block; }
+
+    /* =========================================================
+       FIXED LEFT SIDEBAR & SCROLLABLE RIGHT WORK AREA
+       ========================================================= */
+    .portal-shell {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    .portal-sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #162E7A 0%, #0D2159 55%, #08153B 100%);
+      border-right: 2px solid rgba(248, 190, 20, 0.85);
+      box-shadow: 6px 0 28px -8px rgba(9, 25, 58, 0.45);
+      transition: transform 0.25s ease, margin-left 0.25s ease;
+      z-index: 40;
+    }
+
+    .portal-shell.sidebar-collapsed .portal-sidebar {
+      margin-left: calc(-1 * var(--sidebar-width));
+    }
+
+    .floating-toggle-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 45;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid #F8BE14;
+      background: #12286C;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(9, 25, 58, 0.4);
+      transition: all 0.16s ease;
+    }
+    .floating-toggle-btn:hover {
+      background: #1E3A8A;
+      transform: translateY(-1px);
+    }
+    .floating-toggle-btn span {
+      display: block;
+      width: 19px;
+      height: 2.2px;
+      border-radius: 2px;
+      background: #F8BE14;
+    }
+
+    .portal-shell.sidebar-collapsed .floating-toggle-btn {
+      display: inline-flex;
+    }
+
+    .sidebar-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(248, 190, 20, 0.65);
+      background: rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4.5px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .sidebar-toggle-btn:hover {
+      background: rgba(248, 190, 20, 0.22);
+      border-color: #F8BE14;
+    }
+    .sidebar-toggle-btn span {
+      display: block;
+      width: 16px;
+      height: 2px;
+      border-radius: 2px;
+      background: #F8BE14;
+    }
+
+    .sidebar-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.78rem 1rem;
+      border-radius: 0.68rem;
+      font-family: var(--font-display);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    .sidebar-nav-link:hover {
+      background: rgba(248, 190, 20, 0.14);
+      border-color: rgba(248, 190, 20, 0.45);
+      color: #FDE047;
+    }
+    .sidebar-nav-link.active {
+      background: linear-gradient(135deg, #F8BE14 0%, #F59E0B 100%);
+      color: #09193A;
+      font-weight: 800;
+      box-shadow: 0 6px 16px -4px rgba(248, 190, 20, 0.45);
+    }
+
+    .sidebar-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #F8BE14;
+    }
+    .sidebar-nav-link.active .sidebar-num {
+      background: #09193A;
+      color: #F8BE14;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 25, 58, 0.55);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 35;
+    }
+
+    .portal-main {
+      flex: 1;
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      min-width: 0;
+      transition: padding-left 0.25s ease;
+    }
+
+    .portal-shell.sidebar-collapsed .portal-main-inner {
+      padding-left: 78px;
+    }
+
+    .btn-signout {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.78rem 1.05rem;
+      border-radius: 0.68rem;
+      font-family: var(--font-display);
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: #FDE047;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(248, 190, 20, 0.6);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-signout:hover {
+      background: #F8BE14;
+      color: #09193A;
+    }
+
+    @media (max-width: 1023px) {
+      .portal-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        margin-left: 0 !important;
+        transform: translateX(-100%);
+      }
+      .floating-toggle-btn {
+        display: inline-flex;
+      }
+      .portal-shell.mobile-sidebar-open .portal-sidebar {
+        transform: translateX(0);
+      }
+      .portal-shell.mobile-sidebar-open .floating-toggle-btn {
+        display: none;
+      }
+      .portal-shell.mobile-sidebar-open .sidebar-backdrop {
+        display: block;
+      }
+      .portal-main-inner {
+        padding-left: 78px !important;
+      }
+    }
+
+    /* =========================================================
+       CUSTOM ANIMATIONS & PORTAL CARD STYLES
+       ========================================================= */
+    @keyframes signalFlow {
+      0% { stroke-dashoffset: 1100; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes auroraDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0) scale(1.04); }
+    }
+
+    @keyframes auroraDriftReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-16px, 14px, 0) scale(1.03); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+
+    @keyframes ping {
+      75%, 100% { transform: scale(2); opacity: 0; }
+    }
+
+    .animate-ping { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+    .circuit-pulse-slow { stroke-dasharray: 95 1005; animation: signalFlow 16s linear infinite; }
+    .circuit-pulse-reverse { stroke-dasharray: 80 1020; animation: signalFlow 20s linear infinite reverse; }
+    .aurora-blob-1 { animation: auroraDrift 18s ease-in-out infinite; }
+    .aurora-blob-2 { animation: auroraDriftReverse 22s ease-in-out infinite; }
+
+    .smvec-card {
+      background: rgba(255, 253, 245, 0.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(248, 190, 20, 0.8);
+      box-shadow:
+        0 18px 42px -14px rgba(248, 190, 20, 0.34),
+        0 0 24px rgba(245, 158, 11, 0.22),
+        0 12px 26px -14px rgba(9, 25, 58, 0.22);
+    }
+
+    .card-partition {
+      height: 3px;
+      width: 100%;
+      margin: 2rem 0;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(248, 190, 20, 0.25), #F8BE14, #12286C, #F8BE14, rgba(248, 190, 20, 0.25));
+      box-shadow: 0 0 14px rgba(248, 190, 20, 0.65), 0 0 24px rgba(245, 158, 11, 0.35);
+    }
+
+    .portal-input {
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      box-shadow: 0 0 12px rgba(248, 190, 20, 0.16);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .portal-input:hover:not(:disabled) {
+      border-color: rgba(245, 158, 11, 0.92);
+      box-shadow: 0 0 16px rgba(248, 190, 20, 0.26);
+    }
+    .portal-input:focus {
+      border-color: #12286C;
+      box-shadow: 0 0 0 3px rgba(18, 40, 108, 0.14), 0 0 18px rgba(248, 190, 20, 0.3);
+      outline: none;
+    }
+
+    .btn-royal-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #162E7A 0%, #12286C 55%, #09193A 100%);
+      box-shadow: 0 10px 24px -6px rgba(9, 25, 58, 0.32);
+    }
+    .btn-royal-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 45%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(248, 190, 20, 0.32), transparent);
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    .btn-royal-shimmer:hover::after { animation: shimmerSweep 0.85s ease forwards; }
+
+    /* =========================================================
+       UTILITY CLASSES
+       ========================================================= */
+    .font-display { font-family: var(--font-display); }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .self-start { align-self: flex-start; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+
+    .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+
+    .relative { position: relative; }
+    .fixed { position: fixed; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .z-0 { z-index: 0; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .whitespace-pre-line { white-space: pre-line; }
+
+    .-top-28 { top: -7rem; }
+    .-left-24 { left: -6rem; }
+    .top-\[35\%\] { top: 35%; }
+    .left-\[8\%\] { left: 8%; }
+    .bottom-\[-10\%\] { bottom: -10%; }
+    .right-\[-6\%\] { right: -6%; }
+    .top-\[22\%\] { top: 22%; }
+    .right-\[4\%\] { right: 4%; }
+    .blur-\[100px\] { filter: blur(100px); }
+    .blur-\[110px\] { filter: blur(110px); }
+    .blur-\[120px\] { filter: blur(120px); }
+    .backdrop-blur-xs { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .opacity-75 { opacity: 0.75; }
+
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .w-2\.5 { width: 0.625rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .w-7 { width: 1.75rem; }
+    .h-7 { height: 1.75rem; }
+    .w-10 { width: 2.5rem; }
+    .h-10 { height: 2.5rem; }
+    .h-2 { height: 0.5rem; }
+    .w-\[320px\] { width: 320px; }
+    .h-\[320px\] { height: 320px; }
+    .w-\[420px\] { width: 420px; }
+    .h-\[420px\] { height: 420px; }
+    .w-\[480px\] { width: 480px; }
+    .h-\[480px\] { height: 480px; }
+    .w-\[520px\] { width: 520px; }
+    .h-\[520px\] { height: 520px; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    .p-1\.5 { padding: 0.375rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pb-10 { padding-bottom: 2.5rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-7 { margin-bottom: 1.75rem; }
+
+    .border { border-width: 1px; border-style: solid; border-color: #e2e8f0; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-dashed { border-style: dashed; }
+    .border-amber-300\/80 { border-color: rgba(252, 211, 77, 0.8); }
+    .border-amber-400 { border-color: #fbbf24; }
+    .border-amber-400\/85 { border-color: rgba(251, 191, 36, 0.85); }
+    .border-amber-400\/90 { border-color: rgba(251, 191, 36, 0.9); }
+    .border-\[\#F8BE14\] { border-color: #F8BE14; }
+    .border-\[\#F8BE14\]\/40 { border-color: rgba(248, 190, 20, 0.4); }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-\[20px\] { border-radius: 20px; }
+    .rounded-full { border-radius: 9999px; }
+
+    .bg-white { background-color: #ffffff; }
+    .bg-\[\#FFFDF5\] { background-color: #FFFDF5; }
+    .bg-\[\#FFFBEB\] { background-color: #FFFBEB; }
+    .bg-\[\#FEF3C7\] { background-color: #FEF3C7; }
+    .bg-\[\#12286C\] { background-color: #12286C; }
+    .bg-\[\#09193A\]\/60 { background-color: rgba(9, 25, 58, 0.6); }
+    .bg-amber-300\/35 { background-color: rgba(252, 211, 77, 0.35); }
+    .bg-amber-400\/15 { background-color: rgba(251, 191, 36, 0.15); }
+    .bg-yellow-200\/45 { background-color: rgba(254, 240, 138, 0.45); }
+    .bg-blue-500\/20 { background-color: rgba(59, 130, 246, 0.2); }
+    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #FFFDF7, #FEF7DC, #FDEAA8); }
+    .bg-gradient-to-r.from-\[\#12286C\] { background-image: linear-gradient(to right, #12286C, #F8BE14, #12286C); }
+
+    .text-center { text-align: center; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.4; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .leading-snug { line-height: 1.375; }
+    .leading-tight { line-height: 1.2; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.04em; }
+
+    .text-white { color: #ffffff; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-amber-200 { color: #fde68a; }
+    .text-amber-500 { color: #f59e0b; }
+    .text-\[\#12286C\] { color: #12286C; }
+    .text-\[\#F8BE14\] { color: #F8BE14; }
+
+    .shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04); }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
+    .transition { transition: all 0.15s ease; }
+
+    .hover\:bg-amber-50:hover { background-color: #fffbeb; }
+    .hover\:bg-amber-100\/80:hover { background-color: rgba(254, 243, 199, 0.8); }
+    .hover\:bg-\[\#1E3A8A\]:hover { background-color: #1E3A8A; }
+
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-start { align-items: flex-start; }
+      .sm\:items-center { align-items: center; }
+      .sm\:self-auto { align-self: auto; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:px-7 { padding-left: 1.75rem; padding-right: 1.75rem; }
+      .sm\:py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .circuit-pulse-slow,
+      .circuit-pulse-reverse,
+      .aurora-blob-1,
+      .aurora-blob-2 {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 relative">
+
+  <!-- =========================================================
+       DIAGONAL SPLIT BACKGROUND, RUNNING CIRCUITS & 3D PRISMS
+       ========================================================= -->
+  <div id="parallax-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#FFFDF7] via-[#FEF7DC] to-[#FDEAA8]"></div>
+    <div class="aurora-blob-1 absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-amber-300/35 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[35%] left-[8%] w-[420px] h-[420px] rounded-full bg-yellow-200/45 blur-[110px]"></div>
+
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="smvecDiagonalNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#162E7A" />
+          <stop offset="55%" stop-color="#0D2159" />
+          <stop offset="100%" stop-color="#08153B" />
+        </linearGradient>
+        <linearGradient id="diagonalGoldSeam" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="1" />
+          <stop offset="100%" stop-color="#FDE047" stop-opacity="0.75" />
+        </linearGradient>
+      </defs>
+      <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecDiagonalNavy)" />
+      <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248, 190, 20, 0.24)" />
+      <line x1="1110" y1="0" x2="490" y2="900" stroke="url(#diagonalGoldSeam)" stroke-width="3" />
+    </svg>
+
+    <div class="aurora-blob-1 absolute bottom-[-10%] right-[-6%] w-[480px] h-[480px] rounded-full bg-blue-500/20 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[22%] right-[4%] w-[320px] h-[320px] rounded-full bg-amber-400/15 blur-[100px]"></div>
+
+    <canvas id="crystal-3d-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+    <svg data-parallax-depth="0.012" class="parallax-layer w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="navyCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0D2159" stop-opacity="0" />
+          <stop offset="50%" stop-color="#0D2159" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="goldCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F8BE14" stop-opacity="0" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g stroke="rgba(13, 33, 89, 0.11)" stroke-width="1.4" fill="none">
+        <path d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+        <path d="M-20 255 H125 L180 310 H315" />
+        <path d="M90 0 V115 L145 170 H265" />
+      </g>
+      <g stroke="url(#navyCircuitPulse)" stroke-width="2" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-slow" d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+      </g>
+      <g fill="#FFFDF5" stroke="#0D2159" stroke-width="1.6" opacity="0.65">
+        <circle cx="345" cy="265" r="4" />
+        <circle cx="445" cy="225" r="3.5" />
+        <circle cx="265" cy="170" r="3.5" />
+      </g>
+      <g stroke="rgba(248, 190, 20, 0.18)" stroke-width="1.4" fill="none">
+        <path d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+        <path d="M1460 670 H1290 L1235 615 H1100" />
+        <path d="M1260 900 V765 L1205 710 H1080" />
+      </g>
+      <g stroke="url(#goldCircuitPulse)" stroke-width="2.1" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-reverse" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+      </g>
+      <g fill="#0D2159" stroke="#F8BE14" stroke-width="1.6" opacity="0.85">
+        <circle cx="1065" cy="565" r="4" />
+        <circle cx="965" cy="605" r="3.5" />
+        <circle cx="1080" cy="710" r="3.5" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ONE-STEP DELETE VERIFICATION CARD -->
+  <div id="delete-verify-modal" class="hidden fixed inset-0 z-50 bg-[#09193A]/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="smvec-card rounded-2xl max-w-md w-full overflow-hidden border-2 border-[#F8BE14]">
+      <div class="h-2 w-full bg-gradient-to-r from-[#12286C] via-[#F8BE14] to-[#12286C]"></div>
+      <div class="p-6 space-y-4">
+        <h3 class="font-display text-lg font-extrabold text-[#12286C]">Confirm Deletion</h3>
+        <p id="delete-verify-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Are you sure you want to delete this item?
+        </p>
+        <div class="pt-3 border-t border-amber-300/80 flex items-center justify-end gap-3">
+          <button type="button" id="cancel-delete-verify-btn" class="px-4 py-2 rounded-lg bg-white hover:bg-amber-50 text-[#12286C] border border-amber-400 text-xs font-bold cursor-pointer">
+            Cancel
+          </button>
+          <button type="button" id="confirm-delete-verify-btn" class="px-5 py-2 rounded-lg bg-[#12286C] hover:bg-[#1E3A8A] text-[#F8BE14] font-display text-xs font-extrabold cursor-pointer">
+            Confirm Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SPLIT SHELL: FIXED LEFT SIDEBAR + SCROLLABLE RIGHT WORK AREA
+       ========================================================= -->
+  <div id="portal-shell" class="portal-shell">
+    <button type="button" id="floating-toggle-btn" class="floating-toggle-btn" aria-label="Open Left Navigation Menu" title="Open Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- FIXED LEFT SIDE MENU BAR -->
+    <aside id="portal-sidebar" class="portal-sidebar" aria-label="Staff Dashboard Navigation">
+      <div class="p-5 border-b border-[#F8BE14]/40 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SMVEC Official Emblem">
+              <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
+              <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
+              <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
+              <path d="M16 30 C27 34, 37 40, 43 48 C32 45, 22 39, 16 30 Z" fill="#DDA01E"/>
+              <path d="M84 30 C78 39, 68 45, 57 48 C63 40, 73 34, 84 30 Z" fill="#DDA01E"/>
+              <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#12286C"/>
+              <path d="M50 53 V91" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M40 51 C45 51, 48.5 53.5, 50 57 C51.5 53.5, 55 51, 60 51" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M11 64 H31 M69 64 H89" stroke="#FFFFFF" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-display text-sm font-extrabold text-[#F8BE14] leading-tight tracking-wide">SMVEC ECE</p>
+            <p class="text-[11px] font-medium text-amber-200 mt-0.5">Faculty Portal</p>
+          </div>
+        </div>
+
+        <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Hide Left Navigation Menu" title="Hide Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-4 space-y-2.5">
+        <a href="Staff-Profile.html" data-api-route="/api/view/staff-profile" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">1</span>
+          <span>Staff Profile</span>
+        </a>
+        <a href="Student-Records.html" data-api-route="/api/view/student-records" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">2</span>
+          <span>Student Records</span>
+        </a>
+        <a href="Staff-Academics.html" data-api-route="/api/view/academic-cgpa" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">3</span>
+          <span>Academic & CGPA</span>
+        </a>
+        <a href="Staff-Online-Test.html" data-api-route="/api/view/test-portal" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">4</span>
+          <span>Test Portal</span>
+        </a>
+        <a href="Live-Monitoring.html" data-api-route="/api/view/live-monitoring" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">5</span>
+          <span>Live Monitoring</span>
+        </a>
+        <a href="Placement-Drives.html" data-api-route="/api/view/placement-drives" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">6</span>
+          <span>Placement Drive</span>
+        </a>
+        <a href="Placement-Offers.html" data-api-route="/api/view/placement-offers" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">7</span>
+          <span>Placement Offered</span>
+        </a>
+        <a href="Interview-FAQ.html" data-api-route="/api/view/interview-faq" class="sidebar-nav-link active">
+          <span class="sidebar-num">8</span>
+          <span>Interview FAQ</span>
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-[#F8BE14]/40">
+        <button type="button" id="sign-out-btn" class="btn-signout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- SCROLLABLE RIGHT-SIDE WORK AREA -->
+    <main id="portal-main" class="portal-main">
+      <div class="portal-main-inner max-w-6xl mx-auto px-5 sm:px-7 py-5 sm:py-7 pb-10">
+
+        <!-- HEADER BAR -->
+        <header class="smvec-card rounded-[20px] px-5 sm:px-7 py-4 mb-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h1 class="font-display text-base sm:text-xl font-extrabold text-[#12286C] tracking-tight leading-snug">
+              Sri Manakula Vinayagar Engineering College
+            </h1>
+            <p class="text-xs font-semibold text-slate-600 flex flex-wrap items-center gap-2">
+              <span class="text-[#12286C] font-bold">ECE Department</span>
+              <span class="text-amber-500">•</span>
+              <span>Interview Questions</span>
+            </p>
+          </div>
+
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#12286C] text-white text-xs font-bold shadow-sm self-start sm:self-auto">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F8BE14] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F8BE14]"></span>
+            </span>
+            <span>Faculty Staff</span>
+          </div>
+        </header>
+
+        <!-- TOAST BANNER -->
+        <div id="toast-banner" role="status" aria-live="polite" class="hidden mb-6 rounded-xl px-5 py-3.5 border border-amber-400/90 shadow-md flex items-center justify-between gap-3 bg-[#FFFDF5] text-[#12286C]">
+          <div class="flex items-center gap-3">
+            <span id="toast-icon" class="w-7 h-7 rounded-lg bg-[#12286C] text-[#F8BE14] flex items-center justify-center shrink-0 font-bold text-sm"></span>
+            <div>
+              <p id="toast-title" class="text-xs sm:text-sm font-extrabold text-[#12286C]"></p>
+              <p id="toast-message" class="text-xs text-slate-700"></p>
+            </div>
+          </div>
+          <button type="button" id="close-toast-btn" class="text-xs font-bold px-2.5 py-1 rounded-lg text-[#12286C] hover:bg-amber-100/80 cursor-pointer">
+            Dismiss
+          </button>
+        </div>
+
+        <!-- =========================================================
+             INTERVIEW QUESTIONS (DYNAMIC FACULTY-WRITTEN CATEGORY)
+             ========================================================= -->
+        <section id="view-interview-prep" class="space-y-6">
+          <div class="smvec-card rounded-xl p-5 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-300/80 pb-4">
+              <h2 class="font-display text-lg sm:text-xl font-extrabold text-[#12286C]">
+                Interview Questions
+              </h2>
+              <span class="px-3 py-1 rounded-lg bg-[#12286C] text-[#F8BE14] text-xs font-extrabold">
+                Total: <span id="iv-module-count">0</span>
+              </span>
+            </div>
+
+            <form id="independent-interview-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="iv-topic-input" class="block text-xs font-bold text-[#12286C] mb-1.5">Category *</label>
+                  <input
+                    type="text"
+                    id="iv-topic-input"
+                    list="dynamic-iv-categories"
+                    placeholder="Write custom category (e.g., Microprocessors, Technical Round 1)"
+                    required
+                    class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-[#12286C]"
+                  />
+                  <datalist id="dynamic-iv-categories">
+                    <option value="Core ECE & Embedded"></option>
+                    <option value="Programming & DSA"></option>
+                    <option value="VLSI & Digital Design"></option>
+                    <option value="Networking & IoT"></option>
+                    <option value="HR & Behavioral"></option>
+                  </datalist>
+                </div>
+
+                <div>
+                  <label for="iv-standalone-q" class="block text-xs font-bold text-[#12286C] mb-1.5">Interview Question *</label>
+                  <input type="text" id="iv-standalone-q" placeholder="Enter interview question..." required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-semibold text-slate-800" />
+                </div>
+              </div>
+
+              <div>
+                <label for="iv-standalone-answer" class="block text-xs font-bold text-[#12286C] mb-1.5">How to Answer *</label>
+                <textarea id="iv-standalone-answer" rows="3" placeholder="Enter recommended answer approach and key points..." required class="portal-input w-full px-3.5 py-2.5 rounded-lg bg-white text-sm font-medium text-slate-800"></textarea>
+              </div>
+
+              <div class="flex justify-end">
+                <button type="submit" class="btn-royal-shimmer px-5 py-2.5 rounded-lg text-white font-display font-bold text-xs sm:text-sm cursor-pointer">
+                  + Add Interview Question
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card-partition"></div>
+
+          <div class="smvec-card rounded-xl p-5 sm:p-8 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center border-b border-amber-300/80 pb-3">
+              <h3 class="font-display text-base font-extrabold text-[#12286C]">Saved Interview Questions</h3>
+              <input type="text" id="search-iv-bank" placeholder="Filter by category, question, or answer..." class="portal-input w-full px-3.5 py-2 rounded-lg bg-white text-xs sm:text-sm" />
+            </div>
+
+            <div id="standalone-iv-list" class="space-y-4"></div>
+            <div id="empty-standalone-iv" class="py-8 text-center rounded-lg bg-[#FFFBEB] border border-dashed border-amber-400">
+              <p class="text-xs text-slate-600">No interview questions added yet.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* =========================================================
+         0. SIDEBAR 3-DASH TOGGLE & SIGN OUT
+         ========================================================= */
+      const portalShell = document.getElementById('portal-shell');
+      const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+      const floatingToggleBtn = document.getElementById('floating-toggle-btn');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      const signOutBtn = document.getElementById('sign-out-btn');
+
+      function isMobileView() {
+        return window.innerWidth < 1024;
+      }
+
+      sidebarToggleBtn.addEventListener('click', () => {
+        if (isMobileView()) portalShell.classList.remove('mobile-sidebar-open');
+        else portalShell.classList.add('sidebar-collapsed');
+      });
+
+      floatingToggleBtn.addEventListener('click', () => {
+        if (isMobileView()) portalShell.classList.add('mobile-sidebar-open');
+        else portalShell.classList.remove('sidebar-collapsed');
+      });
+
+      sidebarBackdrop.addEventListener('click', () => {
+        portalShell.classList.remove('mobile-sidebar-open');
+      });
+
+      signOutBtn.addEventListener('click', async () => {
+        try { await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }); } catch {}
+        try { localStorage.removeItem('smvec_ece_session_token'); } catch {}
+        window.location.href = 'login.html';
+      });
+
+      document.querySelectorAll('.nav-link-api').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetPage = link.getAttribute('href');
+          if (targetPage) window.location.href = targetPage;
+        });
+      });
+
+      /* =========================================================
+         1. STORE, HELPERS, TOAST & ONE-STEP DELETE MODAL
+         ========================================================= */
+      const STORAGE_KEY = 'smvec_ece_interviews_v5';
+
+      function loadStore(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveStore(key, data) {
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch {}
+      }
+
+      let independentInterviews = loadStore(STORAGE_KEY);
+
+      const deleteVerifyModal = document.getElementById('delete-verify-modal');
+      const deleteVerifyText = document.getElementById('delete-verify-text');
+      const cancelDeleteVerifyBtn = document.getElementById('cancel-delete-verify-btn');
+      const confirmDeleteVerifyBtn = document.getElementById('confirm-delete-verify-btn');
+      let pendingDeleteCallback = null;
+
+      function requestOneStepDelete(label, onConfirm) {
+        pendingDeleteCallback = onConfirm;
+        deleteVerifyText.textContent = `Confirm deletion of "${label}". This action removes the item immediately.`;
+        deleteVerifyModal.classList.remove('hidden');
+      }
+
+      cancelDeleteVerifyBtn.addEventListener('click', () => {
+        pendingDeleteCallback = null;
+        deleteVerifyModal.classList.add('hidden');
+      });
+
+      confirmDeleteVerifyBtn.addEventListener('click', () => {
+        const cb = pendingDeleteCallback;
+        pendingDeleteCallback = null;
+        deleteVerifyModal.classList.add('hidden');
+        if (typeof cb === 'function') cb();
+      });
+
+      const toastBanner = document.getElementById('toast-banner');
+      const toastIcon = document.getElementById('toast-icon');
+      const toastTitle = document.getElementById('toast-title');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(title, message, type = 'info') {
+        clearTimeout(toastTimer);
+        toastBanner.classList.remove('hidden');
+        toastIcon.textContent = type === 'error' ? '!' : type === 'edit' ? '✎' : '✓';
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+        toastTimer = setTimeout(() => toastBanner.classList.add('hidden'), 4500);
+      }
+      document.getElementById('close-toast-btn').addEventListener('click', () => toastBanner.classList.add('hidden'));
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      /* =========================================================
+         2. INTERVIEW QUESTIONS MODULE (1:1 FROM YOUR CODE)
+         ========================================================= */
+      const standaloneIvForm = document.getElementById('independent-interview-form');
+      const standaloneIvList = document.getElementById('standalone-iv-list');
+      const emptyStandaloneIv = document.getElementById('empty-standalone-iv');
+      const searchIvBank = document.getElementById('search-iv-bank');
+      const ivModuleCount = document.getElementById('iv-module-count');
+
+      function renderStandaloneInterviews() {
+        ivModuleCount.textContent = String(independentInterviews.length);
+        const filter = searchIvBank.value.trim().toLowerCase();
+        const list = independentInterviews.filter(
+          (i) => !filter || i.question.toLowerCase().includes(filter) || i.category.toLowerCase().includes(filter) || i.howToAnswer.toLowerCase().includes(filter)
+        );
+        standaloneIvList.innerHTML = '';
+        if (list.length === 0) {
+          emptyStandaloneIv.classList.remove('hidden');
+          return;
+        }
+        emptyStandaloneIv.classList.add('hidden');
+
+        list.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-white border border-amber-400/85 shadow-xs flex flex-col sm:flex-row sm:items-start justify-between gap-3';
+          card.innerHTML = `
+            <div class="space-y-1.5 flex-1">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-[#FEF3C7] border border-amber-400 text-[#12286C] text-[11px] font-extrabold">${escapeHtml(item.category)}</span>
+              <h4 class="font-display text-sm sm:text-base font-extrabold text-[#12286C]">${idx + 1}. ${escapeHtml(item.question)}</h4>
+              <p class="text-xs sm:text-sm text-slate-700 whitespace-pre-line"><strong class="text-[#12286C]">How to Answer:</strong> ${escapeHtml(item.howToAnswer)}</p>
+            </div>
+            <button type="button" data-del-iv="${escapeHtml(item.id)}" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-[#12286C] border border-amber-400 text-xs font-bold shrink-0 cursor-pointer">
+              Delete
+            </button>
+          `;
+          standaloneIvList.appendChild(card);
+        });
+
+        standaloneIvList.querySelectorAll('[data-del-iv]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-iv');
+            const found = independentInterviews.find((x) => x.id === id);
+            requestOneStepDelete(found ? found.question : 'Interview Question', () => {
+              independentInterviews = independentInterviews.filter((x) => x.id !== id);
+              saveStore(STORAGE_KEY, independentInterviews);
+              renderStandaloneInterviews();
+            });
+          });
+        });
+      }
+
+      standaloneIvForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const category = document.getElementById('iv-topic-input').value.trim();
+        const question = document.getElementById('iv-standalone-q').value.trim();
+        const howToAnswer = document.getElementById('iv-standalone-answer').value.trim();
+        if (!category || !question || !howToAnswer) {
+          showToast('Fields Required', 'Enter Category, Interview Question, and How to Answer.', 'error');
+          return;
+        }
+        independentInterviews.unshift({ id: 'iv-' + Date.now(), category, question, howToAnswer });
+        saveStore(STORAGE_KEY, independentInterviews);
+        standaloneIvForm.reset();
+        renderStandaloneInterviews();
+        showToast('Saved', `Added question under "${category}".`, 'success');
+      });
+
+      searchIvBank.addEventListener('input', renderStandaloneInterviews);
+      renderStandaloneInterviews();
+
+      /* =========================================================
+         3. 3D ISOMETRIC CRYSTAL PRISMS, OCTAHEDRON & PARALLAX
+         ========================================================= */
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const parallaxLayers = document.querySelectorAll('.parallax-layer');
+      const canvas = document.getElementById('crystal-3d-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let targetMouseX = 0, targetMouseY = 0, currentMouseX = 0, currentMouseY = 0;
+      let width = window.innerWidth, height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      window.addEventListener('mousemove', (e) => {
+        if (prefersReducedMotion) return;
+        targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function buildCrystalPrism() {
+        const vertices = [{ x: 0, y: -1.75, z: 0 }];
+        const sides = 6;
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: -0.95, z: Math.sin(a) });
+        }
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: 0.95, z: Math.sin(a) });
+        }
+        vertices.push({ x: 0, y: 1.75, z: 0 });
+        const edges = [];
+        for (let i = 0; i < sides; i++) {
+          const next = (i + 1) % sides;
+          edges.push([0, 1 + i], [1 + i, 1 + next], [1 + i, 7 + i], [7 + i, 7 + next], [13, 7 + i]);
+        }
+        return { vertices, edges };
+      }
+
+      function buildOctahedron() {
+        return {
+          vertices: [
+            { x: 0, y: -1.35, z: 0 }, { x: 1.15, y: 0, z: 0 },
+            { x: 0, y: 0, z: 1.15 }, { x: -1.15, y: 0, z: 0 },
+            { x: 0, y: 0, z: -1.15 }, { x: 0, y: 1.35, z: 0 }
+          ],
+          edges: [
+            [0,1],[0,2],[0,3],[0,4],[5,1],[5,2],[5,3],[5,4],
+            [1,2],[2,3],[3,4],[4,1]
+          ]
+        };
+      }
+
+      const prismShape = buildCrystalPrism();
+      const octaShape = buildOctahedron();
+
+      function rotatePoint3D(v, rx, ry, rz) {
+        const y1 = v.y * Math.cos(rx) - v.z * Math.sin(rx);
+        const z1 = v.y * Math.sin(rx) + v.z * Math.cos(rx);
+        const x2 = v.x * Math.cos(ry) + z1 * Math.sin(ry);
+        const z2 = -v.x * Math.sin(ry) + z1 * Math.cos(ry);
+        return {
+          x: x2 * Math.cos(rz) - y1 * Math.sin(rz),
+          y: x2 * Math.sin(rz) + y1 * Math.cos(rz),
+          z: z2
+        };
+      }
+
+      function drawPolyhedron(shape, opts, time) {
+        const t = prefersReducedMotion ? 0 : time;
+        const cx = opts.xRatio * width + currentMouseX * opts.parallaxX;
+        const cy = opts.yRatio * height + currentMouseY * opts.parallaxY;
+        const scale = Math.min(width, height) * opts.scaleFactor;
+
+        const rx = opts.baseRx + Math.sin(t * 0.00018 + opts.phase) * 0.12 + currentMouseY * 0.3;
+        const ry = t * opts.spinSpeed + opts.phase + currentMouseX * 0.4;
+        const rz = opts.baseRz + Math.cos(t * 0.00015 + opts.phase) * 0.07;
+
+        const fov = 5.6;
+        const projected = shape.vertices.map((v) => {
+          const r = rotatePoint3D(v, rx, ry, rz);
+          const p = fov / (fov + r.z);
+          return { x: cx + r.x * scale * p, y: cy + r.y * scale * p, z: r.z };
+        });
+
+        shape.edges.forEach(([i, j]) => {
+          const p1 = projected[i], p2 = projected[j];
+          const isFront = (p1.z + p2.z) * 0.5 < 0.15;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.lineWidth = isFront ? 1.4 : 0.85;
+          ctx.strokeStyle = isFront ? opts.frontStroke : opts.backStroke;
+          ctx.stroke();
+        });
+
+        projected.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = opts.nodeColor;
+          ctx.fill();
+        });
+      }
+
+      function animateBackground(timestamp) {
+        currentMouseX += (targetMouseX - currentMouseX) * 0.045;
+        currentMouseY += (targetMouseY - currentMouseY) * 0.045;
+
+        parallaxLayers.forEach((layer) => {
+          const depth = parseFloat(layer.getAttribute('data-parallax-depth')) || 0.015;
+          layer.style.transform = `translate3d(${(currentMouseX * depth * 600).toFixed(1)}px, ${(currentMouseY * depth * 600).toFixed(1)}px, 0)`;
+        });
+
+        ctx.clearRect(0, 0, width, height);
+        if (width >= 768) {
+          drawPolyhedron(prismShape, {
+            xRatio: 0.07, yRatio: 0.48, scaleFactor: 0.125,
+            baseRx: 0.34, baseRz: -0.26, spinSpeed: 0.00018, phase: 0.5,
+            parallaxX: 24, parallaxY: 18,
+            frontStroke: 'rgba(13, 33, 89, 0.34)', backStroke: 'rgba(13, 33, 89, 0.12)',
+            nodeColor: '#F59E0B'
+          }, timestamp);
+
+          drawPolyhedron(prismShape, {
+            xRatio: 0.93, yRatio: 0.56, scaleFactor: 0.125,
+            baseRx: 0.36, baseRz: 0.25, spinSpeed: -0.00017, phase: 2.3,
+            parallaxX: -24, parallaxY: -18,
+            frontStroke: 'rgba(248, 190, 20, 0.52)', backStroke: 'rgba(147, 197, 253, 0.2)',
+            nodeColor: '#F8BE14'
+          }, timestamp);
+
+          drawPolyhedron(octaShape, {
+            xRatio: 0.87, yRatio: 0.22, scaleFactor: 0.075,
+            baseRx: 0.25, baseRz: -0.2, spinSpeed: 0.00016, phase: 4.1,
+            parallaxX: 16, parallaxY: 14,
+            frontStroke: 'rgba(191, 219, 254, 0.45)', backStroke: 'rgba(248, 190, 20, 0.18)',
+            nodeColor: '#F8BE14'
+          }, timestamp);
+        }
+        requestAnimationFrame(animateBackground);
+      }
+      requestAnimationFrame(animateBackground);
+    });
+  </script>
+</body>
+</html>

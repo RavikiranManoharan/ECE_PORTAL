@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMVEC ECE | Student Profile &amp; Summary</title>
+  <style>
+    /* =========================================================
+       100% OFFLINE LOCAL FONT STACKS & CSS RESET
+       ========================================================= */
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      --sidebar-width: 268px;
+      --navy-deep: #09193A;
+      --navy: #0D2159;
+      --navy-mid: #162E7A;
+      --gold: #F8BE14;
+      --amber: #F59E0B;
+      --cream: #FFFBEB;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: var(--font-sans); }
+
+    body {
+      background-color: var(--cream);
+      color: #1e293b;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background-color: #fcd34d; color: #09193A; }
+    button, input, select, textarea { font-family: inherit; font-size: 100%; line-height: inherit; color: inherit; border: 0; background: transparent; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    svg, img { display: block; }
+
+    /* =========================================================
+       STAFF DASHBOARD SHELL: COLLAPSIBLE LEFT SIDEBAR + MAIN
+       ========================================================= */
+    .portal-shell {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    .portal-sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #162E7A 0%, #0D2159 55%, #08153B 100%);
+      border-right: 2px solid rgba(248, 190, 20, 0.85);
+      box-shadow: 6px 0 28px -8px rgba(9, 25, 58, 0.45);
+      transition: transform 0.25s ease, margin-left 0.25s ease;
+      z-index: 40;
+    }
+    .portal-shell.sidebar-collapsed .portal-sidebar { margin-left: calc(-1 * var(--sidebar-width)); }
+
+    .sidebar-brand-row {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(248, 190, 20, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .sidebar-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sidebar-brand-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .floating-toggle-btn {
+      position: fixed;
+      top: 16px; left: 16px; z-index: 45;
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      border: 2px solid #F8BE14;
+      background: #12286C;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: 0 8px 20px -6px rgba(9, 25, 58, 0.4);
+      transition: all 0.16s ease;
+    }
+    .floating-toggle-btn:hover { background: #1E3A8A; transform: translateY(-1px); }
+    .floating-toggle-btn span { display: block; width: 19px; height: 2.2px; border-radius: 2px; background: #F8BE14; }
+    .portal-shell.sidebar-collapsed .floating-toggle-btn { display: inline-flex; }
+
+    .sidebar-toggle-btn {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(248, 190, 20, 0.65);
+      background: rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4.5px;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .sidebar-toggle-btn:hover { background: rgba(248, 190, 20, 0.22); border-color: #F8BE14; }
+    .sidebar-toggle-btn span { display: block; width: 16px; height: 2px; border-radius: 2px; background: #F8BE14; }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .sidebar-nav-link {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 0.72rem 0.92rem;
+      margin: 2px 0;
+      border-radius: 0.65rem;
+      font-family: var(--font-display);
+      font-size: 0.82rem; font-weight: 700;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid transparent;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .sidebar-nav-link:hover { background: rgba(248, 190, 20, 0.14); border-color: rgba(248, 190, 20, 0.55); color: #FDE047; }
+    .sidebar-nav-link.active {
+      background: linear-gradient(135deg, #F8BE14 0%, #F59E0B 100%);
+      color: #09193A; font-weight: 800;
+      border-color: #FDE047;
+      box-shadow: 0 6px 16px -4px rgba(248, 190, 20, 0.45);
+    }
+
+    .sidebar-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 6px;
+      font-size: 11px; font-weight: 800; flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12); color: #F8BE14;
+    }
+    .sidebar-nav-link.active .sidebar-num { background: #09193A; color: #F8BE14; }
+
+    .sidebar-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(9, 25, 58, 0.55);
+      backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+      z-index: 35;
+    }
+
+    .portal-main { flex: 1; height: 100vh; overflow-y: auto; overflow-x: hidden; min-width: 0; transition: padding-left 0.25s ease; }
+    .portal-shell.sidebar-collapsed .portal-main-inner { padding-left: 68px; }
+
+    .btn-signout {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.55rem;
+      padding: 0.72rem 1rem; border-radius: 0.65rem;
+      font-family: var(--font-display); font-size: 0.82rem; font-weight: 800;
+      color: #FDE047; background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(248, 190, 20, 0.6);
+      transition: all 0.16s ease;
+    }
+    .btn-signout:hover { background: #F8BE14; color: #09193A; }
+
+    @media (max-width: 1023px) {
+      .portal-sidebar { position: fixed; top: 0; left: 0; margin-left: 0 !important; transform: translateX(-100%); }
+      .floating-toggle-btn { display: inline-flex; }
+      .portal-shell.mobile-sidebar-open .portal-sidebar { transform: translateX(0); }
+      .portal-shell.mobile-sidebar-open .floating-toggle-btn { display: none; }
+      .portal-shell.mobile-sidebar-open .sidebar-backdrop { display: block; }
+      .portal-main-inner { padding-left: 68px !important; }
+    }
+
+    /* =========================================================
+       ANIMATIONS & SHARED SMVEC CARD STYLES
+       ========================================================= */
+    @keyframes signalFlow { 0% { stroke-dashoffset: 1100; } 100% { stroke-dashoffset: 0; } }
+    @keyframes auroraDrift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(18px, -14px, 0) scale(1.04); } }
+    @keyframes auroraDriftReverse { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-16px, 14px, 0) scale(1.03); } }
+    @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+
+    .animate-ping { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+    .circuit-pulse-slow { stroke-dasharray: 95 1005; animation: signalFlow 16s linear infinite; }
+    .circuit-pulse-reverse { stroke-dasharray: 80 1020; animation: signalFlow 20s linear infinite reverse; }
+    .aurora-blob-1 { animation: auroraDrift 18s ease-in-out infinite; }
+    .aurora-blob-2 { animation: auroraDriftReverse 22s ease-in-out infinite; }
+
+    .smvec-card {
+      background: rgba(255, 253, 245, 0.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(248, 190, 20, 0.8);
+      box-shadow:
+        0 18px 42px -14px rgba(248, 190, 20, 0.34),
+        0 0 24px rgba(245, 158, 11, 0.22),
+        0 12px 26px -14px rgba(9, 25, 58, 0.22);
+    }
+
+    .header-subtitle-row {
+      margin-top: 0.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    .card-partition {
+      height: 3px; width: 100%; margin: 1.5rem 0; border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(248, 190, 20, 0.25), #F8BE14, #12286C, #F8BE14, rgba(248, 190, 20, 0.25));
+      box-shadow: 0 0 14px rgba(248, 190, 20, 0.65), 0 0 24px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Profile Card Layout (Matches Faculty Profile Reference) */
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (min-width: 820px) {
+      .profile-layout {
+        grid-template-columns: 224px 1fr;
+      }
+    }
+
+    .photo-panel {
+      background: #FFFDF7;
+      border: 1.5px solid rgba(248, 190, 20, 0.75);
+      border-radius: 1rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1.08;
+      border-radius: 0.9rem;
+      border: 3px solid var(--gold);
+      background: #F8FAFC;
+      padding: 0.35rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px -10px rgba(9, 25, 58, 0.28);
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 0.55rem;
+    }
+    .photo-initials {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .btn-change-photo {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1rem;
+      border-radius: 0.65rem;
+      background: linear-gradient(135deg, #162E7A, #0D2159);
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-change-photo:hover {
+      background: linear-gradient(135deg, #1E3A8A, #12286C);
+      color: #FDE047;
+    }
+
+    .profile-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .profile-fields-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .profile-field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .profile-field-input {
+      display: block;
+      width: 100%;
+      height: 44px;
+      padding: 0 0.9rem;
+      border-radius: 0.65rem;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #334155;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .profile-field-input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .profile-field-input[readonly],
+    .profile-field-input:disabled {
+      background: #FFFDF7;
+      color: #475569;
+      cursor: default;
+      opacity: 1;
+    }
+    .profile-field-input.editable-active {
+      background: #FFFFFF;
+      color: var(--navy-deep);
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(13, 33, 89, 0.12);
+    }
+
+    .btn-edit-profile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 0.65rem;
+      background: linear-gradient(135deg, #F8BE14, #F59E0B);
+      color: var(--navy-deep);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: 0 6px 14px -6px rgba(245, 158, 11, 0.55);
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .btn-edit-profile:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+    .btn-edit-profile.saving {
+      background: linear-gradient(135deg, #162E7A, #0D2159);
+      color: var(--gold);
+    }
+
+    /* Portfolio Editable Cards (Preserved Design) */
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 1.15rem; }
+    @media (min-width: 900px) { .two-col { grid-template-columns: 1fr 1fr; } }
+
+    .field-inp {
+      display: block; width: 100%; min-width: 0;
+      height: 42px; padding: 0 14px;
+      border-radius: 0.65rem;
+      background: #fff; border: 1.5px solid rgba(245, 158, 11, 0.65);
+      font-size: 0.84rem;
+    }
+    .field-inp::placeholder { color: #94a3b8; opacity: 1; }
+    .field-inp:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(13, 33, 89, 0.12); }
+
+    .helper-note {
+      font-size: 0.73rem; color: #92400e; background: #fef3c7;
+      border: 1px solid #fde68a; border-radius: 0.5rem;
+      padding: 0.45rem 0.65rem; margin-top: 0.55rem; font-weight: 600;
+    }
+
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.58rem 1rem; border-radius: 0.65rem;
+      background: linear-gradient(135deg, #F8BE14, #F59E0B);
+      color: var(--navy-deep); font-family: var(--font-display); font-size: 0.78rem; font-weight: 800;
+      box-shadow: 0 6px 14px -6px rgba(245, 158, 11, 0.55); white-space: nowrap;
+    }
+    .btn-royal {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.58rem 1rem; border-radius: 0.65rem;
+      background: linear-gradient(135deg, #162E7A, #0D2159);
+      color: #fff; font-family: var(--font-display); font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+    }
+    .btn-sm { height: 42px; padding: 0 0.95rem; font-size: 0.75rem; }
+    .btn-del { color: #b91c1c; font-size: 0.74rem; font-weight: 800; padding: 0.2rem 0.45rem; }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.3rem 0.68rem; border-radius: 9999px;
+      background: #FEF3C7; border: 1px solid #fbbf24;
+      font-size: 0.76rem; font-weight: 700; color: var(--navy);
+    }
+    .row-card {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;
+      padding: 0.75rem 0.95rem; border-radius: 0.75rem;
+      background: #fff; border: 1px solid #fde68a;
+    }
+    .stack { display: flex; flex-direction: column; gap: 0.65rem; }
+    .empty-box {
+      padding: 1rem; text-align: center;
+      color: #64748b; font-size: 0.82rem; font-weight: 600;
+      background: #fff; border: 1px dashed #cbd5e1; border-radius: 0.75rem;
+    }
+    .sync-msg { font-size: 0.74rem; font-weight: 700; color: #047857; margin-top: 0.5rem; min-height: 1.1em; }
+    .hidden { display: none !important; }
+
+    /* Layout Helpers */
+    .font-display { font-family: var(--font-display); }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .min-w-0 { min-width: 0; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .shrink-0 { flex-shrink: 0; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .max-w-7xl { max-width: 80rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-8 { padding-bottom: 2rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .w-10 { width: 2.5rem; }
+    .h-10 { height: 2.5rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-\[20px\] { border-radius: 20px; }
+    .rounded-full { border-radius: 9999px; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-\[\#F8BE14\]\/40 { border-color: rgba(248, 190, 20, 0.4); }
+    .border-amber-300\/80 { border-color: rgba(252, 211, 77, 0.8); }
+    .bg-white { background-color: #ffffff; }
+    .bg-\[\#12286C\] { background-color: #12286C; }
+    .bg-\[\#F8BE14\] { background-color: #F8BE14; }
+    .text-white { color: #ffffff; }
+    .text-amber-200 { color: #fde68a; }
+    .text-amber-500 { color: #f59e0b; }
+    .text-slate-600 { color: #475569; }
+    .text-\[\#12286C\] { color: #12286C; }
+    .text-\[\#F8BE14\] { color: #F8BE14; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.4; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .z-0 { z-index: 0; }
+    .pointer-events-none { pointer-events: none; }
+    .opacity-75 { opacity: 0.75; }
+
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; }
+      .sm\:text-xl { font-size: 1.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .circuit-pulse-slow, .circuit-pulse-reverse, .aurora-blob-1, .aurora-blob-2 { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="relative">
+
+  <!-- =========================================================
+       DIAGONAL SPLIT BACKGROUND, RUNNING CIRCUITS & 3D PRISMS
+       ========================================================= -->
+  <div id="parallax-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom right,#FFFDF7,#FEF7DC,#FDEAA8);"></div>
+    <div class="aurora-blob-1" style="position:absolute;top:-7rem;left:-6rem;width:520px;height:520px;border-radius:9999px;background:rgba(252,211,77,0.35);filter:blur(120px);"></div>
+    <div class="aurora-blob-2" style="position:absolute;top:35%;left:8%;width:420px;height:420px;border-radius:9999px;background:rgba(254,240,138,0.45);filter:blur(110px);"></div>
+
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="smvecDiagonalNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#162E7A" />
+          <stop offset="55%" stop-color="#0D2159" />
+          <stop offset="100%" stop-color="#08153B" />
+        </linearGradient>
+        <linearGradient id="diagonalGoldSeam" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="1" />
+          <stop offset="100%" stop-color="#FDE047" stop-opacity="0.75" />
+        </linearGradient>
+      </defs>
+      <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecDiagonalNavy)" />
+      <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248, 190, 20, 0.24)" />
+      <line x1="1110" y1="0" x2="490" y2="900" stroke="url(#diagonalGoldSeam)" stroke-width="3" />
+    </svg>
+
+    <canvas id="crystal-3d-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+    <svg data-parallax-depth="0.012" class="parallax-layer w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="navyCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0D2159" stop-opacity="0" />
+          <stop offset="50%" stop-color="#0D2159" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="goldCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F8BE14" stop-opacity="0" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g stroke="rgba(13, 33, 89, 0.11)" stroke-width="1.4" fill="none">
+        <path d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+        <path d="M-20 255 H125 L180 310 H315" />
+        <path d="M90 0 V115 L145 170 H265" />
+      </g>
+      <g stroke="url(#navyCircuitPulse)" stroke-width="2" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-slow" d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+      </g>
+      <g fill="#FFFDF5" stroke="#0D2159" stroke-width="1.6" opacity="0.65">
+        <circle cx="345" cy="265" r="4" /><circle cx="445" cy="225" r="3.5" /><circle cx="265" cy="170" r="3.5" />
+      </g>
+      <g stroke="rgba(248, 190, 20, 0.18)" stroke-width="1.4" fill="none">
+        <path d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+        <path d="M1460 670 H1290 L1235 615 H1100" />
+        <path d="M1260 900 V765 L1205 710 H1080" />
+      </g>
+      <g stroke="url(#goldCircuitPulse)" stroke-width="2.1" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-reverse" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+      </g>
+      <g fill="#0D2159" stroke="#F8BE14" stroke-width="1.6" opacity="0.85">
+        <circle cx="1065" cy="565" r="4" /><circle cx="965" cy="605" r="3.5" /><circle cx="1080" cy="710" r="3.5" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       STAFF-STYLE SHELL: FIXED COLLAPSIBLE SIDEBAR + WORK AREA
+       ========================================================= -->
+  <div id="portal-shell" class="portal-shell">
+    <button type="button" id="floating-toggle-btn" class="floating-toggle-btn" aria-label="Open Left Navigation Menu" title="Open Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="portal-sidebar" class="portal-sidebar" aria-label="Student Dashboard Navigation">
+      <div class="sidebar-brand-row">
+        <div class="sidebar-brand-group">
+          <div class="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" aria-label="SMVEC Official Emblem">
+              <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
+              <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
+              <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
+              <path d="M16 30 C27 34, 37 40, 43 48 C32 45, 22 39, 16 30 Z" fill="#DDA01E"/>
+              <path d="M84 30 C78 39, 68 45, 57 48 C63 40, 73 34, 84 30 Z" fill="#DDA01E"/>
+              <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#12286C"/>
+              <path d="M50 53 V91" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M40 51 C45 51, 48.5 53.5, 50 57 C51.5 53.5, 55 51, 60 51" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M11 64 H31 M69 64 H89" stroke="#FFFFFF" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="sidebar-brand-text">
+            <p class="font-display text-sm font-extrabold text-[#F8BE14]" style="line-height:1.2;letter-spacing:0.04em;">SMVEC ECE</p>
+            <p class="text-[11px] font-medium text-amber-200">Student Portal</p>
+          </div>
+        </div>
+
+        <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Hide Left Navigation Menu" title="Hide Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="student-profile.html" class="sidebar-nav-link active">
+          <span class="sidebar-num">1</span><span>Profile &amp; Summary</span>
+        </a>
+        <a href="student-academics.html" class="sidebar-nav-link">
+          <span class="sidebar-num">2</span><span>Academics &amp; CGPA</span>
+        </a>
+        <a href="student-online-test.html" class="sidebar-nav-link">
+          <span class="sidebar-num">3</span><span>Online Test</span>
+        </a>
+        <a href="student-placement-drive.html" class="sidebar-nav-link">
+          <span class="sidebar-num">4</span><span>Placement Drive</span>
+        </a>
+        <a href="student-interview-faq.html" class="sidebar-nav-link">
+          <span class="sidebar-num">5</span><span>Placement Interview FAQ</span>
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-[#F8BE14]/40">
+        <button type="button" id="logout-btn" class="btn-signout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- SCROLLABLE MAIN WORKSPACE -->
+    <main class="portal-main">
+      <div class="portal-main-inner max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 pb-8">
+
+        <!-- HEADER BAR -->
+        <header class="smvec-card rounded-[20px] px-4 sm:px-6 py-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="min-w-0">
+            <h1 class="font-display text-base sm:text-xl font-extrabold text-[#12286C]" style="line-height:1.3;">
+              Sri Manakula Vinayagar Engineering College
+            </h1>
+            <div class="header-subtitle-row">
+              <span class="text-[#12286C] font-bold">ECE Department</span>
+              <span class="text-amber-500" aria-hidden="true">&bull;</span>
+              <span>Profile &amp; Summary</span>
+            </div>
+          </div>
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#12286C] text-white text-xs font-bold shadow-sm shrink-0">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F8BE14] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F8BE14]"></span>
+            </span>
+            <span id="header-student-badge">Student</span>
+          </div>
+        </header>
+
+        <!-- SECTION 1: STUDENT PROFILE DETAILS (FACULTY CARD LAYOUT) -->
+        <section class="smvec-card rounded-xl overflow-hidden">
+          <div class="h-2 w-full" style="background:linear-gradient(to right,#12286C,#F8BE14,#12286C);"></div>
+          <div class="p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-5 border-b border-amber-300/80">
+              <div class="space-y-1">
+                <h2 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">Student Profile Details</h2>
+                <p class="text-xs text-slate-600">Only your photo and contact number are editable. Other academic details are managed by department faculty.</p>
+              </div>
+              <button type="button" id="edit-contact-btn" class="btn-edit-profile">Edit Contact</button>
+            </div>
+
+            <div class="profile-layout">
+              <!-- LEFT PHOTO PANEL -->
+              <div class="photo-panel">
+                <div class="photo-frame">
+                  <img id="ro-photo" class="hidden" alt="Student Photo" />
+                  <span id="ro-initials" class="photo-initials">—</span>
+                </div>
+                <label for="photo-input" class="btn-change-photo">Change Photo</label>
+                <input id="photo-input" type="file" accept="image/*" class="hidden" />
+              </div>
+
+              <!-- RIGHT FORM GRID (ONLY CONTACT NUMBER IS EDITABLE) -->
+              <div class="profile-fields-grid">
+                <div>
+                  <label class="profile-field-label" for="ro-name">Full Name *</label>
+                  <input id="ro-name" class="profile-field-input" type="text" placeholder="—" readonly disabled />
+                </div>
+                <div>
+                  <label class="profile-field-label" for="ro-reg">Register Number *</label>
+                  <input id="ro-reg" class="profile-field-input" type="text" placeholder="—" readonly disabled />
+                </div>
+                <div>
+                  <label class="profile-field-label" for="ro-batch">Batch *</label>
+                  <input id="ro-batch" class="profile-field-input" type="text" placeholder="—" readonly disabled />
+                </div>
+                <div>
+                  <label class="profile-field-label" for="ro-year">Year / Semester / Section</label>
+                  <input id="ro-year" class="profile-field-input" type="text" placeholder="—" readonly disabled />
+                </div>
+                <div>
+                  <label class="profile-field-label" for="ro-email">Official Email ID</label>
+                  <input id="ro-email" class="profile-field-input" type="email" placeholder="—" readonly disabled />
+                </div>
+                <div>
+                  <label class="profile-field-label" for="ro-phone">Contact Number</label>
+                  <input id="ro-phone" class="profile-field-input" type="tel" placeholder="e.g., +91 98765 43210" readonly />
+                </div>
+              </div>
+            </div>
+            <div id="profile-sync-msg" class="sync-msg"></div>
+          </div>
+        </section>
+
+        <div class="card-partition"></div>
+
+        <!-- SECTION 2: STUDENT-EDITABLE PORTFOLIO CARDS -->
+        <div class="two-col" style="margin-bottom:1.15rem;">
+          <section class="smvec-card rounded-xl overflow-hidden">
+            <div class="h-1.5 w-full" style="background:linear-gradient(to right,#F8BE14,#12286C,#F8BE14);"></div>
+            <div class="p-5">
+              <h2 class="font-display text-base font-extrabold text-[#12286C] pb-3 mb-4 border-b border-amber-300/80">
+                Resume &amp; GitHub Profile
+              </h2>
+              <div class="stack">
+                <div class="row-card">
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-size:0.84rem;font-weight:800;color:var(--navy);">Resume (PDF)</div>
+                    <div id="resume-status" style="font-size:0.75rem;color:#64748b;word-break:break-word;">No resume uploaded yet</div>
+                  </div>
+                  <label class="btn-gold btn-sm" style="cursor:pointer;">
+                    <span id="resume-btn-label">Upload PDF</span>
+                    <input id="resume-input" type="file" accept=".pdf,application/pdf" class="hidden" />
+                  </label>
+                </div>
+
+                <div>
+                  <label for="github-input" style="display:block;font-size:0.74rem;font-weight:800;color:var(--navy);margin-bottom:0.35rem;">GitHub Profile URL</label>
+                  <div class="flex gap-2">
+                    <input id="github-input" class="field-inp" type="url" placeholder="https://github.com/username" />
+                    <button type="button" id="save-github-btn" class="btn-royal btn-sm">Save</button>
+                  </div>
+                </div>
+              </div>
+              <div id="portfolio-sync-msg" class="sync-msg"></div>
+            </div>
+          </section>
+
+          <section class="smvec-card rounded-xl overflow-hidden">
+            <div class="h-1.5 w-full" style="background:linear-gradient(to right,#F8BE14,#12286C,#F8BE14);"></div>
+            <div class="p-5">
+              <h2 class="font-display text-base font-extrabold text-[#12286C] pb-3 mb-4 border-b border-amber-300/80">
+                Certifications (Google Drive Link)
+              </h2>
+              <div>
+                <label for="cert-drive-input" style="display:block;font-size:0.74rem;font-weight:800;color:var(--navy);margin-bottom:0.35rem;">Paste Google Drive Folder Link</label>
+                <div class="flex gap-2">
+                  <input id="cert-drive-input" class="field-inp" type="url" placeholder="https://drive.google.com/drive/folders/..." />
+                  <button type="button" id="save-cert-drive-btn" class="btn-royal btn-sm">Save</button>
+                </div>
+                <div class="helper-note">
+                  Please set your Drive folder access to <strong>&ldquo;Anyone with the link can view&rdquo; (Public)</strong> so faculty can verify your certificates.
+                </div>
+                <div id="cert-drive-preview" style="margin-top:0.55rem;font-size:0.8rem;"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="two-col">
+          <section class="smvec-card rounded-xl overflow-hidden">
+            <div class="h-1.5 w-full" style="background:linear-gradient(to right,#12286C,#F8BE14,#12286C);"></div>
+            <div class="p-5">
+              <h2 class="font-display text-base font-extrabold text-[#12286C] pb-3 mb-4 border-b border-amber-300/80">Skills</h2>
+              <div class="flex gap-2">
+                <input id="skill-input" class="field-inp" type="text" placeholder="e.g., Embedded C, MATLAB, PCB Design" />
+                <button type="button" id="add-skill-btn" class="btn-gold btn-sm">+ Add</button>
+              </div>
+              <div id="skills-list" class="tag-list"></div>
+            </div>
+          </section>
+
+          <section class="smvec-card rounded-xl overflow-hidden">
+            <div class="h-1.5 w-full" style="background:linear-gradient(to right,#12286C,#F8BE14,#12286C);"></div>
+            <div class="p-5">
+              <h2 class="font-display text-base font-extrabold text-[#12286C] pb-3 mb-4 border-b border-amber-300/80">Projects</h2>
+              <div class="flex gap-2">
+                <input id="proj-input" class="field-inp" type="text" placeholder="Project title & short stack" />
+                <button type="button" id="add-proj-btn" class="btn-gold btn-sm">+ Add</button>
+              </div>
+              <div id="projs-list" class="stack" style="margin-top:0.75rem;"></div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Optional Flask/Jinja2 bootstrap hook -->
+  <script id="server-student-data" type="application/json">
+    {{ (user | tojson) if user is defined and user else 'null' }}
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      /* 1. Staff-Style Sidebar Toggle */
+      const portalShell = $('portal-shell');
+      const isMobileView = () => window.innerWidth < 1024;
+      $('sidebar-toggle-btn').addEventListener('click', () => {
+        if (isMobileView()) portalShell.classList.remove('mobile-sidebar-open');
+        else portalShell.classList.add('sidebar-collapsed');
+      });
+      $('floating-toggle-btn').addEventListener('click', () => {
+        if (isMobileView()) portalShell.classList.add('mobile-sidebar-open');
+        else portalShell.classList.remove('sidebar-collapsed');
+      });
+      $('sidebar-backdrop').addEventListener('click', () => portalShell.classList.remove('mobile-sidebar-open'));
+
+      $('logout-btn').addEventListener('click', () => {
+        sessionStorage.removeItem('smvec_logged_in_user');
+        window.location.href = 'login.html';
+      });
+
+      /* 2. Student Profile (Only Photo & Contact Number Editable) */
+      const PROFILE_EXT_KEY = 'smvec_student_contact_photo_v1';
+
+      function getInitials(name) {
+        const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return '—';
+        return parts.length === 1 ? parts[0][0].toUpperCase() : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function showProfileSync(msg) {
+        $('profile-sync-msg').textContent = msg;
+        setTimeout(() => { $('profile-sync-msg').textContent = ''; }, 3000);
+      }
+
+      function setPhoto(src, fallbackName) {
+        if (src) {
+          $('ro-photo').src = src;
+          $('ro-photo').classList.remove('hidden');
+          $('ro-initials').classList.add('hidden');
+        } else {
+          $('ro-photo').classList.add('hidden');
+          $('ro-initials').classList.remove('hidden');
+          $('ro-initials').textContent = getInitials(fallbackName);
+        }
+      }
+
+      function applyStudentProfile(user) {
+        if (!user) return;
+        const val = (v) => (v !== undefined && v !== null && String(v).trim() !== '' ? String(v).trim() : '');
+        const name = val(user.name || user.fullName);
+        const reg = val(user.userId || user.registerNumber || user.regNo);
+        const batch = val(user.batch);
+        const yss = [val(user.year), val(user.semester), val(user.section)].filter(Boolean).join(' / ');
+
+        $('header-student-badge').textContent = name || 'Student';
+        $('ro-name').value = name;
+        $('ro-reg').value = reg;
+        $('ro-batch').value = batch;
+        $('ro-year').value = yss;
+        $('ro-email').value = val(user.email);
+
+        let localExt = {};
+        try { localExt = JSON.parse(localStorage.getItem(PROFILE_EXT_KEY) || '{}'); } catch {}
+
+        $('ro-phone').value = localExt.phone || val(user.phone);
+        setPhoto(localExt.photoDataUrl || user.photoUrl || '', name);
+      }
+
+      async function loadDynamicStudent() {
+        let localExt = {};
+        try { localExt = JSON.parse(localStorage.getItem(PROFILE_EXT_KEY) || '{}'); } catch {}
+        if (localExt.phone) $('ro-phone').value = localExt.phone;
+        if (localExt.photoDataUrl) setPhoto(localExt.photoDataUrl, '');
+
+        try {
+          const raw = $('server-student-data').textContent.trim();
+          if (raw && !raw.includes('{{')) {
+            const parsed = JSON.parse(raw);
+            if (parsed) { applyStudentProfile(parsed); return; }
+          }
+        } catch {}
+
+        try {
+          const res = await fetch('/api/student/profile');
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.student) { applyStudentProfile(data.student); return; }
+          }
+        } catch {}
+
+        try {
+          const sess = JSON.parse(sessionStorage.getItem('smvec_logged_in_user') || localStorage.getItem('smvec_logged_in_user') || 'null');
+          if (sess) applyStudentProfile(sess);
+        } catch {}
+      }
+      loadDynamicStudent();
+
+      // Photo Updation
+      $('photo-input').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const dataUrl = String(reader.result || '');
+          setPhoto(dataUrl, $('ro-name').value);
+          let localExt = {};
+          try { localExt = JSON.parse(localStorage.getItem(PROFILE_EXT_KEY) || '{}'); } catch {}
+          localExt.photoDataUrl = dataUrl;
+          localStorage.setItem(PROFILE_EXT_KEY, JSON.stringify(localExt));
+          showProfileSync('Photo updated.');
+
+          const formData = new FormData();
+          formData.append('photo', file);
+          try { await fetch('/api/student/photo', { method: 'POST', body: formData }); } catch {}
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      // Edit / Save Contact Number Only
+      let isEditingContact = false;
+      const editBtn = $('edit-contact-btn');
+      const phoneInput = $('ro-phone');
+
+      editBtn.addEventListener('click', async () => {
+        if (!isEditingContact) {
+          isEditingContact = true;
+          phoneInput.removeAttribute('readonly');
+          phoneInput.classList.add('editable-active');
+          phoneInput.focus();
+          editBtn.textContent = 'Save Contact';
+          editBtn.classList.add('saving');
+          return;
+        }
+
+        const phoneVal = phoneInput.value.trim();
+        isEditingContact = false;
+        phoneInput.setAttribute('readonly', 'readonly');
+        phoneInput.classList.remove('editable-active');
+        editBtn.textContent = 'Edit Contact';
+        editBtn.classList.remove('saving');
+
+        let localExt = {};
+        try { localExt = JSON.parse(localStorage.getItem(PROFILE_EXT_KEY) || '{}'); } catch {}
+        localExt.phone = phoneVal;
+        localStorage.setItem(PROFILE_EXT_KEY, JSON.stringify(localExt));
+        showProfileSync('Contact number saved.');
+
+        try {
+          await fetch('/api/student/profile/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone: phoneVal }),
+          });
+        } catch {}
+      });
+
+      /* 3. Editable Portfolio + Single-Copy Resume Replacement */
+      const STORAGE_KEY = 'smvec_student_portfolio_v2';
+      let portfolio = { github: '', certDriveLink: '', resumeName: '', resumeUpdatedAt: '', skills: [], projects: [] };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved) portfolio = { ...portfolio, ...saved };
+      } catch {}
+
+      function showSync(msg) {
+        $('portfolio-sync-msg').textContent = msg;
+        setTimeout(() => { $('portfolio-sync-msg').textContent = ''; }, 3000);
+      }
+
+      async function persistPortfolio(label) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolio));
+        showSync(`${label} saved.`);
+        try {
+          await fetch('/api/student/profile/extra', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(portfolio),
+          });
+        } catch {}
+      }
+
+      function renderPortfolio() {
+        $('github-input').value = portfolio.github || '';
+        $('cert-drive-input').value = portfolio.certDriveLink || '';
+        if (portfolio.resumeName) {
+          $('resume-status').textContent = `Current: ${portfolio.resumeName}`;
+          $('resume-btn-label').textContent = 'Replace PDF';
+        } else {
+          $('resume-status').textContent = 'No resume uploaded yet';
+          $('resume-btn-label').textContent = 'Upload PDF';
+        }
+
+        $('cert-drive-preview').innerHTML = portfolio.certDriveLink
+          ? `<a href="${esc(portfolio.certDriveLink)}" target="_blank" rel="noopener noreferrer" style="color:var(--navy);font-weight:700;text-decoration:underline;">Open Certifications Drive Folder &rarr;</a>`
+          : '';
+
+        $('skills-list').innerHTML = portfolio.skills.length
+          ? portfolio.skills.map((s, i) => `<span class="tag">${esc(s)} <button type="button" class="btn-del" data-del="skills" data-i="${i}">&times;</button></span>`).join('')
+          : `<span style="font-size:0.8rem;color:#64748b;">No skills added yet.</span>`;
+
+        $('projs-list').innerHTML = portfolio.projects.length
+          ? portfolio.projects.map((p, i) => `<div class="row-card"><span style="font-size:0.84rem;font-weight:700;color:var(--navy);">${esc(p)}</span><button type="button" class="btn-del" data-del="projects" data-i="${i}">Remove</button></div>`).join('')
+          : `<div class="empty-box">No projects added yet.</div>`;
+
+        document.querySelectorAll('[data-del]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            portfolio[btn.dataset.del].splice(Number(btn.dataset.i), 1);
+            renderPortfolio();
+            persistPortfolio('Portfolio');
+          });
+        });
+      }
+
+      $('resume-input').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const replaced = Boolean(portfolio.resumeName);
+        portfolio.resumeName = file.name;
+        portfolio.resumeUpdatedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolio));
+        renderPortfolio();
+
+        const formData = new FormData();
+        formData.append('resume', file);
+        formData.append('replaceExisting', 'true');
+        try {
+          await fetch('/api/student/resume', { method: 'POST', body: formData });
+        } catch {}
+        await persistPortfolio(replaced ? 'Resume replaced (old copy removed)' : 'Resume');
+        e.target.value = '';
+      });
+
+      $('save-github-btn').addEventListener('click', () => {
+        portfolio.github = $('github-input').value.trim();
+        persistPortfolio('GitHub link');
+      });
+      $('save-cert-drive-btn').addEventListener('click', () => {
+        portfolio.certDriveLink = $('cert-drive-input').value.trim();
+        renderPortfolio();
+        persistPortfolio('Certifications Drive link');
+      });
+      $('add-skill-btn').addEventListener('click', () => {
+        const v = $('skill-input').value.trim();
+        if (!v) return;
+        portfolio.skills.push(v); $('skill-input').value = '';
+        renderPortfolio(); persistPortfolio('Skill');
+      });
+      $('add-proj-btn').addEventListener('click', () => {
+        const v = $('proj-input').value.trim();
+        if (!v) return;
+        portfolio.projects.push(v); $('proj-input').value = '';
+        renderPortfolio(); persistPortfolio('Project');
+      });
+      renderPortfolio();
+
+      /* 4. 3D Wireframe Crystal Prisms, Octahedron & Parallax */
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const parallaxLayers = document.querySelectorAll('.parallax-layer');
+      const canvas = $('crystal-3d-canvas');
+      const ctx = canvas.getContext('2d');
+      let targetMX = 0, targetMY = 0, curMX = 0, curMY = 0, width = window.innerWidth, height = window.innerHeight;
+
+      window.addEventListener('mousemove', (e) => {
+        if (prefersReducedMotion) return;
+        targetMX = (e.clientX / window.innerWidth - 0.5) * 2;
+        targetMY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+      function resizeCanvas() {
+        width = window.innerWidth; height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr; canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function buildCrystalPrism() {
+        const v = [{ x: 0, y: -1.75, z: 0 }];
+        for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; v.push({ x: Math.cos(a), y: -0.95, z: Math.sin(a) }); }
+        for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; v.push({ x: Math.cos(a), y: 0.95, z: Math.sin(a) }); }
+        v.push({ x: 0, y: 1.75, z: 0 });
+        const e = [];
+        for (let i = 0; i < 6; i++) { const n = (i + 1) % 6; e.push([0, 1 + i], [1 + i, 1 + n], [1 + i, 7 + i], [7 + i, 7 + n], [13, 7 + i]); }
+        return { v, e };
+      }
+      function buildOctahedron() {
+        return {
+          v: [{ x: 0, y: -1.35, z: 0 }, { x: 1.15, y: 0, z: 0 }, { x: 0, y: 0, z: 1.15 }, { x: -1.15, y: 0, z: 0 }, { x: 0, y: 0, z: -1.15 }, { x: 0, y: 1.35, z: 0 }],
+          e: [[0,1],[0,2],[0,3],[0,4],[5,1],[5,2],[5,3],[5,4],[1,2],[2,3],[3,4],[4,1]]
+        };
+      }
+      const prismShape = buildCrystalPrism();
+      const octaShape = buildOctahedron();
+
+      function rotatePoint(p, rx, ry, rz) {
+        const y1 = p.y * Math.cos(rx) - p.z * Math.sin(rx), z1 = p.y * Math.sin(rx) + p.z * Math.cos(rx);
+        const x2 = p.x * Math.cos(ry) + z1 * Math.sin(ry), z2 = -p.x * Math.sin(ry) + z1 * Math.cos(ry);
+        return { x: x2 * Math.cos(rz) - y1 * Math.sin(rz), y: x2 * Math.sin(rz) + y1 * Math.cos(rz), z: z2 };
+      }
+      function drawPoly(shape, opts, time) {
+        const t = prefersReducedMotion ? 0 : time;
+        const cx = opts.xRatio * width + curMX * opts.parallaxX;
+        const cy = opts.yRatio * height + curMY * opts.parallaxY;
+        const scale = Math.min(width, height) * opts.scaleFactor;
+        const rx = opts.baseRx + Math.sin(t * 0.00018 + opts.phase) * 0.12 + curMY * 0.3;
+        const ry = t * opts.spinSpeed + opts.phase + curMX * 0.4;
+        const rz = opts.baseRz + Math.cos(t * 0.00015 + opts.phase) * 0.07;
+        const proj = shape.v.map((pt) => {
+          const r = rotatePoint(pt, rx, ry, rz);
+          const p = 5.6 / (5.6 + r.z);
+          return { x: cx + r.x * scale * p, y: cy + r.y * scale * p, z: r.z };
+        });
+        shape.e.forEach(([i, j]) => {
+          const p1 = proj[i], p2 = proj[j], isFront = (p1.z + p2.z) * 0.5 < 0.15;
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+          ctx.lineWidth = isFront ? 1.4 : 0.85;
+          ctx.strokeStyle = isFront ? opts.frontStroke : opts.backStroke;
+          ctx.stroke();
+        });
+        proj.forEach((p) => { ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fillStyle = opts.nodeColor; ctx.fill(); });
+      }
+      function animateBg(timestamp) {
+        curMX += (targetMX - curMX) * 0.045;
+        curMY += (targetMY - curMY) * 0.045;
+        parallaxLayers.forEach((layer) => {
+          const depth = parseFloat(layer.getAttribute('data-parallax-depth')) || 0.015;
+          layer.style.transform = `translate3d(${(curMX * depth * 600).toFixed(1)}px, ${(curMY * depth * 600).toFixed(1)}px, 0)`;
+        });
+        ctx.clearRect(0, 0, width, height);
+        if (width >= 768) {
+          drawPoly(prismShape, { xRatio: 0.07, yRatio: 0.48, scaleFactor: 0.125, baseRx: 0.34, baseRz: -0.26, spinSpeed: 0.00018, phase: 0.5, parallaxX: 24, parallaxY: 18, frontStroke: 'rgba(13, 33, 89, 0.34)', backStroke: 'rgba(13, 33, 89, 0.12)', nodeColor: '#F59E0B' }, timestamp);
+          drawPoly(prismShape, { xRatio: 0.93, yRatio: 0.56, scaleFactor: 0.125, baseRx: 0.36, baseRz: 0.25, spinSpeed: -0.00017, phase: 2.3, parallaxX: -24, parallaxY: -18, frontStroke: 'rgba(248, 190, 20, 0.52)', backStroke: 'rgba(147, 197, 253, 0.2)', nodeColor: '#F8BE14' }, timestamp);
+          drawPoly(octaShape, { xRatio: 0.87, yRatio: 0.22, scaleFactor: 0.075, baseRx: 0.25, baseRz: -0.2, spinSpeed: 0.00016, phase: 4.1, parallaxX: 16, parallaxY: 14, frontStroke: 'rgba(191, 219, 254, 0.45)', backStroke: 'rgba(248, 190, 20, 0.18)', nodeColor: '#F8BE14' }, timestamp);
+        }
+        requestAnimationFrame(animateBg);
+      }
+      requestAnimationFrame(animateBg);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMVEC ECE | Student Record Lookup</title>
+  <!-- Optional: place xlsx.full.min.js in the same folder for SheetJS .xlsx support.
+       Otherwise, built-in offline Excel (.xls XML workbook) export & import run automatically. -->
+  <script src="xlsx.full.min.js" onerror="window.__NO_LOCAL_XLSX=true;"></script>
+
+  <style>
+    /* =========================================================
+       100% OFFLINE LOCAL FONT STACKS & CSS RESET
+       ========================================================= */
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      --sidebar-width: 268px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      font-family: var(--font-sans);
+    }
+
+    body {
+      background-color: #FFFBEB;
+      color: #1e293b;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: #fcd34d;
+      color: #09193A;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 100%;
+      line-height: inherit;
+      color: inherit;
+      border: 0;
+      background: transparent;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    svg, img { display: block; }
+
+    /* =========================================================
+       FIXED LEFT SIDEBAR & SCROLLABLE RIGHT WORK AREA
+       ========================================================= */
+    .portal-shell {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    .portal-sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #162E7A 0%, #0D2159 55%, #08153B 100%);
+      border-right: 2px solid rgba(248, 190, 20, 0.85);
+      box-shadow: 6px 0 28px -8px rgba(9, 25, 58, 0.45);
+      transition: transform 0.25s ease, margin-left 0.25s ease;
+      z-index: 40;
+    }
+
+    .portal-shell.sidebar-collapsed .portal-sidebar {
+      margin-left: calc(-1 * var(--sidebar-width));
+    }
+
+    /* Dashboard Menu Alignment & Consistent Spacing Fixes */
+    .sidebar-brand-row {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(248, 190, 20, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .sidebar-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sidebar-brand-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .header-subtitle-row {
+      margin-top: 0.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    .floating-toggle-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 45;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 2px solid #F8BE14;
+      background: #12286C;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(9, 25, 58, 0.4);
+      transition: all 0.16s ease;
+    }
+    .floating-toggle-btn:hover {
+      background: #1E3A8A;
+      transform: translateY(-1px);
+    }
+    .floating-toggle-btn span {
+      display: block;
+      width: 19px;
+      height: 2.2px;
+      border-radius: 2px;
+      background: #F8BE14;
+    }
+    .portal-shell.sidebar-collapsed .floating-toggle-btn {
+      display: inline-flex;
+    }
+
+    .sidebar-toggle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(248, 190, 20, 0.65);
+      background: rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4.5px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .sidebar-toggle-btn:hover {
+      background: rgba(248, 190, 20, 0.22);
+      border-color: #F8BE14;
+    }
+    .sidebar-toggle-btn span {
+      display: block;
+      width: 16px;
+      height: 2px;
+      border-radius: 2px;
+      background: #F8BE14;
+    }
+
+    .sidebar-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.72rem 0.92rem;
+      margin: 2px 0;
+      border-radius: 0.65rem;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    .sidebar-nav-link:hover {
+      background: rgba(248, 190, 20, 0.14);
+      border-color: rgba(248, 190, 20, 0.45);
+      color: #FDE047;
+    }
+    .sidebar-nav-link.active {
+      background: linear-gradient(135deg, #F8BE14 0%, #F59E0B 100%);
+      color: #09193A;
+      font-weight: 800;
+      box-shadow: 0 6px 16px -4px rgba(248, 190, 20, 0.45);
+    }
+
+    .sidebar-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #F8BE14;
+    }
+    .sidebar-nav-link.active .sidebar-num {
+      background: #09193A;
+      color: #F8BE14;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 25, 58, 0.55);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 35;
+    }
+
+    .portal-main {
+      flex: 1;
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      min-width: 0;
+      transition: padding-left 0.25s ease;
+    }
+
+    .portal-shell.sidebar-collapsed .portal-main-inner {
+      padding-left: 68px;
+    }
+
+    .btn-signout {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      border-radius: 0.65rem;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #FDE047;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(248, 190, 20, 0.6);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-signout:hover {
+      background: #F8BE14;
+      color: #09193A;
+    }
+
+    @media (max-width: 1023px) {
+      .portal-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        margin-left: 0 !important;
+        transform: translateX(-100%);
+      }
+      .floating-toggle-btn {
+        display: inline-flex;
+      }
+      .portal-shell.mobile-sidebar-open .portal-sidebar {
+        transform: translateX(0);
+      }
+      .portal-shell.mobile-sidebar-open .floating-toggle-btn {
+        display: none;
+      }
+      .portal-shell.mobile-sidebar-open .sidebar-backdrop {
+        display: block;
+      }
+      .portal-main-inner {
+        padding-left: 68px !important;
+      }
+    }
+
+    /* =========================================================
+       ANIMATIONS & PORTAL CARD STYLES
+       ========================================================= */
+    @keyframes signalFlow {
+      0% { stroke-dashoffset: 1100; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes auroraDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0) scale(1.04); }
+    }
+    @keyframes auroraDriftReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-16px, 14px, 0) scale(1.03); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+    @keyframes ping {
+      75%, 100% { transform: scale(2); opacity: 0; }
+    }
+
+    .animate-ping { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+    .circuit-pulse-slow { stroke-dasharray: 95 1005; animation: signalFlow 16s linear infinite; }
+    .circuit-pulse-reverse { stroke-dasharray: 80 1020; animation: signalFlow 20s linear infinite reverse; }
+    .aurora-blob-1 { animation: auroraDrift 18s ease-in-out infinite; }
+    .aurora-blob-2 { animation: auroraDriftReverse 22s ease-in-out infinite; }
+
+    .smvec-card {
+      background: rgba(255, 253, 245, 0.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(248, 190, 20, 0.8);
+      box-shadow:
+        0 18px 42px -14px rgba(248, 190, 20, 0.34),
+        0 0 24px rgba(245, 158, 11, 0.22),
+        0 12px 26px -14px rgba(9, 25, 58, 0.22);
+    }
+
+    .card-partition {
+      height: 3px;
+      width: 100%;
+      margin: 1.5rem 0;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(248, 190, 20, 0.25), #F8BE14, #12286C, #F8BE14, rgba(248, 190, 20, 0.25));
+      box-shadow: 0 0 14px rgba(248, 190, 20, 0.65), 0 0 24px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Entry Mode Tabs */
+    .mode-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem;
+      border-radius: 0.85rem;
+      background: #FEF3C7;
+      border: 1.5px solid #fcd34d;
+    }
+    .mode-tab {
+      padding: 0.45rem 0.95rem;
+      border-radius: 0.65rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #09193A;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .mode-tab:hover {
+      background: rgba(255, 255, 255, 0.65);
+    }
+    .mode-tab.active {
+      background: #09193A;
+      color: #F8BE14;
+      box-shadow: 0 4px 12px -4px rgba(9, 25, 58, 0.4);
+    }
+
+    /* Proper input spacing so placeholders never stick or clip */
+    .portal-input {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      height: 44px;
+      padding: 0 14px;
+      border: 1.5px solid rgba(245, 158, 11, 0.72);
+      border-radius: 0.75rem;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(248, 190, 20, 0.16);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .portal-input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+      opacity: 1;
+    }
+    .portal-input:hover {
+      border-color: rgba(245, 158, 11, 0.95);
+      box-shadow: 0 0 16px rgba(248, 190, 20, 0.26);
+    }
+    .portal-input:focus {
+      border-color: #12286C;
+      box-shadow: 0 0 0 3px rgba(18, 40, 108, 0.14), 0 0 18px rgba(248, 190, 20, 0.3);
+      outline: none;
+    }
+
+    .btn-royal-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #162E7A 0%, #12286C 55%, #09193A 100%);
+      box-shadow: 0 10px 24px -6px rgba(9, 25, 58, 0.32);
+    }
+    .btn-royal-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 45%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(248, 190, 20, 0.32), transparent);
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    .btn-royal-shimmer:hover::after { animation: shimmerSweep 0.85s ease forwards; }
+
+    .btn-primary-navy {
+      background-color: #09193A;
+      color: #F8BE14;
+      transition: background-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary-navy:hover:not(:disabled) {
+      background-color: #1E3A8A;
+    }
+    .btn-primary-navy:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Dropzone */
+    .excel-dropzone {
+      border-radius: 1rem;
+      border: 2px dashed #fcd34d;
+      background-color: rgba(255, 255, 255, 0.88);
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .excel-dropzone:hover,
+    .excel-dropzone.drag-active {
+      border-color: #09193A;
+      background-color: rgba(254, 243, 199, 0.55);
+    }
+
+    /* Single Student Form Panel — Clean, spacious layout */
+    .single-student-panel {
+      border-radius: 1rem;
+      border: 1.5px solid #fcd34d;
+      background-color: #FFFBEB;
+      padding: 1.5rem;
+    }
+    .single-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1.15rem 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .single-fields-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .single-fields-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .single-fields-grid .span-sno { grid-column: span 1; }
+      .single-fields-grid .span-name { grid-column: span 3; }
+      .single-fields-grid .span-reg { grid-column: span 2; }
+      .single-fields-grid .span-roll { grid-column: span 2; }
+      .single-fields-grid .span-email { grid-column: span 4; }
+    }
+
+    /* Table & Empty Dashed Border State */
+    .table-wrap {
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: 460px;
+      border-radius: 1rem;
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      background-color: #FFFFFF;
+    }
+    .table-empty-dashed {
+      border-radius: 1rem;
+      border: 2px dashed #f59e0b;
+      background-color: rgba(255, 251, 235, 0.85);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+    .table-wrap::-webkit-scrollbar,
+    .suggestions-box::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .table-wrap::-webkit-scrollbar-track,
+    .suggestions-box::-webkit-scrollbar-track {
+      background: rgba(254, 243, 199, 0.6);
+      border-radius: 9999px;
+    }
+    .table-wrap::-webkit-scrollbar-thumb,
+    .suggestions-box::-webkit-scrollbar-thumb {
+      background: rgba(13, 33, 89, 0.28);
+      border-radius: 9999px;
+    }
+    .table-wrap::-webkit-scrollbar-thumb:hover,
+    .suggestions-box::-webkit-scrollbar-thumb:hover {
+      background: rgba(13, 33, 89, 0.48);
+    }
+
+    table.roster-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.roster-table thead tr {
+      background-color: #09193A;
+      color: #F8BE14;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    table.roster-table th {
+      padding: 0.85rem 1rem;
+      white-space: nowrap;
+    }
+    table.roster-table td {
+      padding: 0.78rem 1rem;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      border-top: 1px solid #fef3c7;
+    }
+    table.roster-table tbody tr {
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+    table.roster-table tbody tr:hover {
+      background-color: rgba(254, 243, 199, 0.45);
+    }
+    table.roster-table tbody tr.row-active {
+      background-color: rgba(254, 243, 199, 0.92);
+    }
+    .name-link {
+      text-decoration: underline;
+      text-decoration-color: rgba(251, 191, 36, 0.9);
+      text-underline-offset: 4px;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Search Suggestions Dropdown */
+    .suggestions-box {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      margin-top: 0.375rem;
+      max-height: 15rem;
+      overflow-y: auto;
+      border-radius: 1rem;
+      background-color: #FFFFFF;
+      border: 1.5px solid #fbbf24;
+      box-shadow: 0 20px 35px -12px rgba(9, 25, 58, 0.25);
+      z-index: 30;
+    }
+    .suggest-item {
+      width: 100%;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    .suggest-item:last-child { border-bottom: 0; }
+    .suggest-item:hover { background-color: #FEF3C7; }
+
+    /* Banner Styles */
+    .banner-success {
+      background-color: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      color: #065f46;
+    }
+    .banner-info {
+      background-color: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #09193A;
+    }
+
+    /* Confirmation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(9, 25, 58, 0.68);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    /* =========================================================
+       UTILITY CLASSES
+       ========================================================= */
+    .font-display { font-family: var(--font-display); }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .min-w-0 { min-width: 0; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .self-start { align-self: flex-start; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+
+    .relative { position: relative; }
+    .fixed { position: fixed; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .z-0 { z-index: 0; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+
+    .-top-28 { top: -7rem; }
+    .-left-24 { left: -6rem; }
+    .top-\[35\%\] { top: 35%; }
+    .left-\[8\%\] { left: 8%; }
+    .bottom-\[-10\%\] { bottom: -10%; }
+    .right-\[-6\%\] { right: -6%; }
+    .top-\[22\%\] { top: 22%; }
+    .right-\[4\%\] { right: 4%; }
+    .blur-\[100px\] { filter: blur(100px); }
+    .blur-\[110px\] { filter: blur(110px); }
+    .blur-\[120px\] { filter: blur(120px); }
+    .opacity-75 { opacity: 0.75; }
+
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .w-2\.5 { width: 0.625rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .w-10 { width: 2.5rem; }
+    .h-10 { height: 2.5rem; }
+    .h-\[44px\] { height: 44px; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .w-\[320px\] { width: 320px; }
+    .h-\[320px\] { height: 320px; }
+    .w-\[420px\] { width: 420px; }
+    .h-\[420px\] { height: 420px; }
+    .w-\[480px\] { width: 480px; }
+    .h-\[480px\] { height: 480px; }
+    .w-\[520px\] { width: 520px; }
+    .h-\[520px\] { height: 520px; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-7xl { max-width: 80rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    .p-1\.5 { padding: 0.375rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .pb-3\.5 { padding-bottom: 0.875rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pb-8 { padding-bottom: 2rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+
+    .border { border-width: 1px; border-style: solid; border-color: #e2e8f0; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-amber-300 { border-color: #fcd34d; }
+    .border-amber-300\/80 { border-color: rgba(252, 211, 77, 0.8); }
+    .border-amber-400 { border-color: #fbbf24; }
+    .border-\[\#F8BE14\] { border-color: #F8BE14; }
+    .border-\[\#F8BE14\]\/40 { border-color: rgba(248, 190, 20, 0.4); }
+
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-\[20px\] { border-radius: 20px; }
+    .rounded-full { border-radius: 9999px; }
+
+    .bg-white { background-color: #ffffff; }
+    .bg-\[\#FEF3C7\] { background-color: #FEF3C7; }
+    .bg-\[\#F8BE14\] { background-color: #F8BE14; }
+    .bg-\[\#12286C\] { background-color: #12286C; }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .bg-amber-300\/35 { background-color: rgba(252, 211, 77, 0.35); }
+    .bg-amber-400\/15 { background-color: rgba(251, 191, 36, 0.15); }
+    .bg-yellow-200\/45 { background-color: rgba(254, 240, 138, 0.45); }
+    .bg-blue-500\/20 { background-color: rgba(59, 130, 246, 0.2); }
+    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #FFFDF7, #FEF7DC, #FDEAA8); }
+    .bg-gradient-to-r.from-\[\#12286C\] { background-image: linear-gradient(to right, #12286C, #F8BE14, #12286C); }
+    .bg-gradient-to-r.from-\[\#F8BE14\] { background-image: linear-gradient(to right, #F8BE14, #12286C, #F8BE14); }
+
+    .text-center { text-align: center; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.4; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.04em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-tight { line-height: 1.2; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+
+    .text-white { color: #ffffff; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-amber-200 { color: #fde68a; }
+    .text-amber-500 { color: #f59e0b; }
+    .text-\[\#09193A\] { color: #09193A; }
+    .text-\[\#0D2159\] { color: #0D2159; }
+    .text-\[\#12286C\] { color: #12286C; }
+    .text-\[\#F8BE14\] { color: #F8BE14; }
+
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
+    .transition { transition: all 0.15s ease; }
+
+    .hover\:bg-amber-50:hover { background-color: #fffbeb; }
+    .hover\:bg-amber-200:hover { background-color: #fde68a; }
+    .hover\:bg-slate-300:hover { background-color: #cbd5e1; }
+    .hover\:bg-\[\#1E3A8A\]:hover { background-color: #1E3A8A; }
+
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:self-auto { align-self: auto; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-end { align-items: flex-end; }
+      .md\:w-96 { width: 24rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .circuit-pulse-slow,
+      .circuit-pulse-reverse,
+      .aurora-blob-1,
+      .aurora-blob-2 {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="relative">
+
+  <!-- CLEAR TAB CONFIRMATION MODAL CARD -->
+  <div id="clear-confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title">
+    <div class="smvec-card rounded-2xl max-w-md w-full overflow-hidden border-2 border-[#F8BE14]">
+      <div class="h-2 w-full bg-gradient-to-r from-[#12286C] via-[#F8BE14] to-[#12286C]"></div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#FEF3C7] border border-amber-400 text-[#09193A] font-display font-extrabold text-sm">!</span>
+          <h3 id="clear-modal-title" class="font-display text-lg font-extrabold text-[#12286C]">Confirm Clear Tab</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Are you sure you want to clear all student records in this tab? Saved browser records and the current selection will be removed.
+        </p>
+        <div class="pt-3 border-t border-amber-300/80 flex items-center justify-end gap-3">
+          <button type="button" id="cancel-clear-modal-btn" class="px-4 py-2 rounded-lg bg-white hover:bg-amber-50 text-[#12286C] border border-amber-400 text-xs font-bold cursor-pointer">
+            Cancel
+          </button>
+          <button type="button" id="confirm-clear-modal-btn" class="px-5 py-2 rounded-lg bg-[#12286C] hover:bg-[#1E3A8A] text-[#F8BE14] font-display text-xs font-extrabold cursor-pointer">
+            Yes, Clear Tab
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DIAGONAL SPLIT BACKGROUND, RUNNING CIRCUITS & 3D PRISMS
+       ========================================================= -->
+  <div id="parallax-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#FFFDF7] via-[#FEF7DC] to-[#FDEAA8]"></div>
+    <div class="aurora-blob-1 absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-amber-300/35 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[35%] left-[8%] w-[420px] h-[420px] rounded-full bg-yellow-200/45 blur-[110px]"></div>
+
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="smvecDiagonalNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#162E7A" />
+          <stop offset="55%" stop-color="#0D2159" />
+          <stop offset="100%" stop-color="#08153B" />
+        </linearGradient>
+        <linearGradient id="diagonalGoldSeam" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="1" />
+          <stop offset="100%" stop-color="#FDE047" stop-opacity="0.75" />
+        </linearGradient>
+      </defs>
+      <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecDiagonalNavy)" />
+      <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248, 190, 20, 0.24)" />
+      <line x1="1110" y1="0" x2="490" y2="900" stroke="url(#diagonalGoldSeam)" stroke-width="3" />
+    </svg>
+
+    <div class="aurora-blob-1 absolute bottom-[-10%] right-[-6%] w-[480px] h-[480px] rounded-full bg-blue-500/20 blur-[120px]"></div>
+    <div class="aurora-blob-2 absolute top-[22%] right-[4%] w-[320px] h-[320px] rounded-full bg-amber-400/15 blur-[100px]"></div>
+
+    <canvas id="crystal-3d-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+    <svg data-parallax-depth="0.012" class="parallax-layer w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="navyCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0D2159" stop-opacity="0" />
+          <stop offset="50%" stop-color="#0D2159" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="goldCircuitPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F8BE14" stop-opacity="0" />
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g stroke="rgba(13, 33, 89, 0.11)" stroke-width="1.4" fill="none">
+        <path d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+        <path d="M-20 255 H125 L180 310 H315" />
+        <path d="M90 0 V115 L145 170 H265" />
+      </g>
+      <g stroke="url(#navyCircuitPulse)" stroke-width="2" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-slow" d="M-20 210 H150 L205 265 H345 L385 225 H445" />
+      </g>
+      <g fill="#FFFDF5" stroke="#0D2159" stroke-width="1.6" opacity="0.65">
+        <circle cx="345" cy="265" r="4" />
+        <circle cx="445" cy="225" r="3.5" />
+        <circle cx="265" cy="170" r="3.5" />
+      </g>
+      <g stroke="rgba(248, 190, 20, 0.18)" stroke-width="1.4" fill="none">
+        <path d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+        <path d="M1460 670 H1290 L1235 615 H1100" />
+        <path d="M1260 900 V765 L1205 710 H1080" />
+      </g>
+      <g stroke="url(#goldCircuitPulse)" stroke-width="2.1" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-reverse" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965" />
+      </g>
+      <g fill="#0D2159" stroke="#F8BE14" stroke-width="1.6" opacity="0.85">
+        <circle cx="1065" cy="565" r="4" />
+        <circle cx="965" cy="605" r="3.5" />
+        <circle cx="1080" cy="710" r="3.5" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       SPLIT SHELL: FIXED LEFT SIDEBAR + SCROLLABLE RIGHT WORK AREA
+       ========================================================= -->
+  <div id="portal-shell" class="portal-shell">
+    <button type="button" id="floating-toggle-btn" class="floating-toggle-btn" aria-label="Open Left Navigation Menu" title="Open Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- FIXED LEFT SIDE MENU BAR -->
+    <aside id="portal-sidebar" class="portal-sidebar" aria-label="Staff Dashboard Navigation">
+      <div class="sidebar-brand-row">
+        <div class="sidebar-brand-group">
+          <div class="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SMVEC Official Emblem">
+              <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
+              <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
+              <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
+              <path d="M16 30 C27 34, 37 40, 43 48 C32 45, 22 39, 16 30 Z" fill="#DDA01E"/>
+              <path d="M84 30 C78 39, 68 45, 57 48 C63 40, 73 34, 84 30 Z" fill="#DDA01E"/>
+              <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#12286C"/>
+              <path d="M50 53 V91" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M40 51 C45 51, 48.5 53.5, 50 57 C51.5 53.5, 55 51, 60 51" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M11 64 H31 M69 64 H89" stroke="#FFFFFF" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="sidebar-brand-text">
+            <p class="font-display text-sm font-extrabold text-[#F8BE14] leading-tight tracking-wide">SMVEC ECE</p>
+            <p class="text-[11px] font-medium text-amber-200">Faculty Portal</p>
+          </div>
+        </div>
+
+        <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Hide Left Navigation Menu" title="Hide Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="Staff-Profile.html" data-api-route="/api/view/staff-profile" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">1</span>
+          <span>Staff Profile</span>
+        </a>
+        <a href="Student-Records.html" data-api-route="/api/view/student-records" class="sidebar-nav-link active">
+          <span class="sidebar-num">2</span>
+          <span>Student Records</span>
+        </a>
+        <a href="Staff-Academics.html" data-api-route="/api/view/staff-academics" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">3</span>
+          <span>Academics &amp; CGPA</span>
+        </a>
+        <a href="Staff-Online-Test.html" data-api-route="/api/view/test-portal" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">4</span>
+          <span>Test Portal</span>
+        </a>
+        <a href="Live-Monitoring.html" data-api-route="/api/view/live-monitoring" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">5</span>
+          <span>Live Monitoring</span>
+        </a>
+        <a href="Placement-Drives.html" data-api-route="/api/view/placement-drives" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">6</span>
+          <span>Placement Drive</span>
+        </a>
+        <a href="Placement-Offers.html" data-api-route="/api/view/placement-offers" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">7</span>
+          <span>Placement Offered</span>
+        </a>
+        <a href="Interview-FAQ.html" data-api-route="/api/view/interview-faq" class="sidebar-nav-link nav-link-api">
+          <span class="sidebar-num">8</span>
+          <span>Interview FAQ</span>
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-[#F8BE14]/40">
+        <button type="button" id="sign-out-btn" class="btn-signout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- SCROLLABLE RIGHT-SIDE WORK AREA -->
+    <main id="portal-main" class="portal-main">
+      <div class="portal-main-inner max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 pb-8">
+
+        <!-- HEADER BAR -->
+        <header class="smvec-card rounded-[20px] px-4 sm:px-6 py-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="font-display text-base sm:text-xl font-extrabold text-[#12286C] tracking-tight leading-snug">
+              Sri Manakula Vinayagar Engineering College
+            </h1>
+            <p class="header-subtitle-row">
+              <span class="text-[#12286C] font-bold">ECE Department</span>
+              <span class="text-amber-500">•</span>
+              <span>Student Record Lookup &amp; Staff Desk</span>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2.5 flex-wrap self-start sm:self-auto">
+            <button
+              type="button"
+              id="export-excel-btn"
+              disabled
+              class="btn-primary-navy px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow-sm inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            >
+              <span>↓ Export Excel (.xlsx)</span>
+            </button>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#12286C] text-white text-xs font-bold shadow-sm">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F8BE14] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F8BE14]"></span>
+              </span>
+              <span id="header-staff-badge">Faculty Staff</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- SECTION 1: UPLOAD SHEET / ADD SINGLE STUDENT TABS -->
+        <section class="smvec-card rounded-xl overflow-hidden">
+          <div class="h-2 w-full bg-gradient-to-r from-[#12286C] via-[#F8BE14] to-[#12286C]"></div>
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-amber-300/80">
+              <div class="space-y-2">
+                <div>
+                  <h2 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">
+                    Student Sheet &amp; Entry Desk
+                  </h2>
+                  <p class="text-xs text-slate-600 mt-0.5">
+                    Importing additional files <strong>appends</strong> new records and enforces primary-key duplicate checks.
+                  </p>
+                </div>
+
+                <div class="mode-tabs" role="tablist" aria-label="Student Entry Mode">
+                  <button type="button" id="tab-upload-sheet" role="tab" aria-selected="true" class="mode-tab active">
+                    Upload Sheet
+                  </button>
+                  <button type="button" id="tab-add-single" role="tab" aria-selected="false" class="mode-tab">
+                    Add Single Student
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap shrink-0">
+                <button
+                  type="button"
+                  id="download-template-btn"
+                  class="px-3.5 py-2 rounded-xl bg-[#FEF3C7] hover:bg-amber-200 border border-amber-300 text-[#09193A] text-xs font-extrabold transition cursor-pointer"
+                >
+                  ↓ Sample Worksheet (Excel)
+                </button>
+                <button
+                  type="button"
+                  id="clear-tab-btn"
+                  class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold transition cursor-pointer"
+                >
+                  Clear Tab
+                </button>
+              </div>
+            </div>
+
+            <!-- TAB 1: BULK SHEET UPLOAD (APPEND + PK DEDUP) -->
+            <div id="panel-upload-sheet" class="excel-dropzone">
+              <input type="file" id="excel-file-input" accept=".csv,.xlsx,.xls" class="hidden" />
+              <button
+                type="button"
+                id="select-excel-btn"
+                class="btn-royal-shimmer px-5 py-2.5 rounded-xl font-display font-extrabold text-xs sm:text-sm text-[#F8BE14] cursor-pointer"
+              >
+                SELECT EXCEL / CSV FILE TO APPEND
+              </button>
+              <p class="text-xs sm:text-sm font-extrabold text-[#09193A] mt-2.5">
+                Drag &amp; drop your student Excel or CSV sheet here, or click to browse
+              </p>
+              <div id="excel-file-status" class="mt-2 text-xs font-bold text-[#0D2159]">
+                No sheet loaded yet
+              </div>
+            </div>
+
+            <!-- TAB 2: ADD SINGLE STUDENT (CLEAN SPACIOUS LAYOUT) -->
+            <form id="panel-add-single" class="single-student-panel hidden space-y-4" novalidate>
+              <div class="single-fields-grid">
+                <div class="span-sno">
+                  <label for="single-sno" class="block text-xs font-bold text-[#12286C] mb-1.5">S.No</label>
+                  <input type="text" id="single-sno" placeholder="Auto" class="portal-input font-bold text-[#0D2159]" />
+                </div>
+                <div class="span-name">
+                  <label for="single-name" class="block text-xs font-bold text-[#12286C] mb-1.5">Name *</label>
+                  <input type="text" id="single-name" placeholder="Student full name" required class="portal-input font-bold text-[#09193A] uppercase" />
+                </div>
+                <div class="span-reg">
+                  <label for="single-reg" class="block text-xs font-bold text-[#12286C] mb-1.5">Register Number *</label>
+                  <input type="text" id="single-reg" placeholder="e.g. 24EC001" required class="portal-input font-bold text-[#09193A] uppercase" />
+                </div>
+                <div class="span-roll">
+                  <label for="single-roll" class="block text-xs font-bold text-[#12286C] mb-1.5">Roll No.</label>
+                  <input type="text" id="single-roll" placeholder="e.g. ECE01" class="portal-input font-semibold text-slate-800 uppercase" />
+                </div>
+                <div class="span-email">
+                  <label for="single-email" class="block text-xs font-bold text-[#12286C] mb-1.5">Email</label>
+                  <input type="email" id="single-email" placeholder="name@example.com" class="portal-input font-medium text-slate-800" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-amber-300/80">
+                <button
+                  type="reset"
+                  class="px-4 h-[44px] rounded-xl bg-white hover:bg-amber-50 border border-amber-400 text-[#12286C] font-display font-bold text-xs sm:text-sm cursor-pointer"
+                >
+                  Reset Form
+                </button>
+                <button
+                  type="submit"
+                  class="btn-royal-shimmer px-5 h-[44px] rounded-xl font-display font-extrabold text-xs sm:text-sm text-[#F8BE14] cursor-pointer shrink-0"
+                >
+                  + Add Student to Roster
+                </button>
+              </div>
+            </form>
+
+            <div id="status-banner" class="hidden rounded-xl px-4 py-2.5 text-xs font-bold"></div>
+          </div>
+        </section>
+
+        <div class="card-partition"></div>
+
+        <!-- SECTION 2: SEARCH & CLICKABLE PRIMARY STUDENT ROSTER -->
+        <section class="smvec-card rounded-xl overflow-hidden">
+          <div class="h-1.5 w-full bg-gradient-to-r from-[#F8BE14] via-[#12286C] to-[#F8BE14]"></div>
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3.5 border-b border-amber-300/80">
+              <div>
+                <h2 class="font-display text-base sm:text-lg font-extrabold text-[#12286C]">
+                  Student Directory
+                </h2>
+                <p id="record-count-text" class="text-xs text-slate-600 mt-0.5">
+                  0 of 0 student(s) displayed
+                </p>
+              </div>
+
+              <div class="relative w-full md:w-96">
+                <label for="primary-search-input" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#09193A] mb-1">
+                  Search Student (Name / Register No. / Roll No. / Email)
+                </label>
+                <input
+                  type="text"
+                  id="primary-search-input"
+                  autocomplete="off"
+                  placeholder="Type name, register no., roll no., or email..."
+                  class="portal-input font-semibold text-[#09193A]"
+                />
+                <div id="search-suggestions" class="suggestions-box hidden"></div>
+              </div>
+            </div>
+
+            <div id="empty-table-state" class="table-empty-dashed">
+              <p class="font-display text-sm sm:text-base font-extrabold text-[#12286C]">No data is present</p>
+              <p class="text-xs text-slate-600 mt-1">Upload a student sheet or switch to Add Single Student to populate the directory.</p>
+            </div>
+
+            <div id="table-wrap" class="table-wrap hidden">
+              <table class="roster-table">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Register Number</th>
+                    <th>Roll No.</th>
+                    <th>Email</th>
+                  </tr>
+                </thead>
+                <tbody id="primary-students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* =========================================================
+         0. SIDEBAR 3-DASH TOGGLE & HEADER STAFF NAME
+         ========================================================= */
+      const portalShell = document.getElementById('portal-shell');
+      const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+      const floatingToggleBtn = document.getElementById('floating-toggle-btn');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      const signOutBtn = document.getElementById('sign-out-btn');
+      const headerStaffBadge = document.getElementById('header-staff-badge');
+
+      try {
+        const rawProfile = localStorage.getItem('smvec_ece_staff_profile_v1');
+        if (rawProfile) {
+          const parsed = JSON.parse(rawProfile);
+          if (parsed && parsed.name) headerStaffBadge.textContent = parsed.name;
+        }
+      } catch (_) {}
+
+      function isMobileView() {
+        return window.innerWidth < 1024;
+      }
+
+      sidebarToggleBtn.addEventListener('click', () => {
+        if (isMobileView()) {
+          portalShell.classList.remove('mobile-sidebar-open');
+        } else {
+          portalShell.classList.add('sidebar-collapsed');
+        }
+      });
+
+      floatingToggleBtn.addEventListener('click', () => {
+        if (isMobileView()) {
+          portalShell.classList.add('mobile-sidebar-open');
+        } else {
+          portalShell.classList.remove('sidebar-collapsed');
+        }
+      });
+
+      sidebarBackdrop.addEventListener('click', () => {
+        portalShell.classList.remove('mobile-sidebar-open');
+      });
+
+      signOutBtn.addEventListener('click', async () => {
+        try {
+          await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+        } catch (_) {}
+        try {
+          localStorage.removeItem('smvec_ece_session_token');
+        } catch (_) {}
+        window.location.href = 'login.html';
+      });
+
+      document.querySelectorAll('.nav-link-api').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.location.href = link.getAttribute('href');
+        });
+      });
+
+      /* =========================================================
+         1. STUDENT RECORD LOOKUP, TABS, APPEND + PK DEDUP & CLEAR
+         ========================================================= */
+      const STORAGE_KEY = 'smvecStudentRecordsState';
+      const SELECTED_KEY = 'smvecSelectedStudentForSection2';
+
+      const tabUploadSheet = document.getElementById('tab-upload-sheet');
+      const tabAddSingle = document.getElementById('tab-add-single');
+      const panelUploadSheet = document.getElementById('panel-upload-sheet');
+      const panelAddSingle = document.getElementById('panel-add-single');
+
+      const singleSnoInput = document.getElementById('single-sno');
+      const singleNameInput = document.getElementById('single-name');
+      const singleRegInput = document.getElementById('single-reg');
+      const singleRollInput = document.getElementById('single-roll');
+      const singleEmailInput = document.getElementById('single-email');
+
+      const excelDropzone = document.getElementById('panel-upload-sheet');
+      const excelFileInput = document.getElementById('excel-file-input');
+      const selectExcelBtn = document.getElementById('select-excel-btn');
+      const excelFileStatus = document.getElementById('excel-file-status');
+      const downloadTemplateBtn = document.getElementById('download-template-btn');
+      const exportExcelBtn = document.getElementById('export-excel-btn');
+
+      const clearTabBtn = document.getElementById('clear-tab-btn');
+      const clearConfirmModal = document.getElementById('clear-confirm-modal');
+      const cancelClearModalBtn = document.getElementById('cancel-clear-modal-btn');
+      const confirmClearModalBtn = document.getElementById('confirm-clear-modal-btn');
+
+      const statusBanner = document.getElementById('status-banner');
+      const primarySearchInput = document.getElementById('primary-search-input');
+      const searchSuggestions = document.getElementById('search-suggestions');
+      const recordCountText = document.getElementById('record-count-text');
+      const emptyTableState = document.getElementById('empty-table-state');
+      const tableWrap = document.getElementById('table-wrap');
+      const tbody = document.getElementById('primary-students-tbody');
+
+      const hasLocalXLSX = () => Boolean(window.XLSX && typeof window.XLSX.read === 'function');
+
+      let students = [];
+      let rawHeaders = [];
+      let loadedFileName = '';
+      let loadedSources = [];
+      let selectedIndex = -1;
+      let onStudentSelectCallback = null;
+
+      function switchEntryTab(mode) {
+        const isSingle = mode === 'single';
+        tabUploadSheet.classList.toggle('active', !isSingle);
+        tabUploadSheet.setAttribute('aria-selected', String(!isSingle));
+        tabAddSingle.classList.toggle('active', isSingle);
+        tabAddSingle.setAttribute('aria-selected', String(isSingle));
+        panelUploadSheet.classList.toggle('hidden', isSingle);
+        panelAddSingle.classList.toggle('hidden', !isSingle);
+        if (isSingle) singleNameInput.focus();
+      }
+
+      tabUploadSheet.addEventListener('click', () => switchEntryTab('upload'));
+      tabAddSingle.addEventListener('click', () => switchEntryTab('single'));
+
+      function showBanner(msg, type = 'success') {
+        statusBanner.textContent = msg;
+        statusBanner.classList.remove('hidden', 'banner-success', 'banner-info');
+        statusBanner.classList.add(type === 'success' ? 'banner-success' : 'banner-info');
+      }
+
+      function normalizeKey(k) {
+        return String(k || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function escapeXml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&apos;');
+      }
+
+      function findHeaderMatch(headers, candidates) {
+        const normalizedCandidates = candidates.map(normalizeKey);
+        return headers.find((h) => normalizedCandidates.includes(normalizeKey(h))) || null;
+      }
+
+      function getPrimaryKey(record) {
+        const reg = String(record.registerNumber || '').trim().toUpperCase();
+        if (reg) return `REG:${reg}`;
+        const roll = String(record.rollNo || '').trim().toUpperCase();
+        if (roll) return `ROLL:${roll}`;
+        const email = String(record.email || '').trim().toLowerCase();
+        if (email) return `EMAIL:${email}`;
+        return '';
+      }
+
+      function areFieldsEqual(existing, incoming) {
+        return (
+          String(existing.name || '').trim().toUpperCase() === String(incoming.name || '').trim().toUpperCase() &&
+          String(existing.registerNumber || '').trim().toUpperCase() === String(incoming.registerNumber || '').trim().toUpperCase() &&
+          String(existing.rollNo || '').trim().toUpperCase() === String(incoming.rollNo || '').trim().toUpperCase() &&
+          String(existing.email || '').trim().toLowerCase() === String(incoming.email || '').trim().toLowerCase()
+        );
+      }
+
+      function appendRecordsWithPKConstraint(incomingList) {
+        let added = 0;
+        let updated = 0;
+        let duplicates = 0;
+
+        incomingList.forEach((incoming) => {
+          const pk = getPrimaryKey(incoming);
+          const existingIdx = pk
+            ? students.findIndex((s) => getPrimaryKey(s) === pk)
+            : -1;
+
+          if (existingIdx !== -1) {
+            const existing = students[existingIdx];
+            if (areFieldsEqual(existing, incoming)) {
+              duplicates++;
+              return;
+            }
+            students[existingIdx] = {
+              ...existing,
+              name: incoming.name || existing.name,
+              registerNumber: incoming.registerNumber || existing.registerNumber,
+              rollNo: incoming.rollNo || existing.rollNo,
+              email: incoming.email || existing.email,
+              raw: { ...(existing.raw || {}), ...(incoming.raw || {}) }
+            };
+            updated++;
+          } else {
+            const nextSno = incoming.sNo && String(incoming.sNo).trim() !== ''
+              ? String(incoming.sNo).trim()
+              : String(students.length + 1);
+            students.push({
+              ...incoming,
+              sNo: nextSno,
+              raw: incoming.raw && Object.keys(incoming.raw).length
+                ? incoming.raw
+                : {
+                    'S.No': nextSno,
+                    'Name': incoming.name,
+                    'Register Number': incoming.registerNumber,
+                    'Roll No.': incoming.rollNo,
+                    'Email': incoming.email
+                  }
+            });
+            added++;
+          }
+        });
+
+        return { added, updated, duplicates };
+      }
+
+      function mergeHeaders(newHeaders) {
+        const defaultCols = ['S.No', 'Name', 'Register Number', 'Roll No.', 'Email'];
+        const base = rawHeaders.length ? rawHeaders.slice() : defaultCols;
+        newHeaders.forEach((h) => {
+          if (h && !base.some((existing) => normalizeKey(existing) === normalizeKey(h))) {
+            base.push(h);
+          }
+        });
+        rawHeaders = base;
+      }
+
+      /* Built-in 100% offline RFC-4180 CSV parser */
+      function parseCsvText(text) {
+        const rows = [];
+        let row = [];
+        let cell = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              cell += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              cell += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(cell);
+              cell = '';
+            } else if (ch === '\r' && next === '\n') {
+              row.push(cell);
+              rows.push(row);
+              row = [];
+              cell = '';
+              i++;
+            } else if (ch === '\n' || ch === '\r') {
+              row.push(cell);
+              rows.push(row);
+              row = [];
+              cell = '';
+            } else {
+              cell += ch;
+            }
+          }
+        }
+        if (cell.length > 0 || row.length > 0) {
+          row.push(cell);
+          rows.push(row);
+        }
+
+        const nonEmpty = rows.filter((r) => r.some((c) => String(c).trim() !== ''));
+        if (nonEmpty.length === 0) return { headers: [], objects: [] };
+
+        const headers = nonEmpty[0].map((h) => String(h || '').trim());
+        const objects = nonEmpty.slice(1).map((r) => {
+          const obj = {};
+          headers.forEach((h, idx) => {
+            if (h) obj[h] = r[idx] !== undefined ? String(r[idx]).trim() : '';
+          });
+          return obj;
+        });
+
+        return { headers: headers.filter(Boolean), objects };
+      }
+
+      /* Built-in 100% offline Excel XML (.xls) parser */
+      function parseExcelXmlText(xmlText) {
+        try {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(xmlText, 'application/xml');
+          if (doc.querySelector('parsererror')) return null;
+          const rowNodes = Array.from(doc.getElementsByTagName('Row'));
+          if (!rowNodes.length) return { headers: [], objects: [] };
+          const matrix = rowNodes.map((rowNode) =>
+            Array.from(rowNode.getElementsByTagName('Data')).map((d) => String(d.textContent || '').trim())
+          ).filter((r) => r.some((c) => c !== ''));
+          if (!matrix.length) return { headers: [], objects: [] };
+          const headers = matrix[0].filter(Boolean);
+          const objects = matrix.slice(1).map((r) => {
+            const obj = {};
+            headers.forEach((h, idx) => {
+              obj[h] = r[idx] !== undefined ? r[idx] : '';
+            });
+            return obj;
+          });
+          return { headers, objects };
+        } catch (_) {
+          return null;
+        }
+      }
+
+      /* Built-in 100% offline Excel SpreadsheetML workbook generator */
+      function buildExcelXmlWorkbook(headers, rows) {
+        const headerXml = headers
+          .map((h) => `<Cell><Data ss:Type="String">${escapeXml(h)}</Data></Cell>`)
+          .join('');
+        const bodyXml = rows
+          .map((r) => {
+            const cells = headers
+              .map((h) => {
+                const val = r[h] ?? '';
+                const isNum = typeof val === 'number' || (/^-?\d+(\.\d+)?$/.test(String(val).trim()) && String(val).trim() !== '');
+                const type = isNum ? 'Number' : 'String';
+                return `<Cell><Data ss:Type="${type}">${escapeXml(val)}</Data></Cell>`;
+              })
+              .join('');
+            return `<Row>${cells}</Row>`;
+          })
+          .join('');
+
+        return `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+  xmlns:o="urn:schemas-microsoft-com:office:office"
+  xmlns:x="urn:schemas-microsoft-com:office:excel"
+  xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Worksheet ss:Name="Students">
+    <Table>
+      <Row>${headerXml}</Row>
+      ${bodyXml}
+    </Table>
+  </Worksheet>
+</Workbook>`;
+      }
+
+      function buildStudentRecord(row, headers, fallbackIndex) {
+        const sNoKey = findHeaderMatch(headers, ['sno', 'slno', 'serialno', 'serialnumber', 'index', 'id']);
+        const nameKey = findHeaderMatch(headers, ['name', 'studentname', 'fullname', 'candidate']);
+        const regKey = findHeaderMatch(headers, ['registernumber', 'regno', 'regnumber', 'registrationno', 'register']);
+        const rollKey = findHeaderMatch(headers, ['rollno', 'rollnumber', 'roll', 'enrollno', 'enrollmentno']);
+        const emailKey = findHeaderMatch(headers, ['email', 'mail', 'mailid', 'emailid', 'personalemail', 'collegeemail']);
+
+        const rawCopy = { ...row };
+        const sNo = sNoKey && String(row[sNoKey] ?? '').trim() !== '' ? String(row[sNoKey]).trim() : String(fallbackIndex + 1);
+        const name = nameKey ? String(row[nameKey] ?? '').trim().toUpperCase() : '';
+        const registerNumber = regKey ? String(row[regKey] ?? '').trim().toUpperCase() : '';
+        const rollNo = rollKey ? String(row[rollKey] ?? '').trim().toUpperCase() : '';
+        const email = emailKey ? String(row[emailKey] ?? '').trim() : '';
+
+        if (!name && !registerNumber && !rollNo && !email) return null;
+
+        return { sNo, name, registerNumber, rollNo, email, raw: rawCopy };
+      }
+
+      function saveState() {
+        try {
+          const payload = { students, rawHeaders, loadedFileName, loadedSources };
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (_) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.students)) {
+            students = parsed.students;
+            rawHeaders = Array.isArray(parsed.rawHeaders) ? parsed.rawHeaders : [];
+            loadedFileName = parsed.loadedFileName || '';
+            loadedSources = Array.isArray(parsed.loadedSources) ? parsed.loadedSources : [];
+            if (loadedSources.length) {
+              excelFileStatus.textContent = `Appended: ${loadedSources.join(', ')} (${students.length} total row(s))`;
+            }
+          }
+        } catch (_) {}
+      }
+
+      function clearPersistedState() {
+        try {
+          sessionStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(STORAGE_KEY);
+          sessionStorage.removeItem(SELECTED_KEY);
+        } catch (_) {}
+      }
+
+      function getFilteredIndices() {
+        const q = (primarySearchInput.value || '').trim().toLowerCase();
+        return students
+          .map((s, idx) => ({ s, idx }))
+          .filter(({ s }) => {
+            if (!q) return true;
+            return (
+              String(s.sNo || '').toLowerCase().includes(q) ||
+              String(s.name || '').toLowerCase().includes(q) ||
+              String(s.registerNumber || '').toLowerCase().includes(q) ||
+              String(s.rollNo || '').toLowerCase().includes(q) ||
+              String(s.email || '').toLowerCase().includes(q)
+            );
+          });
+      }
+
+      function renderTable() {
+        const filtered = getFilteredIndices();
+        recordCountText.textContent = `${filtered.length} of ${students.length} student(s) displayed`;
+        exportExcelBtn.disabled = students.length === 0;
+
+        if (filtered.length === 0) {
+          emptyTableState.classList.remove('hidden');
+          tableWrap.classList.add('hidden');
+          tbody.innerHTML = '';
+          return;
+        }
+
+        emptyTableState.classList.add('hidden');
+        tableWrap.classList.remove('hidden');
+
+        tbody.innerHTML = filtered.map(({ s, idx }) => {
+          const isActive = idx === selectedIndex;
+          return `
+            <tr
+              data-row-idx="${idx}"
+              data-reg-no="${escapeHtml(s.registerNumber || '')}"
+              data-roll-no="${escapeHtml(s.rollNo || '')}"
+              class="${isActive ? 'row-active' : ''}"
+            >
+              <td class="mono font-bold text-[#0D2159]">${escapeHtml(s.sNo || idx + 1)}</td>
+              <td class="font-extrabold text-[#09193A]">
+                <span class="name-link">${escapeHtml(s.name || '—')}</span>
+              </td>
+              <td class="mono font-semibold text-slate-800">${escapeHtml(s.registerNumber || '—')}</td>
+              <td class="mono text-slate-700">${escapeHtml(s.rollNo || '—')}</td>
+              <td class="text-slate-700">${escapeHtml(s.email || '—')}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderSearchSuggestions() {
+        const q = (primarySearchInput.value || '').trim();
+        if (!q || students.length === 0) {
+          searchSuggestions.classList.add('hidden');
+          return;
+        }
+
+        const filtered = getFilteredIndices().slice(0, 12);
+        if (filtered.length === 0) {
+          searchSuggestions.innerHTML = `<div style="padding:0.65rem 1rem;font-size:0.75rem;color:#64748b;">No matching students found.</div>`;
+          searchSuggestions.classList.remove('hidden');
+          return;
+        }
+
+        searchSuggestions.innerHTML = filtered.map(({ s, idx }) => `
+          <button type="button" data-suggest-idx="${idx}" class="suggest-item">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-[#09193A] truncate">${escapeHtml(s.name || '—')}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(s.email || '—')}</div>
+            </div>
+            <span class="text-[11px] mono font-bold text-[#0D2159] shrink-0">${escapeHtml(s.registerNumber || s.rollNo || '')}</span>
+          </button>
+        `).join('');
+        searchSuggestions.classList.remove('hidden');
+      }
+
+      function selectStudent(idx) {
+        const s = students[idx];
+        if (!s) return;
+        selectedIndex = idx;
+        renderTable();
+
+        const payload = { index: idx, student: s };
+        try {
+          sessionStorage.setItem(SELECTED_KEY, JSON.stringify(payload));
+        } catch (_) {}
+
+        window.dispatchEvent(new CustomEvent('smvec:student-selected', { detail: payload }));
+        if (typeof onStudentSelectCallback === 'function') {
+          onStudentSelectCallback(s, idx);
+        }
+
+        showBanner(
+          `Selected ${s.name || s.registerNumber} (${s.registerNumber || s.rollNo || 'No Reg No'}) — ready for backend handoff to next page.`,
+          'info'
+        );
+      }
+
+      tbody.addEventListener('click', (e) => {
+        const row = e.target.closest('tr[data-row-idx]');
+        if (!row) return;
+        selectStudent(parseInt(row.getAttribute('data-row-idx'), 10));
+      });
+
+      searchSuggestions.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-suggest-idx]');
+        if (!btn) return;
+        const idx = parseInt(btn.getAttribute('data-suggest-idx'), 10);
+        const s = students[idx];
+        if (s) {
+          primarySearchInput.value = s.name || s.registerNumber || '';
+          searchSuggestions.classList.add('hidden');
+          selectStudent(idx);
+        }
+      });
+
+      primarySearchInput.addEventListener('input', () => {
+        renderTable();
+        renderSearchSuggestions();
+      });
+
+      primarySearchInput.addEventListener('focus', renderSearchSuggestions);
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#primary-search-input') && !e.target.closest('#search-suggestions')) {
+          searchSuggestions.classList.add('hidden');
+        }
+      });
+
+      /* Single-student form submit (enforces PK + duplicate check) */
+      panelAddSingle.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = singleNameInput.value.trim().toUpperCase();
+        const registerNumber = singleRegInput.value.trim().toUpperCase();
+        const rollNo = singleRollInput.value.trim().toUpperCase();
+        const email = singleEmailInput.value.trim();
+        const sNo = singleSnoInput.value.trim() || String(students.length + 1);
+
+        if (!name || !registerNumber) {
+          showBanner('Please enter both Name and Register Number.', 'info');
+          return;
+        }
+
+        mergeHeaders(['S.No', 'Name', 'Register Number', 'Roll No.', 'Email']);
+        const entry = {
+          sNo,
+          name,
+          registerNumber,
+          rollNo,
+          email,
+          raw: {
+            'S.No': sNo,
+            'Name': name,
+            'Register Number': registerNumber,
+            'Roll No.': rollNo,
+            'Email': email
+          }
+        };
+
+        const { added, updated, duplicates } = appendRecordsWithPKConstraint([entry]);
+        saveState();
+        renderTable();
+
+        if (duplicates > 0) {
+          showBanner(`Duplicate skipped: ${name} (${registerNumber}) already exists with identical details.`, 'info');
+        } else if (updated > 0) {
+          showBanner(`Updated existing record for ${registerNumber}.`, 'success');
+          panelAddSingle.reset();
+        } else if (added > 0) {
+          showBanner(`Appended ${name} (${registerNumber}) to the roster. Total: ${students.length}.`, 'success');
+          panelAddSingle.reset();
+        }
+      });
+
+      async function processExcelFile(file) {
+        if (!file) return;
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        if (!['xlsx', 'xls', 'csv'].includes(ext)) {
+          showBanner('Please select a valid Excel or CSV file (.csv, .xlsx, or .xls).', 'info');
+          return;
+        }
+
+        let headers = [];
+        let incoming = [];
+
+        if (ext === 'csv') {
+          const text = await file.text();
+          const parsed = parseCsvText(text);
+          headers = parsed.headers;
+          incoming = parsed.objects
+            .map((row, idx) => buildStudentRecord(row, headers, idx))
+            .filter(Boolean);
+        } else if (hasLocalXLSX()) {
+          const buffer = await file.arrayBuffer();
+          const workbook = window.XLSX.read(buffer, { type: 'array' });
+          const firstSheet = workbook.SheetNames[0];
+          if (!firstSheet) {
+            showBanner('The uploaded workbook has no sheets.', 'info');
+            return;
+          }
+          const sheet = workbook.Sheets[firstSheet];
+          const rows = window.XLSX.utils.sheet_to_json(sheet, { defval: '' });
+          const matrix = window.XLSX.utils.sheet_to_json(sheet, { header: 1 });
+          headers = Array.isArray(matrix[0])
+            ? matrix[0].map((h) => String(h || '').trim()).filter(Boolean)
+            : [];
+          incoming = rows
+            .map((row, idx) => buildStudentRecord(row, headers, idx))
+            .filter(Boolean);
+        } else {
+          // Offline fallback: support SpreadsheetML XML .xls workbooks directly
+          const text = await file.text();
+          const xmlParsed = text.includes('<Workbook') ? parseExcelXmlText(text) : null;
+          if (xmlParsed) {
+            headers = xmlParsed.headers;
+            incoming = xmlParsed.objects
+              .map((row, idx) => buildStudentRecord(row, headers, idx))
+              .filter(Boolean);
+          } else {
+            showBanner('Offline mode: save your Excel sheet as .CSV (or place xlsx.full.min.js next to this HTML file) to import binary .xlsx/.xls.', 'info');
+            return;
+          }
+        }
+
+        mergeHeaders(headers);
+        const { added, updated, duplicates } = appendRecordsWithPKConstraint(incoming);
+
+        if (!loadedSources.includes(file.name)) loadedSources.push(file.name);
+        loadedFileName = file.name.replace(/\.(xlsx|xls|csv)$/i, '') + '_Merged';
+
+        saveState();
+        renderTable();
+        excelFileStatus.textContent = `Appended: ${loadedSources.join(', ')} (${students.length} total row(s))`;
+        showBanner(
+          `Processed "${file.name}": +${added} added, ${updated} updated, ${duplicates} exact duplicate(s) skipped. Total: ${students.length}.`,
+          'success'
+        );
+      }
+
+      selectExcelBtn.addEventListener('click', () => excelFileInput.click());
+
+      excelFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) await processExcelFile(file);
+        e.target.value = '';
+      });
+
+      ['dragenter', 'dragover'].forEach((evt) => {
+        excelDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          excelDropzone.classList.add('drag-active');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evt) => {
+        excelDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          excelDropzone.classList.remove('drag-active');
+        });
+      });
+
+      excelDropzone.addEventListener('drop', async (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) await processExcelFile(file);
+      });
+
+      exportExcelBtn.addEventListener('click', () => {
+        if (students.length === 0) {
+          showBanner('No data is present to export.', 'info');
+          return;
+        }
+        const headers = rawHeaders.length ? rawHeaders : ['S.No', 'Name', 'Register Number', 'Roll No.', 'Email'];
+        const exportRows = students.map((s) => {
+          const base = s.raw && Object.keys(s.raw).length ? { ...s.raw } : {};
+          if (!findHeaderMatch(Object.keys(base), ['sno'])) base['S.No'] = s.sNo;
+          if (!findHeaderMatch(Object.keys(base), ['name'])) base['Name'] = s.name;
+          if (!findHeaderMatch(Object.keys(base), ['registernumber', 'regno'])) base['Register Number'] = s.registerNumber;
+          if (!findHeaderMatch(Object.keys(base), ['rollno'])) base['Roll No.'] = s.rollNo;
+          if (!findHeaderMatch(Object.keys(base), ['email'])) base['Email'] = s.email;
+          return base;
+        });
+
+        if (hasLocalXLSX()) {
+          const ws = window.XLSX.utils.json_to_sheet(exportRows, { header: headers });
+          ws['!cols'] = headers.map((h) => ({ wch: Math.max(String(h).length + 6, 18) }));
+          const wb = window.XLSX.utils.book_new();
+          window.XLSX.utils.book_append_sheet(wb, ws, 'Students');
+          window.XLSX.writeFile(wb, (loadedFileName || 'SMVEC_Students') + '.xlsx');
+          showBanner(`Exported ${students.length} student record(s) to Excel (.xlsx).`, 'success');
+          return;
+        }
+
+        const xml = buildExcelXmlWorkbook(headers, exportRows);
+        const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = (loadedFileName || 'SMVEC_Students') + '.xls';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showBanner(`Exported ${students.length} student record(s) to Excel (.xls).`, 'success');
+      });
+
+      /* Clear Tab with Confirmation Modal Card */
+      function closeClearModal() {
+        clearConfirmModal.classList.add('hidden');
+      }
+
+      clearTabBtn.addEventListener('click', () => {
+        clearConfirmModal.classList.remove('hidden');
+        confirmClearModalBtn.focus();
+      });
+
+      cancelClearModalBtn.addEventListener('click', closeClearModal);
+
+      clearConfirmModal.addEventListener('click', (e) => {
+        if (e.target === clearConfirmModal) closeClearModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !clearConfirmModal.classList.contains('hidden')) {
+          closeClearModal();
+        }
+      });
+
+      confirmClearModalBtn.addEventListener('click', () => {
+        students = [];
+        rawHeaders = [];
+        loadedFileName = '';
+        loadedSources = [];
+        selectedIndex = -1;
+        primarySearchInput.value = '';
+        panelAddSingle.reset();
+        searchSuggestions.classList.add('hidden');
+        clearPersistedState();
+        renderTable();
+        excelFileStatus.textContent = 'No sheet loaded yet';
+        closeClearModal();
+        showBanner('Tab cleared.', 'info');
+      });
+
+      /* Download Sample Worksheet as Excel Sheet (.xlsx if SheetJS loaded, else offline .xls XML workbook) */
+      downloadTemplateBtn.addEventListener('click', () => {
+        const headers = ['S.No', 'Name', 'Register Number', 'Roll No.', 'Email'];
+        const sampleRows = [
+          {
+            'S.No': 1,
+            'Name': 'ANANYA S',
+            'Register Number': '24EC001',
+            'Roll No.': 'ECE01',
+            'Email': 'ananya.s@example.com'
+          },
+          {
+            'S.No': 2,
+            'Name': 'KARTHIK M',
+            'Register Number': '24EC002',
+            'Roll No.': 'ECE02',
+            'Email': 'karthik.m@example.com'
+          }
+        ];
+
+        if (hasLocalXLSX()) {
+          const ws = window.XLSX.utils.json_to_sheet(sampleRows, { header: headers });
+          ws['!cols'] = [{ wch: 8 }, { wch: 20 }, { wch: 18 }, { wch: 12 }, { wch: 28 }];
+          const wb = window.XLSX.utils.book_new();
+          window.XLSX.utils.book_append_sheet(wb, ws, 'Students');
+          window.XLSX.writeFile(wb, 'SMVEC_Students_Sample.xlsx');
+          showBanner('Downloaded sample Excel worksheet (SMVEC_Students_Sample.xlsx).', 'success');
+          return;
+        }
+
+        const xml = buildExcelXmlWorkbook(headers, sampleRows);
+        const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'SMVEC_Students_Sample.xls';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showBanner('Downloaded sample Excel worksheet (SMVEC_Students_Sample.xls).', 'success');
+      });
+
+      /* Backend integration API for Section 2 handoff */
+      window.SMVECSection1 = {
+        getStudents: () => students,
+        getSelectedStudent: () => (selectedIndex >= 0 ? students[selectedIndex] : null),
+        onStudentSelect: (cb) => { onStudentSelectCallback = cb; },
+        updateStudentFromBackend: (registerNumber, patch) => {
+          const idx = students.findIndex(
+            (s) => String(s.registerNumber || '').toUpperCase() === String(registerNumber || '').toUpperCase()
+          );
+          if (idx === -1) return false;
+          students[idx] = {
+            ...students[idx],
+            sNo: patch.sNo ?? students[idx].sNo,
+            name: patch.name !== undefined ? String(patch.name).toUpperCase() : students[idx].name,
+            registerNumber: patch.registerNumber !== undefined ? String(patch.registerNumber).toUpperCase() : students[idx].registerNumber,
+            rollNo: patch.rollNo !== undefined ? String(patch.rollNo).toUpperCase() : students[idx].rollNo,
+            email: patch.email ?? students[idx].email,
+            raw: { ...(students[idx].raw || {}), ...(patch.raw || {}) }
+          };
+          saveState();
+          renderTable();
+          return true;
+        }
+      };
+
+      loadState();
+      renderTable();
+
+      /* =========================================================
+         2. 3D ISOMETRIC CRYSTAL PRISMS, OCTAHEDRON & PARALLAX
+         ========================================================= */
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const parallaxLayers = document.querySelectorAll('.parallax-layer');
+      const canvas = document.getElementById('crystal-3d-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let targetMouseX = 0, targetMouseY = 0, currentMouseX = 0, currentMouseY = 0;
+      let width = window.innerWidth, height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      window.addEventListener('mousemove', (e) => {
+        if (prefersReducedMotion) return;
+        targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function buildCrystalPrism() {
+        const vertices = [{ x: 0, y: -1.75, z: 0 }];
+        const sides = 6;
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: -0.95, z: Math.sin(a) });
+        }
+        for (let i = 0; i < sides; i++) {
+          const a = (i / sides) * Math.PI * 2;
+          vertices.push({ x: Math.cos(a), y: 0.95, z: Math.sin(a) });
+        }
+        vertices.push({ x: 0, y: 1.75, z: 0 });
+        const edges = [];
+        for (let i = 0; i < sides; i++) {
+          const next = (i + 1) % sides;
+          edges.push([0, 1 + i], [1 + i, 1 + next], [1 + i, 7 + i], [7 + i, 7 + next], [13, 7 + i]);
+        }
+        return { vertices, edges };
+      }
+
+      function buildOctahedron() {
+        return {
+          vertices: [
+            { x: 0, y: -1.35, z: 0 }, { x: 1.15, y: 0, z: 0 },
+            { x: 0, y: 0, z: 1.15 }, { x: -1.15, y: 0, z: 0 },
+            { x: 0, y: 0, z: -1.15 }, { x: 0, y: 1.35, z: 0 }
+          ],
+          edges: [
+            [0,1],[0,2],[0,3],[0,4],[5,1],[5,2],[5,3],[5,4],
+            [1,2],[2,3],[3,4],[4,1]
+          ]
+        };
+      }
+
+      const prismShape = buildCrystalPrism();
+      const octaShape = buildOctahedron();
+
+      function rotatePoint3D(v, rx, ry, rz) {
+        const y1 = v.y * Math.cos(rx) - v.z * Math.sin(rx);
+        const z1 = v.y * Math.sin(rx) + v.z * Math.cos(rx);
+        const x2 = v.x * Math.cos(ry) + z1 * Math.sin(ry);
+        const z2 = -v.x * Math.sin(ry) + z1 * Math.cos(ry);
+        return {
+          x: x2 * Math.cos(rz) - y1 * Math.sin(rz),
+          y: x2 * Math.sin(rz) + y1 * Math.cos(rz),
+          z: z2
+        };
+      }
+
+      function drawPolyhedron(shape, opts, time) {
+        const t = prefersReducedMotion ? 0 : time;
+        const cx = opts.xRatio * width + currentMouseX * opts.parallaxX;
+        const cy = opts.yRatio * height + currentMouseY * opts.parallaxY;
+        const scale = Math.min(width, height) * opts.scaleFactor;
+
+        const rx = opts.baseRx + Math.sin(t * 0.00018 + opts.phase) * 0.12 + currentMouseY * 0.3;
+        const ry = t * opts.spinSpeed + opts.phase + currentMouseX * 0.4;
+        const rz = opts.baseRz + Math.cos(t * 0.00015 + opts.phase) * 0.07;
+
+        const fov = 5.6;
+        const projected = shape.vertices.map((v) => {
+          const r = rotatePoint3D(v, rx, ry, rz);
+          const p = fov / (fov + r.z);
+          return { x: cx + r.x * scale * p, y: cy + r.y * scale * p, z: r.z };
+        });
+
+        shape.edges.forEach(([i, j]) => {
+          const p1 = projected[i], p2 = projected[j];
+          const isFront = (p1.z + p2.z) * 0.5 < 0.15;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.lineWidth = isFront ? 1.4 : 0.85;
+          ctx.strokeStyle = isFront ? opts.frontStroke : opts.backStroke;
+          ctx.stroke();
+        });
+
+        projected.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = opts.nodeColor;
+          ctx.fill();
+        });
+      }
+
+      function animateBackground(timestamp) {
+        currentMouseX += (targetMouseX - currentMouseX) * 0.045;
+        currentMouseY += (targetMouseY - currentMouseY) * 0.045;
+
+        parallaxLayers.forEach((layer) => {
+          const depth = parseFloat(layer.getAttribute('data-parallax-depth')) || 0.015;
+          layer.style.transform = `translate3d(${(currentMouseX * depth * 600).toFixed(1)}px, ${(currentMouseY * depth * 600).toFixed(1)}px, 0)`;
+        });
+
+        ctx.clearRect(0, 0, width, height);
+        if (width >= 768) {
+          drawPolyhedron(prismShape, {
+            xRatio: 0.07, yRatio: 0.48, scaleFactor: 0.125,
+            baseRx: 0.34, baseRz: -0.26, spinSpeed: 0.00018, phase: 0.5,
+            parallaxX: 24, parallaxY: 18,
+            frontStroke: 'rgba(13, 33, 89, 0.34)', backStroke: 'rgba(13, 33, 89, 0.12)',
+            nodeColor: '#F59E0B'
+          }, timestamp);
+
+          drawPolyhedron(prismShape, {
+            xRatio: 0.93, yRatio: 0.56, scaleFactor: 0.125,
+            baseRx: 0.36, baseRz: 0.25, spinSpeed: -0.00017, phase: 2.3,
+            parallaxX: -24, parallaxY: -18,
+            frontStroke: 'rgba(248, 190, 20, 0.52)', backStroke: 'rgba(147, 197, 253, 0.2)',
+            nodeColor: '#F8BE14'
+          }, timestamp);
+
+          drawPolyhedron(octaShape, {
+            xRatio: 0.87, yRatio: 0.22, scaleFactor: 0.075,
+            baseRx: 0.25, baseRz: -0.2, spinSpeed: 0.00016, phase: 4.1,
+            parallaxX: 16, parallaxY: 14,
+            frontStroke: 'rgba(191, 219, 254, 0.45)', backStroke: 'rgba(248, 190, 20, 0.18)',
+            nodeColor: '#F8BE14'
+          }, timestamp);
+        }
+        requestAnimationFrame(animateBackground);
+      }
+      requestAnimationFrame(animateBackground);
+    });
+  </script>
+</body>
+</html>

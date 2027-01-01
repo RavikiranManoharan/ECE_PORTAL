@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMVEC ECE | Faculty Dashboard</title>
+  <style>
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      --navy-deep: #09193A;
+      --navy: #0D2159;
+      --navy-mid: #162E7A;
+      --gold: #F8BE14;
+      --amber: #F59E0B;
+      --cream: #FFFBEB;
+      --sidebar-w: 268px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--cream);
+      color: #1e293b;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; border: 0; background: transparent; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    @keyframes signalFlow { 0% { stroke-dashoffset: 1100; } 100% { stroke-dashoffset: 0; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .circuit-pulse-slow { stroke-dasharray: 95 1005; animation: signalFlow 16s linear infinite; }
+    .circuit-pulse-reverse { stroke-dasharray: 80 1020; animation: signalFlow 20s linear infinite reverse; }
+
+    /* Fixed Diagonal Split Background + Prisms + PCB Circuits */
+    .bg-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bg-cream { position: absolute; inset: 0; background: linear-gradient(135deg, #FFFDF7, #FEF7DC, #FDEAA8); }
+
+    /* App Shell */
+    .app-shell { position: relative; z-index: 10; display: flex; height: 100vh; width: 100%; }
+
+    /* Fixed Left Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-width: var(--sidebar-w);
+      height: 100vh;
+      background: linear-gradient(180deg, #0D2159 0%, #09193A 100%);
+      border-right: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      padding: 1.15rem 0.9rem;
+      overflow-y: auto;
+      box-shadow: 6px 0 28px rgba(9, 25, 58, 0.28);
+    }
+
+    .sb-brand {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding-bottom: 1rem; margin-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(248, 190, 20, 0.35);
+    }
+    .sb-emblem { width: 42px; height: 42px; border-radius: 0.7rem; background: #fff; padding: 4px; flex-shrink: 0; }
+    .sb-college { font-family: var(--font-display); font-size: 0.82rem; font-weight: 800; color: #fff; line-height: 1.2; }
+    .sb-dept { font-size: 0.64rem; font-weight: 800; color: var(--gold); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 0.15rem; }
+
+    .sb-label { font-size: 0.64rem; font-weight: 800; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.08em; padding: 0 0.6rem; margin-bottom: 0.5rem; }
+
+    .sb-nav { display: flex; flex-direction: column; gap: 0.38rem; flex: 1; }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; gap: 0.7rem;
+      padding: 0.78rem 0.85rem; border-radius: 0.75rem;
+      color: #dbeafe; font-family: var(--font-display); font-size: 0.82rem; font-weight: 700;
+      text-align: left; transition: all 0.16s ease; border: 1px solid transparent;
+    }
+    .nav-btn:hover { background: rgba(248, 190, 20, 0.12); color: #fff; }
+    .nav-btn.active {
+      background: linear-gradient(90deg, #F8BE14, #F59E0B);
+      color: var(--navy-deep); font-weight: 800;
+      box-shadow: 0 6px 16px -6px rgba(248, 190, 20, 0.65);
+    }
+    .nav-icon { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .sb-footer { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid rgba(248, 190, 20, 0.25); }
+    .btn-logout {
+      width: 100%; padding: 0.65rem; border-radius: 0.7rem;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(248, 190, 20, 0.45);
+      color: var(--gold); font-family: var(--font-display); font-size: 0.8rem; font-weight: 800;
+      transition: background 0.15s ease;
+    }
+    .btn-logout:hover { background: rgba(248, 190, 20, 0.2); }
+
+    /* Scrollable Main Workspace */
+    .main-area { flex: 1; height: 100vh; overflow-y: auto; padding: 1.5rem 1.75rem 3rem; scroll-behavior: smooth; }
+    .content-wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .page-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 1rem 1.35rem;
+      background: rgba(255, 253, 245, 0.94); backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(248, 190, 20, 0.85); border-radius: 1rem;
+      box-shadow: 0 10px 24px -14px rgba(9, 25, 58, 0.22);
+    }
+    .page-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--navy); }
+    .page-sub { font-size: 0.78rem; color: #64748b; font-weight: 600; margin-top: 0.1rem; }
+
+    .tab-panel { display: none; animation: fadeUp 0.22s ease-out; flex-direction: column; gap: 1.15rem; }
+    .tab-panel.active { display: flex; }
+
+    .surface {
+      background: rgba(255, 253, 245, 0.95); backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(248, 190, 20, 0.8); border-radius: 1.15rem;
+      padding: 1.3rem 1.4rem;
+      box-shadow: 0 14px 30px -16px rgba(9, 25, 58, 0.2);
+    }
+    .sec-title {
+      font-family: var(--font-display); font-size: 0.98rem; font-weight: 800; color: var(--navy);
+      padding-bottom: 0.65rem; margin-bottom: 0.9rem; border-bottom: 1.5px solid #fde68a;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .kpi-card {
+      padding: 1.1rem 1.2rem; background: #fff; border-radius: 1rem;
+      border: 1px solid #fde68a; border-left: 5px solid var(--navy);
+      box-shadow: 0 8px 20px -12px rgba(9, 25, 58, 0.15);
+    }
+    .kpi-card.gold { border-left-color: var(--gold); }
+    .kpi-lbl { font-size: 0.68rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; color: var(--navy); margin-top: 0.2rem; }
+
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; }
+    .field-lbl { display: block; font-size: 0.72rem; font-weight: 800; color: var(--navy); margin-bottom: 0.3rem; }
+    .field-inp {
+      width: 100%; padding: 0.62rem 0.85rem; border-radius: 0.65rem;
+      background: #fff; border: 1.5px solid #cbd5e1; font-size: 0.84rem;
+    }
+    .field-inp:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(13, 33, 89, 0.1); }
+
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.6rem 1.1rem; border-radius: 0.65rem;
+      background: linear-gradient(135deg, #F8BE14, #F59E0B);
+      color: var(--navy-deep); font-family: var(--font-display); font-size: 0.78rem; font-weight: 800;
+      box-shadow: 0 6px 14px -6px rgba(245, 158, 11, 0.55);
+    }
+    .btn-royal {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.6rem 1.1rem; border-radius: 0.65rem;
+      background: linear-gradient(135deg, #162E7A, #0D2159);
+      color: #fff; font-family: var(--font-display); font-size: 0.78rem; font-weight: 800;
+    }
+    .btn-sm { padding: 0.42rem 0.78rem; font-size: 0.74rem; }
+    .btn-danger { color: #b91c1c; font-size: 0.75rem; font-weight: 800; padding: 0.25rem 0.55rem; border-radius: 0.45rem; background: #fef2f2; border: 1px solid #fecaca; }
+
+    .stack { display: flex; flex-direction: column; gap: 0.65rem; }
+    .row-card {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.85rem 1rem; border-radius: 0.85rem; background: #fff; border: 1px solid #fde68a;
+    }
+
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th {
+      text-align: left; padding: 0.72rem 0.85rem;
+      background: var(--navy); color: var(--gold);
+      font-family: var(--font-display); font-size: 0.74rem;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    td { padding: 0.75rem 0.85rem; border-bottom: 1px solid #fde68a; background: #fff; color: #1e293b; }
+
+    .empty-box {
+      padding: 1.4rem; text-align: center;
+      color: #64748b; font-size: 0.85rem; font-weight: 600;
+      background: #fff; border: 1px dashed #cbd5e1; border-radius: 0.85rem;
+    }
+    .sync-msg { font-size: 0.75rem; font-weight: 700; color: #047857; margin-top: 0.4rem; }
+    .alert-strike { color: #b91c1c; font-weight: 800; }
+
+    @media (max-width: 768px) {
+      body { overflow: auto; }
+      .app-shell { flex-direction: column; height: auto; }
+      .sidebar { width: 100%; height: auto; border-right: 0; border-bottom: 3px solid var(--gold); }
+      .main-area { height: auto; overflow-y: visible; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Diagonal Split Background + Animated PCB Circuit + Solid-Line 3D Prisms -->
+  <div class="bg-layer">
+    <div class="bg-cream"></div>
+    <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="smvecNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#162E7A"/><stop offset="55%" stop-color="#0D2159"/><stop offset="100%" stop-color="#08153B"/>
+        </linearGradient>
+      </defs>
+      <polygon points="1110,0 1440,0 1440,900 490,900" fill="url(#smvecNavy)"/>
+      <polygon points="1088,0 1110,0 490,900 468,900" fill="rgba(248,190,20,0.24)"/>
+      <line x1="1110" y1="0" x2="490" y2="900" stroke="#F8BE14" stroke-width="3"/>
+    </svg>
+    <canvas id="crystal-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+    <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="navyPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0D2159" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#0D2159" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="goldPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F8BE14" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#F8BE14" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g stroke="rgba(13,33,89,0.12)" stroke-width="1.4" fill="none">
+        <path d="M-20 210 H150 L205 265 H345 L385 225 H445"/>
+        <path d="M90 0 V115 L145 170 H265"/>
+      </g>
+      <g stroke="url(#navyPulse)" stroke-width="2.2" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-slow" d="M-20 210 H150 L205 265 H345 L385 225 H445"/>
+      </g>
+      <g fill="#FFFDF5" stroke="#0D2159" stroke-width="1.6" opacity="0.7">
+        <circle cx="345" cy="265" r="4"/><circle cx="445" cy="225" r="3.5"/><circle cx="265" cy="170" r="3.5"/>
+      </g>
+      <g stroke="rgba(248,190,20,0.22)" stroke-width="1.4" fill="none">
+        <path d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965"/>
+        <path d="M1260 900 V765 L1205 710 H1080"/>
+      </g>
+      <g stroke="url(#goldPulse)" stroke-width="2.3" fill="none" stroke-linecap="round">
+        <path class="circuit-pulse-reverse" d="M1460 620 H1265 L1210 565 H1065 L1025 605 H965"/>
+      </g>
+      <g fill="#0D2159" stroke="#F8BE14" stroke-width="1.6" opacity="0.9">
+        <circle cx="1065" cy="565" r="4"/><circle cx="965" cy="605" r="3.5"/><circle cx="1080" cy="710" r="3.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- APP SHELL -->
+  <div class="app-shell">
+
+    <!-- FIXED LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-emblem">
+          <svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;">
+            <path d="M50 8 C55 21, 56 35, 50 48 C44 35, 45 21, 50 8 Z" fill="#DDA01E"/>
+            <path d="M31 14 C38 24, 42 35, 44 45 C36 37, 31 26, 31 14 Z" fill="#DDA01E"/>
+            <path d="M69 14 C69 26, 64 37, 56 45 C58 35, 62 24, 69 14 Z" fill="#DDA01E"/>
+            <path d="M11 51 H89 C89 74, 71.5 91, 50 91 C28.5 91, 11 74, 11 51 Z" fill="#12286C"/>
+            <path d="M50 53 V91" stroke="#FFF" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M29 53 C29 66.5, 38.2 76, 50 76 C61.8 76, 71 66.5, 71 53" stroke="#FFF" stroke-width="2.6" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sb-college">SMVEC</div>
+          <div class="sb-dept">ECE Faculty Portal</div>
+        </div>
+      </div>
+
+      <div class="sb-label">Faculty Menu</div>
+      <nav class="sb-nav" role="tablist">
+        <button type="button" class="nav-btn active" data-tab="records" data-title="Student Records" data-sub="Monitor academic performance, SGPA, CGPA & arrears">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Student Records
+        </button>
+
+        <button type="button" class="nav-btn" data-tab="tests" data-title="Test Builder" data-sub="Create & authorize online assessments for students">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>
+          Test Builder
+        </button>
+
+        <button type="button" class="nav-btn" data-tab="monitor" data-title="Live Test Monitor" data-sub="Real-time student progress & malpractice alerts">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Live Test Monitor
+        </button>
+
+        <button type="button" class="nav-btn" data-tab="placements" data-title="Placement Drives" data-sub="Publish company drives to the Student Dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          Placement Drives
+        </button>
+
+        <button type="button" class="nav-btn" data-tab="faq" data-title="Interview FAQ Manager" data-sub="Post categorized practice FAQs for students">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Interview FAQ Manager
+        </button>
+      </nav>
+
+      <div class="sb-footer">
+        <button type="button" id="logout-btn" class="btn-logout">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- SCROLLABLE MAIN WORKSPACE -->
+    <main class="main-area">
+      <div class="content-wrap">
+
+        <header class="page-head">
+          <div>
+            <h1 id="page-title" class="page-title">Student Records</h1>
+            <p id="page-sub" class="page-sub">Monitor academic performance, SGPA, CGPA &amp; arrears</p>
+          </div>
+        </header>
+
+        <!-- TAB 1: STUDENT RECORDS -->
+        <section id="tab-records" class="tab-panel active">
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-lbl">Students Tracked</div><div id="kpi-students" class="kpi-val">0</div></div>
+            <div class="kpi-card gold"><div class="kpi-lbl">Published Tests</div><div id="kpi-tests" class="kpi-val">0</div></div>
+            <div class="kpi-card"><div class="kpi-lbl">Placement Drives</div><div id="kpi-drives" class="kpi-val">0</div></div>
+            <div class="kpi-card gold"><div class="kpi-lbl">Interview FAQs</div><div id="kpi-faqs" class="kpi-val">0</div></div>
+          </div>
+
+          <div class="surface">
+            <div class="sec-title"><span>Add / Update Student Record</span></div>
+            <form id="student-form" class="field-grid">
+              <div><label class="field-lbl">Register No.</label><input id="st-reg" class="field-inp" placeholder="e.g., 24UEC199" required /></div>
+              <div><label class="field-lbl">Student Name</label><input id="st-name" class="field-inp" placeholder="Full Name" required /></div>
+              <div><label class="field-lbl">Batch (Text)</label><input id="st-batch" class="field-inp" placeholder="e.g., 2024-2028" required /></div>
+              <div><label class="field-lbl">Year</label><input id="st-year" class="field-inp" placeholder="e.g., III Year" /></div>
+              <div><label class="field-lbl">Semester</label><input id="st-sem" class="field-inp" placeholder="e.g., Sem V" /></div>
+              <div><label class="field-lbl">Section</label><input id="st-sec" class="field-inp" placeholder="e.g., A" /></div>
+              <div><label class="field-lbl">SGPA</label><input id="st-sgpa" class="field-inp" type="number" step="0.01" min="0" max="10" placeholder="0.00" required /></div>
+              <div><label class="field-lbl">CGPA</label><input id="st-cgpa" class="field-inp" type="number" step="0.01" min="0" max="10" placeholder="0.00" required /></div>
+              <div><label class="field-lbl">Arrears Count</label><input id="st-arrears" class="field-inp" type="number" min="0" value="0" /></div>
+              <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn-gold" style="width:100%;">Save Record</button></div>
+            </form>
+            <div id="st-msg" class="sync-msg"></div>
+          </div>
+
+          <div class="surface">
+            <div class="sec-title"><span>Department Student List</span></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Reg No.</th><th>Name</th><th>Batch</th><th>Sem / Sec</th><th>SGPA</th><th>CGPA</th><th>Arrears</th><th>Action</th></tr></thead>
+                <tbody id="students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: TEST BUILDER -->
+        <section id="tab-tests" class="tab-panel">
+          <div class="surface">
+            <div class="sec-title"><span>Create &amp; Authorize Assessment</span></div>
+            <form id="test-form" class="field-grid">
+              <div style="grid-column:span 2;"><label class="field-lbl">Test Title</label><input id="t-title" class="field-inp" placeholder="e.g., Digital Electronics Unit Test" required /></div>
+              <div><label class="field-lbl">Duration (Mins)</label><input id="t-dur" class="field-inp" type="number" min="1" value="30" required /></div>
+              <div><label class="field-lbl">Total Marks</label><input id="t-marks" class="field-inp" type="number" min="1" value="50" required /></div>
+              <div><label class="field-lbl">Year</label><input id="t-year" class="field-inp" placeholder="e.g., III Year" /></div>
+              <div><label class="field-lbl">Semester</label><input id="t-sem" class="field-inp" placeholder="e.g., Sem V" /></div>
+              <div><label class="field-lbl">Sections</label><input id="t-sec" class="field-inp" placeholder="e.g., A, B" /></div>
+              <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn-royal" style="width:100%;">Publish to Students</button></div>
+            </form>
+            <div id="t-msg" class="sync-msg"></div>
+          </div>
+
+          <div class="surface">
+            <div class="sec-title"><span>Published Assessments</span></div>
+            <div id="tests-list" class="stack"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: LIVE TEST MONITOR -->
+        <section id="tab-monitor" class="tab-panel">
+          <div class="surface">
+            <div class="sec-title"><span>Live Activity Feed</span><button type="button" id="clear-log-btn" class="btn-danger">Clear Log</button></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Time</th><th>Event</th><th>Test ID</th><th>Progress</th><th>Strikes</th><th>Details</th></tr></thead>
+                <tbody id="monitor-tbody">
+                  <tr><td colspan="6" style="text-align:center;color:#64748b;">Waiting for live student test events...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: PLACEMENT DRIVES -->
+        <section id="tab-placements" class="tab-panel">
+          <div class="surface">
+            <div class="sec-title"><span>Add Company Drive</span></div>
+            <form id="drive-form" class="field-grid">
+              <div><label class="field-lbl">Company Name</label><input id="d-company" class="field-inp" placeholder="e.g., embedUR systems" required /></div>
+              <div><label class="field-lbl">Type</label>
+                <select id="d-type" class="field-inp">
+                  <option value="Hardware">Hardware</option>
+                  <option value="Software">Software</option>
+                  <option value="Core / Embedded">Core / Embedded</option>
+                </select>
+              </div>
+              <div><label class="field-lbl">Role</label><input id="d-role" class="field-inp" placeholder="e.g., Embedded Engineer" required /></div>
+              <div><label class="field-lbl">Eligibility</label><input id="d-elig" class="field-inp" placeholder="e.g., CGPA ≥ 7.5, 0 Arrears" required /></div>
+              <div><label class="field-lbl">Package (LPA)</label><input id="d-lpa" class="field-inp" placeholder="e.g., 6.5 - 14.5 LPA" required /></div>
+              <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn-gold" style="width:100%;">Publish Drive</button></div>
+            </form>
+            <div id="d-msg" class="sync-msg"></div>
+          </div>
+
+          <div class="surface">
+            <div class="sec-title"><span>Published Drives (Visible to Students)</span></div>
+            <div id="drives-list" class="stack"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: INTERVIEW FAQ MANAGER -->
+        <section id="tab-faq" class="tab-panel">
+          <div class="surface">
+            <div class="sec-title"><span>Add Placement Interview FAQ</span></div>
+            <form id="faq-form" class="stack">
+              <div class="field-grid">
+                <div><label class="field-lbl">Category</label>
+                  <select id="f-cat" class="field-inp">
+                    <option value="Hardware">Hardware</option>
+                    <option value="Software">Software</option>
+                    <option value="Embedded Systems">Embedded Systems</option>
+                    <option value="General / HR">General / HR</option>
+                  </select>
+                </div>
+                <div style="grid-column:span 2;"><label class="field-lbl">Question</label><input id="f-q" class="field-inp" placeholder="Enter interview question..." required /></div>
+              </div>
+              <div><label class="field-lbl">Answer / Hint</label><textarea id="f-a" rows="3" class="field-inp" placeholder="Provide concise technical answer or tip..." required></textarea></div>
+              <div><button type="submit" class="btn-royal">Post FAQ to Students</button></div>
+            </form>
+            <div id="f-msg" class="sync-msg"></div>
+          </div>
+
+          <div class="surface">
+            <div class="sec-title"><span>Published FAQs</span></div>
+            <div id="faqs-list" class="stack"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      // 1. Sidebar Navigation
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          $(`tab-${btn.dataset.tab}`).classList.add('active');
+          $('page-title').textContent = btn.dataset.title;
+          $('page-sub').textContent = btn.dataset.sub;
+          document.querySelector('.main-area').scrollTop = 0;
+        });
+      });
+
+      // Local storage keys aligned with student_dashboard.html
+      const K_STUDENTS = 'smvec_ece_students_v1';
+      const K_TESTS = 'smvec_ece_tests_v5';
+      const K_DRIVES = 'smvec_ece_placements_v1';
+      const K_FAQS = 'smvec_ece_faqs_v1';
+
+      const load = (k) => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
+      const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+      function updateKpis() {
+        $('kpi-students').textContent = load(K_STUDENTS).length;
+        $('kpi-tests').textContent = load(K_TESTS).length;
+        $('kpi-drives').textContent = load(K_DRIVES).length;
+        $('kpi-faqs').textContent = load(K_FAQS).length;
+      }
+
+      // 2. Student Records
+      function renderStudents() {
+        const list = load(K_STUDENTS);
+        const tbody = $('students-tbody');
+        tbody.innerHTML = list.length
+          ? list.map((s, i) => `
+              <tr>
+                <td><strong>${esc(s.reg)}</strong></td>
+                <td>${esc(s.name)}</td>
+                <td>${esc(s.batch)}</td>
+                <td>${esc(s.sem)} / ${esc(s.sec)}</td>
+                <td>${Number(s.sgpa).toFixed(2)}</td>
+                <td>${Number(s.cgpa).toFixed(2)}</td>
+                <td>${Number(s.arrears) || 0}</td>
+                <td><button type="button" class="btn-danger" data-del-st="${i}">Delete</button></td>
+              </tr>`).join('')
+          : `<tr><td colspan="8" style="text-align:center;color:#64748b;">No student records added yet.</td></tr>`;
+
+        tbody.querySelectorAll('[data-del-st]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const arr = load(K_STUDENTS); arr.splice(Number(b.dataset.delSt), 1);
+            save(K_STUDENTS, arr); renderStudents(); updateKpis();
+          });
+        });
+      }
+
+      $('student-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const arr = load(K_STUDENTS);
+        const rec = {
+          reg: $('st-reg').value.trim(),
+          name: $('st-name').value.trim(),
+          batch: $('st-batch').value.trim(),
+          year: $('st-year').value.trim(),
+          sem: $('st-sem').value.trim(),
+          sec: $('st-sec').value.trim(),
+          sgpa: parseFloat($('st-sgpa').value) || 0,
+          cgpa: parseFloat($('st-cgpa').value) || 0,
+          arrears: parseInt($('st-arrears').value, 10) || 0
+        };
+        const idx = arr.findIndex((x) => x.reg.toLowerCase() === rec.reg.toLowerCase());
+        if (idx >= 0) arr[idx] = rec; else arr.push(rec);
+        save(K_STUDENTS, arr);
+        renderStudents(); updateKpis();
+        $('st-msg').textContent = `Saved record for ${rec.reg}.`;
+        e.target.reset();
+        setTimeout(() => ($('st-msg').textContent = ''), 2500);
+      });
+
+      // 3. Test Builder (Syncs directly to student_dashboard.html)
+      function renderTests() {
+        const list = load(K_TESTS);
+        const box = $('tests-list');
+        box.innerHTML = list.length
+          ? list.map((t, i) => `
+              <div class="row-card">
+                <div>
+                  <strong style="font-size:0.9rem;color:var(--navy);">${esc(t.title)}</strong>
+                  <div style="font-size:0.75rem;color:#64748b;">${esc(t.year)} • ${esc(t.semester)} • Sec ${esc(t.sections)} • ${t.durationMinutes} Mins • ${t.totalMarks} Marks</div>
+                </div>
+                <button type="button" class="btn-danger" data-del-t="${i}">Delete</button>
+              </div>`).join('')
+          : `<div class="empty-box">No tests published yet.</div>`;
+
+        box.querySelectorAll('[data-del-t]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const arr = load(K_TESTS); arr.splice(Number(b.dataset.delT), 1);
+            save(K_TESTS, arr); renderTests(); updateKpis();
+          });
+        });
+      }
+
+      $('test-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const arr = load(K_TESTS);
+        arr.unshift({
+          id: 'test-' + Date.now(),
+          title: $('t-title').value.trim(),
+          durationMinutes: parseInt($('t-dur').value, 10) || 30,
+          totalMarks: parseInt($('t-marks').value, 10) || 50,
+          year: $('t-year').value.trim(),
+          semester: $('t-sem').value.trim(),
+          sections: $('t-sec').value.trim(),
+          permissions: { staffAuthorized: true, blockCopy: true },
+          questions: [
+            { id: 'q1', format: 'MCQ', marks: 2, required: true, prompt: 'Sample ECE Question (replace with your question bank)', options: [{ text: 'Option A' }, { text: 'Option B' }, { text: 'Option C' }, { text: 'Option D' }] }
+          ]
+        });
+        save(K_TESTS, arr);
+        renderTests(); updateKpis();
+        $('t-msg').textContent = 'Test published and authorized for students.';
+        e.target.reset();
+        setTimeout(() => ($('t-msg').textContent = ''), 2500);
+      });
+
+      // 4. Live Test Monitor (BroadcastChannel listener)
+      const monitorRows = [];
+      if ('BroadcastChannel' in window) {
+        const ch = new BroadcastChannel('smvec_ece_live_monitor');
+        ch.onmessage = (ev) => {
+          const d = ev.data || {};
+          monitorRows.unshift({
+            time: new Date(d.timestamp || Date.now()).toLocaleTimeString(),
+            event: d.eventType || 'EVENT',
+            testId: d.testId || '—',
+            progress: d.progress ? `Q${d.progress.currentQuestionNumber} (${d.progress.answeredCount}/${d.progress.totalQuestions})` : '—',
+            strikes: d.proctoring ? d.proctoring.strikes : 0,
+            reason: d.proctoring && d.proctoring.reason ? d.proctoring.reason : '—'
+          });
+          if (monitorRows.length > 50) monitorRows.pop();
+          $('monitor-tbody').innerHTML = monitorRows.map((r) => `
+            <tr>
+              <td>${esc(r.time)}</td>
+              <td><strong>${esc(r.event)}</strong></td>
+              <td>${esc(r.testId)}</td>
+              <td>${esc(r.progress)}</td>
+              <td class="${r.strikes >= 2 ? 'alert-strike' : ''}">${r.strikes} / 3</td>
+              <td>${esc(r.reason)}</td>
+            </tr>`).join('');
+        };
+      }
+      $('clear-log-btn').addEventListener('click', () => {
+        monitorRows.length = 0;
+        $('monitor-tbody').innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">Waiting for live student test events...</td></tr>`;
+      });
+
+      // 5. Placement Drives (Syncs directly to student_dashboard.html)
+      function renderDrives() {
+        const list = load(K_DRIVES);
+        const box = $('drives-list');
+        box.innerHTML = list.length
+          ? list.map((d, i) => `
+              <div class="row-card">
+                <div>
+                  <strong style="font-size:0.9rem;color:var(--navy);">${esc(d.company)} (${esc(d.type)})</strong>
+                  <div style="font-size:0.76rem;color:#475569;">${esc(d.role)} • ${esc(d.eligibility)} • <strong>${esc(d.package)}</strong></div>
+                </div>
+                <button type="button" class="btn-danger" data-del-d="${i}">Delete</button>
+              </div>`).join('')
+          : `<div class="empty-box">No placement drives published yet.</div>`;
+
+        box.querySelectorAll('[data-del-d]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const arr = load(K_DRIVES); arr.splice(Number(b.dataset.delD), 1);
+            save(K_DRIVES, arr); renderDrives(); updateKpis();
+          });
+        });
+      }
+
+      $('drive-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const arr = load(K_DRIVES);
+        arr.unshift({
+          company: $('d-company').value.trim(),
+          type: $('d-type').value,
+          role: $('d-role').value.trim(),
+          eligibility: $('d-elig').value.trim(),
+          package: $('d-lpa').value.trim()
+        });
+        save(K_DRIVES, arr);
+        renderDrives(); updateKpis();
+        $('d-msg').textContent = 'Placement drive published to Student Dashboard.';
+        e.target.reset();
+        setTimeout(() => ($('d-msg').textContent = ''), 2500);
+      });
+
+      // 6. Interview FAQs (Syncs directly to student_dashboard.html)
+      function renderFaqs() {
+        const list = load(K_FAQS);
+        const box = $('faqs-list');
+        box.innerHTML = list.length
+          ? list.map((f, i) => `
+              <div class="row-card">
+                <div style="flex:1;">
+                  <div style="font-size:0.68rem;font-weight:800;color:#d97706;text-transform:uppercase;">${esc(f.category)}</div>
+                  <div style="font-size:0.88rem;font-weight:800;color:var(--navy);">${esc(f.question)}</div>
+                  <div style="font-size:0.8rem;color:#475569;margin-top:0.15rem;">${esc(f.answer)}</div>
+                </div>
+                <button type="button" class="btn-danger" data-del-f="${i}">Delete</button>
+              </div>`).join('')
+          : `<div class="empty-box">No interview FAQs posted yet.</div>`;
+
+        box.querySelectorAll('[data-del-f]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const arr = load(K_FAQS); arr.splice(Number(b.dataset.delF), 1);
+            save(K_FAQS, arr); renderFaqs(); updateKpis();
+          });
+        });
+      }
+
+      $('faq-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const arr = load(K_FAQS);
+        arr.unshift({
+          category: $('f-cat').value,
+          question: $('f-q').value.trim(),
+          answer: $('f-a').value.trim()
+        });
+        save(K_FAQS, arr);
+        renderFaqs(); updateKpis();
+        $('f-msg').textContent = 'FAQ posted to Student Dashboard.';
+        e.target.reset();
+        setTimeout(() => ($('f-msg').textContent = ''), 2500);
+      });
+
+      // Sign Out
+      $('logout-btn').addEventListener('click', () => {
+        sessionStorage.removeItem('smvec_logged_in_user');
+        window.location.href = 'login.html';
+      });
+
+      // Initial render
+      renderStudents(); renderTests(); renderDrives(); renderFaqs(); updateKpis();
+
+      // 7. Solid-Line 3D Rotating Crystal Prisms
+      const canvas = $('crystal-3d-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth, height = window.innerHeight;
+      let targetMX = 0, targetMY = 0, curMX = 0, curMY = 0;
+
+      function resize() {
+        width = window.innerWidth; height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr; canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        targetMX = (e.clientX / width - 0.5) * 2;
+        targetMY = (e.clientY / height - 0.5) * 2;
+      });
+      resize();
+
+      function buildPrism() {
+        const v = [{ x: 0, y: -1.75, z: 0 }];
+        for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; v.push({ x: Math.cos(a), y: -0.95, z: Math.sin(a) }); }
+        for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; v.push({ x: Math.cos(a), y: 0.95, z: Math.sin(a) }); }
+        v.push({ x: 0, y: 1.75, z: 0 });
+        const e = [];
+        for (let i = 0; i < 6; i++) {
+          const n = (i + 1) % 6;
+          e.push([0, 1 + i], [1 + i, 1 + n], [1 + i, 7 + i], [7 + i, 7 + n], [13, 7 + i]);
+        }
+        return { v, e };
+      }
+      const prism = buildPrism();
+
+      function rot(p, rx, ry, rz) {
+        const y1 = p.y * Math.cos(rx) - p.z * Math.sin(rx), z1 = p.y * Math.sin(rx) + p.z * Math.cos(rx);
+        const x2 = p.x * Math.cos(ry) + z1 * Math.sin(ry), z2 = -p.x * Math.sin(ry) + z1 * Math.cos(ry);
+        return { x: x2 * Math.cos(rz) - y1 * Math.sin(rz), y: x2 * Math.sin(rz) + y1 * Math.cos(rz), z: z2 };
+      }
+
+      function draw(opts, t) {
+        const cx = opts.xr * width + curMX * opts.px, cy = opts.yr * height + curMY * opts.py;
+        const scale = Math.min(width, height) * 0.12;
+        const rx = 0.34 + curMY * 0.25, ry = t * opts.sp + opts.ph + curMX * 0.3, rz = opts.rz;
+        const proj = prism.v.map((pt) => {
+          const r = rot(pt, rx, ry, rz);
+          const f = 5.6 / (5.6 + r.z);
+          return { x: cx + r.x * scale * f, y: cy + r.y * scale * f, z: r.z };
+        });
+        ctx.setLineDash([]);
+        prism.e.forEach(([i, j]) => {
+          const p1 = proj[i], p2 = proj[j], front = (p1.z + p2.z) * 0.5 < 0.15;
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+          ctx.lineWidth = front ? 1.45 : 0.9;
+          ctx.strokeStyle = front ? opts.front : opts.back;
+          ctx.stroke();
+        });
+        proj.forEach((pt) => {
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = opts.dot; ctx.fill();
+        });
+      }
+
+      function loop(t) {
+        curMX += (targetMX - curMX) * 0.045;
+        curMY += (targetMY - curMY) * 0.045;
+        ctx.clearRect(0, 0, width, height);
+        if (width >= 768) {
+          draw({ xr: 0.34, yr: 0.28, px: 16, py: 12, sp: 0.00018, ph: 0.5, rz: -0.22, front: 'rgba(13,33,89,0.28)', back: 'rgba(13,33,89,0.1)', dot: '#F59E0B' }, t);
+          draw({ xr: 0.9, yr: 0.62, px: -18, py: -14, sp: -0.00017, ph: 2.3, rz: 0.24, front: 'rgba(248,190,20,0.52)', back: 'rgba(147,197,253,0.2)', dot: '#F8BE14' }, t);
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
