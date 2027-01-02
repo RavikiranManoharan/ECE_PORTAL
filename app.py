@@ -54,7 +54,7 @@ def login_page():
 @app.route("/api/placement", methods=["GET","POST"])
 def placement():
     # Render LOGIN.html and pass the currently logged-in user (or None if logged out)
-    return render_template("PLACEMENT_TEST.html", user=session.get("user"))
+    return render_template("Temp/PLACEMENT_TEST.html", user=session.get("user"))
 
 
 #---
@@ -82,18 +82,18 @@ def mail_recovery():
     data = request.get_json(silent=True) or {}
     resetMail = data.get("recoverId","").strip().lower()
     print(resetMail)
-    return render_template("RECOVER.html")
+    return render_template("Temp/RECOVER.html")
 
 
 @app.route("/loggedIn", methods=["GET","POST"])
 def LoggedIn():
-    return render_template("LOGGEDIN.html")
+    return render_template("Temp/LOGGEDIN.html")
 
 
 @app.route("/api/profile", methods=["GET","POST"])
 def student_profile():
     # Render LOGIN.html and pass the currently logged-in user (or None if logged out)
-    return render_template("STAFF_1.html")
+    return render_template("Temp/STAFF_1.html")
 
 
 # Route 2: Login API Endpoint (receives JSON data from the login form)
